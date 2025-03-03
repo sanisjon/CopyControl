@@ -2,7 +2,8 @@ package cz.cvut.printer_rental.PDFGenerator;
 
 import com.itextpdf.html2pdf.ConverterProperties;
 import com.itextpdf.html2pdf.HtmlConverter;
-import cz.cvut.printer_rental.config.PathConfigRecord;
+//import cz.cvut.printer_rental.config.PathConfigRecord;
+import com.itextpdf.layout.font.FontProvider;
 import cz.cvut.printer_rental.model.Invoice;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -18,20 +19,23 @@ import java.util.Objects;
 @Component
 public class PDFGenerator {
 
-    private static PathConfigRecord pathConfigRecord;
+//    private static PathConfigRecord pathConfigRecord;
+//
+//    @Autowired
+//    public PDFGenerator(PathConfigRecord pathConfigRecord) {
+//        PDFGenerator.pathConfigRecord = pathConfigRecord;
+//    }
 
-    @Autowired
-    public PDFGenerator(PathConfigRecord pathConfigRecord) {
-        PDFGenerator.pathConfigRecord = pathConfigRecord;
-    }
+    private static final String OUTPUT_DIR = "C:\\IdeaProjects\\Copy_Control\\InvoiceOutput";
+    private static final String SOURCE_FILE = "/InvoiceTemplate.html";
 
 
     public static void generatePDF(Invoice invoice, String fileName) throws IOException {
         try {
             String HTMLTemplate = LoadTemplate();
-            Map<String, Object> data = getValueMap(invoice);
-            String fillData = replaceData(HTMLTemplate, data);
-            convertHTMLToPDF(fillData, pathConfigRecord.OutputFolderPath()+"/"+fileName);
+//            Map<String, Object> data = getValueMap(invoice);
+//            String fillData = replaceData(HTMLTemplate, data);
+            convertHTMLToPDF(HTMLTemplate, OUTPUT_DIR+"/"+fileName);
 
 
         } catch (IOException e) {
@@ -42,9 +46,9 @@ public class PDFGenerator {
 
     private static String LoadTemplate() throws IOException {
         // Load HTML template as a resource from classpath
-        InputStream inputStream = PDFGenerator.class.getResourceAsStream(pathConfigRecord.TemplatePath());
+        InputStream inputStream = PDFGenerator.class.getResourceAsStream(SOURCE_FILE);
         if (inputStream == null) {
-            throw new IOException("Template file not found: " + pathConfigRecord.TemplatePath());
+            throw new IOException("Template file not found: " + SOURCE_FILE);
         }
         return new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
     }
@@ -82,7 +86,14 @@ public class PDFGenerator {
     private static void convertHTMLToPDF(String filledHTML, String outputPath) throws IOException {
         try {
             FileOutputStream outputStream = new FileOutputStream(outputPath);
-            HtmlConverter.convertToPdf(filledHTML, outputStream, new ConverterProperties().setBaseUri("file:/C:/IdeaProjects/Copy_Control/Manegment/src/main/resources/"));
+            ConverterProperties properties = new ConverterProperties();
+            FontProvider fontProvider = new FontProvider();
+            fontProvider.addStandardPdfFonts();
+            fontProvider.addFont("C:/Windows/Fonts/Calibri/calibri.tff"); // Specify the path to your font
+            properties.setFontProvider(fontProvider);
+            properties.setBaseUri("file:/C:/IdeaProjects/Copy_Control/Manegment/src/main/resources/");
+
+            HtmlConverter.convertToPdf(filledHTML, outputStream, properties);
         }catch (Exception e) {
             e.printStackTrace();
         }

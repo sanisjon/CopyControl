@@ -1,7 +1,6 @@
 @page { size: A4; margin: 0; }
 body { border-collapse: collapse; font-family: Arial, sans-serif; margin: 0; padding: 0; box-sizing: border-box; display: flex; justify-content: center; align-items: center; background-color: rgba(66, 66, 66, 0.993);}
 .container { width: 100%; max-width: 210mm; min-height: 297mm; padding: 10mm; box-sizing: border-box; background-color: white;}
-.info { display: flex; justify-content: space-between; margin-bottom: 20px; }
 .section { margin-bottom: 20px; }
 
 
@@ -15,88 +14,104 @@ body { border-collapse: collapse; font-family: Arial, sans-serif; margin: 0; pad
 .header{
     display: flex;
     flex-direction: row;
-    justify-content: space-evenly;
     padding-bottom: 2mm;
 }
     .rscopy_info{
         display: flex;
         flex-direction: row;
     }
+    .rscopy_info p{
+        margin: 1.2mm;
+    }
         .logo{
-            padding-left: 20px;
+            padding-left: 2mm;
+            height: fit-content;
+            width: fit-content;
         }
     .invoice_date_info{
-        margin-left: 10px;
-        flex-grow: 2;
-        border: solid black 0.3mm;
+        border: solid black 0.6mm;
+        width: 126mm;
+        margin-left: 5mm;
+        border-radius: 1mm;
     }
-    .invoice_date_info div {
+    .invoice_date_info  div {
         font-size: small;
-        border: solid black 0.3mm;
+    }
+    .invoice_date_info :nth-child(2){
+        border-top: solid black 0.3mm;
+        border-bottom: solid black 0.3mm;
     }
     .invoice_date_info p{
         padding-left: 1mm;
     }
+
 .info{
     display: flex;
     flex-direction: row;
-    /*justify-content: space-evenly;*/
 }
-.rscopy_contacts{
-    display: flex;
-    flex-direction: column;
-    float: left;
-    flex-grow: 1;
-}
-.rscopy_contacts div{
-padding: 0.5mm 0;
-}
-.email{
-    font-size: 0.9rem;
-}
-.ic p{
-    margin: 1.2mm;
-}
+    .rscopy_contacts{
+        display: grid;
+        float: left;
+        width: 60mm;
+    }
+    .rscopy_contacts div{
+        margin-bottom: 2mm;
+    }
+        .email{
+            font-size: 0.9rem;
+        }
+        .email p{
+            margin: 1.2mm;
+        }
+        .ic p{
+            margin: 1.2mm;
+        }
 
 
-.receiver_info{
-    display: flex;
-    flex-direction: column;
-    /*justify-content: space-between;*/
-    border: solid black 0.6mm;
-    width: 122mm;
-    padding-left: 3mm;
-    height: 43mm;
-}
-.receiver_info p{
-    line-height: 2mm;
-}
-.ICDIC{
-    margin-top: 5mm;
-    display: flex;
-    justify-content: space-evenly;
-}
+    .receiver_info{
+        display: grid;
+        border: solid black 0.6mm;
+        width: 122mm;
+        padding-left: 3mm;
+        margin-left: 5mm;
+        border-radius: 1mm;
+
+    }
+        .receiver_info p{
+            line-height: 2mm;
+        }
+        .ICDIC{
+            margin-top: 5mm;
+            display: flex;
+        }
+        .ICDIC span{
+            margin: 0 20px;
+        }
 
 #order_description {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    display: grid;
     line-height: 1em;
 }
 #order_description p{
     font-weight: bold;
     font-size: 1em;
-    margin-top: 5px;
+    margin-top: 2mm;
  }
-#order_description :nth-child(2){
+#mont{
+    margin-left: 73mm;
+}
+#order_description :nth-child(2) {
+    margin-top: 0;
     font-size: 1.5em;
-    margin-bottom: 5px;
+    margin-bottom: 3mm;
+    margin-left: 50mm;
 }
 #order_description div{
     width: 100%;
     display: flex;
     margin: 5px 0;
-    border: solid black 2px;
+    border: solid black 0.6mm;
+    border-radius: 1mm;
     max-height: 4em;
     height: 3em;
 }
@@ -106,18 +121,18 @@ padding: 0.5mm 0;
 
 .order_table {
     display: flex;
-    flex-direction: column;
     width: 100%;
 }
 table {
     width: 100%;
     border-collapse: collapse;
-    border: 2px solid black;
+    border: 0.6mm solid black;
+    border-radius: 1mm;
 }
 th, td {
     padding: 2mm;
-    border-left: 1px solid black;
-    border-right: 1px solid black;
+    border-left: 0.3mm solid black;
+    border-right: 0.3mm solid black;
 }
 #order_table_head {
     height: 2em;
@@ -132,9 +147,7 @@ th, td {
 #order_header_row :nth-child(3) {
     width: 15mm
 }
-tr:not(:last-child) td {
-    border-bottom: none;
-}
+
 /* Align only the first column to the left */
 tr td:first-child, th:first-child {
     text-align: left;
@@ -161,26 +174,21 @@ tr td:last-child, th:last-child {
 }
 
 .sign_stamp{
-    /*padding: 8px;*/
     width: 104mm;
-    height: 21mm;
     display: flex;
-    flex-direction: column;
-    justify-content: end;
 }
 .sign_stamp div{
     width: 100%;
     display: flex;
     flex-direction: row;
-    justify-content: space-around;
+}
+.sign_stamp div span{
+    margin: 15mm 10mm 0 5mm;
 }
 
 .summary{
-    display: flex;
-    flex-direction: column;
-
-    height: 21mm;
-    flex-grow: 1;
+    display: grid;
+    margin-top: 1mm;
 }
 .sum_row{
     display: flex;
@@ -191,15 +199,15 @@ tr td:last-child, th:last-child {
     width: 33mm;
 }
 .sum_row :nth-child(2) {
-    flex-grow: 1;
+    width: 50mm;
     display: flex;
     flex-direction: row;
     justify-content: end;
+    font-weight: bold;
 }
 
 .footer{
-    display: flex;
-    flex-direction: column;
+    display: grid;
     border: solid black 2px;
     padding: 5px;
 }
@@ -210,7 +218,6 @@ tr td:last-child, th:last-child {
 .footer div{
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
 }
 
 .footer div :nth-child(2){

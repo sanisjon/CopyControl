@@ -1,6 +1,7 @@
 package cz.cvut.printer_rental;
 
 import cz.cvut.printer_rental.PDFGenerator.PDFGenerator;
+import cz.cvut.printer_rental.PDFGenerator.PDFGeneratorOpenPDF;
 import cz.cvut.printer_rental.dao.*;
 import cz.cvut.printer_rental.service.*;
 import cz.cvut.printer_rental.model.*;
@@ -17,7 +18,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
-import java.util.stream.Collectors;
 
 @Slf4j
 @Component

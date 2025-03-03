@@ -1,235 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!--    <link rel="stylesheet" href="invoice.css">-->
-    <style>
-        @page { size: A4; margin: 0; }
-        body { border-collapse: collapse; font-family: Arial, sans-serif; margin: 0; padding: 0; box-sizing: border-box; display: flex; justify-content: center; align-items: center; background-color: rgba(66, 66, 66, 0.993);}
-        .container { width: 100%; max-width: 210mm; min-height: 297mm; padding: 10mm; box-sizing: border-box; background-color: white;}
-        .info { display: flex; justify-content: space-between; margin-bottom: 20px; }
-        .section { margin-bottom: 20px; }
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" href="invoice.css"/>
 
-
-        @media print {
-            @page { margin: 0; }
-            body { margin: 0; padding: 0; }
-            .container { box-shadow: none; border: none; }
-        }
-
-
-        .header{
-            display: flex;
-            flex-direction: row;
-            justify-content: space-evenly;
-            padding-bottom: 2mm;
-        }
-        .rscopy_info{
-            display: flex;
-            flex-direction: row;
-        }
-        .logo{
-            padding-left: 20px;
-        }
-        .invoice_date_info{
-            margin-left: 10px;
-            flex-grow: 2;
-            border: solid black 0.3mm;
-        }
-        .invoice_date_info div {
-            font-size: small;
-            border: solid black 0.3mm;
-        }
-        .invoice_date_info p{
-            padding-left: 1mm;
-        }
-        .info{
-            display: flex;
-            flex-direction: row;
-            /*justify-content: space-evenly;*/
-        }
-        .rscopy_contacts{
-            display: flex;
-            flex-direction: column;
-            float: left;
-            flex-grow: 1;
-        }
-        .rscopy_contacts div{
-            padding: 0.5mm 0;
-        }
-        .email{
-            font-size: 0.9rem;
-        }
-        .ic p{
-            margin: 1.2mm;
-        }
-
-
-        .receiver_info{
-            display: flex;
-            flex-direction: column;
-            /*justify-content: space-between;*/
-            border: solid black 0.6mm;
-            width: 122mm;
-            padding-left: 3mm;
-            height: 43mm;
-        }
-        .receiver_info p{
-            line-height: 2mm;
-        }
-        .ICDIC{
-            margin-top: 5mm;
-            display: flex;
-            justify-content: space-evenly;
-        }
-
-        #order_description {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            line-height: 1em;
-        }
-        #order_description p{
-            font-weight: bold;
-            font-size: 1em;
-            margin-top: 5px;
-        }
-        #order_description :nth-child(2){
-            font-size: 1.5em;
-            margin-bottom: 5px;
-        }
-        #order_description div{
-            width: 100%;
-            display: flex;
-            margin: 5px 0;
-            border: solid black 2px;
-            max-height: 4em;
-            height: 3em;
-        }
-        #order_description div section{
-            padding: 2px;
-        }
-
-        .order_table {
-            display: flex;
-            flex-direction: column;
-            width: 100%;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            border: 2px solid black;
-        }
-        th, td {
-            padding: 2mm;
-            border-left: 1px solid black;
-            border-right: 1px solid black;
-        }
-        #order_table_head {
-            height: 2em;
-            background-color: #f2f2f2;
-        }
-        #order_header_row :nth-child(1){
-            width: 100mm;
-        }
-        #order_header_row :nth-child(2){
-            width: 10mm
-        }
-        #order_header_row :nth-child(3) {
-            width: 15mm
-        }
-        tr:not(:last-child) td {
-            border-bottom: none;
-        }
-        /* Align only the first column to the left */
-        tr td:first-child, th:first-child {
-            text-align: left;
-            border-left: none;
-        }
-        /* Center everything else */
-        tr td:not(:first-child), th:not(:first-child) {
-            text-align: center;
-        }
-        tr td:last-child, th:last-child {
-            border-right: none;
-        }
-        #empty_row{
-            height: max(5vh);
-        }
-
-        .sum_table{
-            width: 189mm;
-            display: flex;
-            flex-direction: row;
-            border-right: solid black 0.6mm;
-            border-left: solid black 2px;
-            border-collapse: collapse;
-        }
-
-        .sign_stamp{
-            /*padding: 8px;*/
-            width: 104mm;
-            height: 21mm;
-            display: flex;
-            flex-direction: column;
-            justify-content: end;
-        }
-        .sign_stamp div{
-            width: 100%;
-            display: flex;
-            flex-direction: row;
-            justify-content: space-around;
-        }
-
-        .summary{
-            display: flex;
-            flex-direction: column;
-
-            height: 21mm;
-            flex-grow: 1;
-        }
-        .sum_row{
-            display: flex;
-            flex-direction: row;
-            height: 7mm;
-        }
-        .sum_row :nth-child(1){
-            width: 33mm;
-        }
-        .sum_row :nth-child(2) {
-            flex-grow: 1;
-            display: flex;
-            flex-direction: row;
-            justify-content: end;
-        }
-
-        .footer{
-            display: flex;
-            flex-direction: column;
-            border: solid black 2px;
-            padding: 5px;
-        }
-        .footer span {
-            float: right;
-            margin-right: 150px;
-        }
-        .footer div{
-            display: flex;
-            flex-direction: row;
-            justify-content: space-between;
-        }
-
-        .footer div :nth-child(2){
-            margin-right: 140px;
-        }
-        .footer div :nth-child(1){
-            margin-right: 50px;
-        }
-
-
-
-    </style>
     <title>Invoice Template</title>
 </head>
 <body>
@@ -242,7 +17,7 @@
                     <p>143 00 Praha 4</p>
                 </div>
                 <div class="logo">
-                    <img src="logo_rs.png" alt="R.S COPY">
+                    <img src="logo_rs.png" alt="R.S COPY"/>
                 </div>
             </div>
             <div class="invoice_date_info">
@@ -262,14 +37,14 @@
         <div class="info">
             <div class="rscopy_contacts">
 
-                <div class="rs_phone" style="display: flex; flex-direction: column;">
-                    <p style="margin: 0;">Tel: &nbsp;<strong>608 765 422</strong></p>
+                <div class="rs_phone">
+                    <p style="margin: 0;">Tel:<strong>608 765 422</strong></p>
                     <p style="margin: 0; padding-left: 4ch;"><strong>608 771 541</strong></p>
                 </div>
 
                 <div class="email">
-                    <strong>www.rscopy.cz</strong> <br>
-                    <strong>rscopy@centrum.cz</strong>
+                    <p><strong>www.rscopy.cz</strong></p>
+                    <p><strong>rscopy@centrum.cz</strong></p>
                 </div>
                 <div class="ic">
                     <p>IČ": <strong>45303207</strong></p>
@@ -281,16 +56,16 @@
             <div class="receiver_info">
                 <p><strong>Odběratel:</strong></p>
                 <section>
-                    <P><--CustomerName--></P>
+                    <p><--CustomerName--></p>
                     <p><--CustomerAddressStreet--></p>
-                    <p><--CustomerAddressPSCCity--></P>
+                    <p><--CustomerAddressPSCCity--></p>
                 </section>
 
-                <div class="ICDIC"><span><strong>DIČ: </strong><--DIC--></span><span><strong>IČ: </strong><--IC--></span></div>
+                <div class="ICDIC"><span><strong>DIČ: </strong><--DIC&ndash;&gt;</span><span><strong>IČ: </strong><--IC--></span></div>
             </div>
         </div>
         <div id="order_description">
-            <p>Montážní - dodací list</p>
+            <p id="mont">Montážní - dodací list</p>
             <p>Daňový doklad - FAKTURA č.</p>
             <div>
                 <section>
@@ -342,7 +117,7 @@
                         <td>5 702</td>
                         <td>5 702</td>
                     </tr>
-<!--                    <&#45;&#45;tableBody&ndash;&gt;-->
+<!--                    <--tableBody&ndash;&gt;-->
                     <tr id="empty_row">
                         <td></td><td></td><td></td><td></td><td></td>
                     </tr>
@@ -351,30 +126,30 @@
         </div>
         <div class="sum_table">
 
-        <div class="sign_stamp">
-            <div><span>Vystavil - jméno a podpis:</span><span>Razítko</span></div>
-        </div>
-        <div class="summary">
-            <div class="sum_row">
-                <div>Cena bez DPH</div>
-                <div><--CenaBezDPH--></div>
+            <div class="sign_stamp">
+                <div><span>Vystavil - jméno a podpis:</span><span>Razítko</span></div>
             </div>
-            <div class="sum_row">
-                <div>DPH 21%</div>
-                <div><--DPH--></div>
+            <div class="summary">
+                <div class="sum_row">
+                    <div>Cena bez DPH</div>
+                    <div><--CenaBezDPH--></div>
+                </div>
+                <div class="sum_row">
+                    <div>DPH 21%</div>
+                    <div><--DPH--></div>
+                </div>
+                <div class="sum_row">
+                    <div>Cena celkem</div>
+                    <div><--CenaCelkem--></div>
+                </div>
             </div>
-            <div class="sum_row">
-                <div>Cena celkem</div>
-                <div><--CenaCelkem--></div>
-            </div>
-        </div>
 
         </div>
 
         <div class="footer">
             <p>Zákazník potvrzuje správnost dodávky a převzetí zboží a faktury.</p>
             <p><span>Jméno a podpis Razítko</span></p>
-            <br>
+            <br/>
             <div><span>Objednávka č. ______________ ze dne:</span><span>Datum ______________</span></div>
         </div>
     </div>
