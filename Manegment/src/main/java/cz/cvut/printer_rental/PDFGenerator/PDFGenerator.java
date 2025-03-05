@@ -33,10 +33,12 @@ public class PDFGenerator {
     public static void generatePDF(Invoice invoice, String fileName) throws IOException {
         try {
             String HTMLTemplate = LoadTemplate();
-//            Map<String, Object> data = getValueMap(invoice);
-//            String fillData = replaceData(HTMLTemplate, data);
-            convertHTMLToPDF(HTMLTemplate, OUTPUT_DIR+"/"+fileName);
+            Map<String, Object> data = getValueMap(invoice);
+            String fillData = replaceData(HTMLTemplate, data);
 
+
+
+            convertHTMLToPDF(fillData, OUTPUT_DIR+"/"+fileName);
 
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -62,7 +64,7 @@ public class PDFGenerator {
             valueMap.put("<--DaSp-->", "TODO");
             valueMap.put("<--DUZP-->", "TODO");
 //            RECEIVER INFO
-            valueMap.put("<--CustomerName-->", invoice.getCustomer().getFirstName());
+            valueMap.put("<--CustomerName-->", invoice.getCustomer().getName());
             valueMap.put("<--CustomerAddressStreet-->", invoice.getCustomer().getAddress().getStreet());
             valueMap.put("<--CustomerAddressPSCCity-->", invoice.getCustomer().getAddress().getPostalCode()+invoice.getCustomer().getAddress().getCity());
             valueMap.put("<--DIC-->", (invoice.getCustomer().getDic()!=null) ? invoice.getCustomer().getDic() : "---");
@@ -89,10 +91,11 @@ public class PDFGenerator {
             ConverterProperties properties = new ConverterProperties();
             FontProvider fontProvider = new FontProvider();
             fontProvider.addStandardPdfFonts();
-            fontProvider.addFont("C:/Windows/Fonts/Calibri/calibri.tff"); // Specify the path to your font
+//            fontProvider.addFont("C:/Windows/Fonts/Calibri/calibri.ttf"); // Specify the path to your font
+            fontProvider.addFont("C:/Windows/Fonts/DejaVuSans.ttf");
             properties.setFontProvider(fontProvider);
             properties.setBaseUri("file:/C:/IdeaProjects/Copy_Control/Manegment/src/main/resources/");
-
+            properties.setCharset("UTF-8");
             HtmlConverter.convertToPdf(filledHTML, outputStream, properties);
         }catch (Exception e) {
             e.printStackTrace();

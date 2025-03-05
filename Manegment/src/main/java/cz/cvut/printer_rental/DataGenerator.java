@@ -115,9 +115,9 @@ public class DataGenerator {
                 "Česká spořitelna a.s.",
                 "Alza.cz a.s.",
                 "Seznam.cz s.r.o.",
-                "Škoda Auto a.s.",
-                "ČEZ a.s.",
-                "ZŠ Prof. Švejcara"
+//                "Škoda Auto a.s.",
+//                "ČEZ a.s.",
+//                "ZŠ Prof. Švejcara"
         };
 
         for (int i = 0; i < companyNames.length; i++) {
@@ -148,7 +148,7 @@ public class DataGenerator {
             person.setAddress(new Address("Ulice " + (i+1), "Praha", "11000", "CZ"));
             person.setPhoneNumber(new PhoneNumber(Integer.toString(420), Integer.toString(31122233*10+ i)));
 
-            customers.add(person);
+//            customers.add(person);
         }
 
         return customers;

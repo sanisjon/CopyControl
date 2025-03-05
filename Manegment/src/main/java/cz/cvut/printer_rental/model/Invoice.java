@@ -29,13 +29,25 @@ import java.util.List;
     @NamedQuery(name = "Invoice.findUnpaid", query = "SELECT i FROM Invoice i WHERE i.isPaid = false"),
 
     // Najde všechny zaplacené faktury
-    @NamedQuery(name = "Invoice.findPaid", query = "SELECT i FROM Invoice i WHERE i.isPaid = true")
+    @NamedQuery(name = "Invoice.findPaid", query = "SELECT i FROM Invoice i WHERE i.isPaid = true"),
+
+    @NamedQuery(name= "Invoice.findByInvoiceNumber", query = "SELECT i FROM Invoice i WHERE i.invoiceNumber = :invoiceNumber"),
+
+    @NamedQuery(
+            name = "Invoice.findHighestInvoice",
+            query = "SELECT i FROM Invoice i WHERE i.invoiceNumber = (SELECT MAX(i2.invoiceNumber) FROM Invoice i2)"
+    )
+
 })
 @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
 public class Invoice extends AbstractEntity {
 
   @Column(name = "is_actual")
   private boolean actual = true;
+
+  @Column(name = "invoice_number", unique = true)
+  private Integer invoiceNumber = null;
+
 
   @Column(name = "date")
   @Basic(optional = false)
@@ -68,7 +80,6 @@ public class Invoice extends AbstractEntity {
     this.dateOfCreation = LocalDateTime.now();
     this.isPaid = false;
     this.totalPrice = 0.0;
-    // this.serviceRecords = new ArrayList<>();
     this.printerStateCopies = new ArrayList<>();
     this.actual = true;
   }

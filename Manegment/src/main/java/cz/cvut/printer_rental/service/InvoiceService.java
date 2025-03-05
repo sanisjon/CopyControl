@@ -101,6 +101,16 @@ public class InvoiceService extends AbstractCrudService<Invoice> {
     }
   }
 
+  @Transactional
+  public Optional<Invoice> findInvoiceWithHighestInvoiceNumber() {
+    try {
+      Invoice invoice = invoiceDao.findInvoiceByHighestInvoiceNumber();
+      return Optional.of(invoice);
+    }catch (Exception e){
+      return Optional.empty();
+    }
+  }
+
   /*
    * This should find Invoice any time if the printer id in poses of some Customer
    */

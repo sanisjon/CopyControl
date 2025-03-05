@@ -28,6 +28,16 @@ public class InvoiceDao extends BaseDao<Invoice> {
         .getResultList();
   }
 
+  public Invoice findInvoiceByHighestInvoiceNumber() {
+    return em.createNamedQuery("Invoice.findHighestInvoice", Invoice.class).getSingleResult();
+  }
+
+  public Invoice findByInvoiceNumber(Integer invoiceNumber) {
+    return em.createNamedQuery("Invoice.findByInvoiceNumber", Invoice.class)
+            .setParameter("invoiceNumber",invoiceNumber)
+            .getSingleResult();
+  }
+
   /**
    * Finds all invoices for the specified quarter and year.
    *

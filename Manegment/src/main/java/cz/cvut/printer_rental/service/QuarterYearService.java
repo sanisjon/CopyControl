@@ -155,7 +155,9 @@ public class QuarterYearService extends AbstractCrudService<QuarterYear> {
       return null;
     }
   }
-
+  /*
+  Return QuarterYear based on REAL Local time
+   */
   @Transactional
   public QuarterYear getCurrentQuarterYear() {
     try {

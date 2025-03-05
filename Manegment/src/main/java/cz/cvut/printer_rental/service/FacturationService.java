@@ -5,6 +5,7 @@ import cz.cvut.printer_rental.dao.InvoiceDao;
 import cz.cvut.printer_rental.dao.PrinterStateCopyDao;
 import cz.cvut.printer_rental.dao.ServiceRecordDao;
 import cz.cvut.printer_rental.model.*;
+import cz.cvut.printer_rental.utils.InvoiceNumberGenerator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,20 +31,25 @@ public class FacturationService {
   private final ServiceRecordService serviceRecordService;
   private final QuarterYearService quarterYearService;
 
+  private final InvoiceNumberGenerator generateInvoiceNumber;
+  private final InvoiceNumberGenerator invoiceNumberGenerator;
+
   @Autowired
   public FacturationService(
-      InvoiceDao invoiceDao,
-      PrinterStateCopyDao printerStateCopyDao,
-      ServiceRecordDao serviceRecordDao,
-      PrinterService printerService,
-      ServiceRecordService serviceRecordService,
-      QuarterYearService quarterYearService) {
+          InvoiceDao invoiceDao,
+          PrinterStateCopyDao printerStateCopyDao,
+          ServiceRecordDao serviceRecordDao,
+          PrinterService printerService,
+          ServiceRecordService serviceRecordService,
+          QuarterYearService quarterYearService, InvoiceNumberGenerator generateInvoiceNumber, InvoiceNumberGenerator invoiceNumberGenerator) {
     this.invoiceDao = invoiceDao;
     this.printerStateCopyDao = printerStateCopyDao;
     this.serviceRecordDao = serviceRecordDao;
     this.printerService = printerService;
     this.serviceRecordService = serviceRecordService;
     this.quarterYearService = quarterYearService;
+      this.generateInvoiceNumber = generateInvoiceNumber;
+    this.invoiceNumberGenerator = invoiceNumberGenerator;
   }
 
   @Transactional
@@ -106,7 +112,7 @@ public class FacturationService {
     }
   }
 
-  // CLOSE INVOICE GENERATE NEW AD SET TO CUSTOMER
+  // CLOSE INVOICE GENERATE NEW INVOICE AND SET TO CUSTOMER
   // This function close Invoice at current state Set new Invoice to preview
   // customer and establish his Printers
   @Transactional
@@ -117,7 +123,10 @@ public class FacturationService {
       Objects.requireNonNull(invoice);
 
       // Close Current Invoice
+
       invoice.setActual(false);
+      System.out.println("Try to close invoice and generate number: ");
+      invoice.setInvoiceNumber(invoiceNumberGenerator.generateInvoiceNumber(invoice));
       invoiceDao.update(invoice);
 
       // Create new and set Customer
