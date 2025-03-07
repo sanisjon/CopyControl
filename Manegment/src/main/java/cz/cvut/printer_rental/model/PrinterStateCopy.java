@@ -56,8 +56,10 @@ public class PrinterStateCopy extends AbstractEntity {
     }
 
     private void calculateTotalPrice() {
-        this.totalPrice = rentPrice
+        this.totalPrice = rentPrice*3
                 + (currentNumOfBWCopy-numOfBWCopy)*bwPricePerCopy
                 + (currentNumOfColorCopy-numOfColorCopy)*colorPricePerCopy;
     }
 }
+
+

@@ -272,34 +272,36 @@ public class DataLoader implements CommandLineRunner {
 //    }
 
     // ******************************* CLOSING INVOICES MULTI YEAR TEST*************************************************
-    QuarterYear quarterYear = quarterYearService.getCurrentQuarterYear();
-    QuarterYear next = quarterYearService.getNextQuarterYear(quarterYear);
-    QuarterYear nextNext;
-
-    System.out.println("************************* CLOSING MULTIPLE QUARTER YEAR **************************");
-    for (int i = 0; i < 10
-
-            ; i++) {
-      nextNext = quarterYearService.getNextQuarterYear(next);
-      System.out.println(nextNext);
-      List<Invoice> invoices = invoiceService.findInvoicesByQuarterYearId(nextNext.getId());
-      System.out.println("Invoice size: " + invoices.size() + "\n");
-      invoices.forEach(invoice -> {
-        try {
-          System.out.println("calculateInvoicePrinters");
-          facturationService.calculateInvoicePrinters(invoice.getId());
-          System.out.println("closeInvoiceAndResetPrinters");
-          facturationService.closeInvoiceAndResetPrinters(invoice.getId());
-        } catch (Exception e) {
-          logger.error(e.getMessage());
-        }
-      });
-      next = nextNext;
-    }
+    //    QuarterYear quarterYear = quarterYearService.getCurrentQuarterYear();
+    //    QuarterYear next = quarterYearService.getNextQuarterYear(quarterYear);
+    //    QuarterYear nextNext;
+    //
+    //    System.out.println("************************* CLOSING MULTIPLE QUARTER YEAR **************************");
+    //    for (int i = 0; i < 10
+    //
+    //            ; i++) {
+    //      nextNext = quarterYearService.getNextQuarterYear(next);
+    //      System.out.println(nextNext);
+    //      List<Invoice> invoices = invoiceService.findInvoicesByQuarterYearId(nextNext.getId());
+    //      System.out.println("Invoice size: " + invoices.size() + "\n");
+    //      invoices.forEach(invoice -> {
+    //        try {
+    //          System.out.println("calculateInvoicePrinters");
+    //          facturationService.calculateInvoicePrinters(invoice.getId());
+    //          System.out.println("closeInvoiceAndResetPrinters");
+    //          facturationService.closeInvoiceAndResetPrinters(invoice.getId());
+    //        } catch (Exception e) {
+    //          logger.error(e.getMessage());
+    //        }
+    //      });
+    //      next = nextNext;
+    //    }
 
 
     // ******************************* INVOICES PDF GEN  *************************************************
+
     try {
+      QuarterYear quarterYear = quarterYearService.getCurrentQuarterYear();
       List<Invoice> invoices = invoiceService.findInvoicesByQuarterYearId(quarterYear.getId());
       PDFGenerator.generatePDF(invoices.get(1), "Invoice1.pdf");
     }catch (Exception e) {

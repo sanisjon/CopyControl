@@ -71,13 +71,13 @@ public class DataGenerator {
             for (int i = 0; i < rand_int1; i++) {
                 Printer printer = new Printer();
                 printer.setPrinterModel(model);
-                printer.setBw_price_per_copy(3.5 + rand.nextDouble());
-                printer.setColor_price_per_copy(5.0 + rand.nextDouble() * 2);
+                printer.setBw_price_per_copy( (double) rand.nextInt(5, 9) /10);
+                printer.setColor_price_per_copy((double) rand.nextInt(1,5 ) /10);
                 printer.setNumOfBWCopy(rand.nextInt(1000,5000));
                 printer.setCURRENTNumOfBWCopy(rand.nextInt(5000,8000));
                 printer.setNumOfColorCopy(rand.nextInt(1000,3000));
                 printer.setCURRENTNumOfColorCopy(rand.nextInt(3000,5000));
-                printer.setRent_price(100 + rand.nextDouble(10,20) * 50);
+                printer.setRent_price(250 + rand.nextInt(1,20)*50);
                 printer.setSerialNumber("SN-" + rand.nextInt(100000));
                 printers.add(printer);
             }
@@ -135,9 +135,9 @@ public class DataGenerator {
         String[][] personNames = {
                 {"Jan", "Novák"},
                 {"Petra", "Svobodová"},
-                {"Tomáš", "Dvořák"},
-                {"Lucie", "Horáková"},
-                {"Martin", "Procházka"}
+//                {"Tomáš", "Dvořák"},
+//                {"Lucie", "Horáková"},
+//                {"Martin", "Procházka"}
         };
 
         for (int i = 0; i < personNames.length; i++) {
@@ -148,7 +148,7 @@ public class DataGenerator {
             person.setAddress(new Address("Ulice " + (i+1), "Praha", "11000", "CZ"));
             person.setPhoneNumber(new PhoneNumber(Integer.toString(420), Integer.toString(31122233*10+ i)));
 
-//            customers.add(person);
+            customers.add(person);
         }
 
         return customers;

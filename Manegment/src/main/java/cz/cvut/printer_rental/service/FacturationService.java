@@ -125,8 +125,8 @@ public class FacturationService {
       // Close Current Invoice
 
       invoice.setActual(false);
-      System.out.println("Try to close invoice and generate number: ");
       invoice.setInvoiceNumber(invoiceNumberGenerator.generateInvoiceNumber(invoice));
+      invoice.setDateOfCreation(LocalDateTime.now());
       invoiceDao.update(invoice);
 
       // Create new and set Customer

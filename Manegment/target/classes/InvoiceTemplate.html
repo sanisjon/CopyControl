@@ -7,151 +7,123 @@
 
     <title>Invoice Template</title>
 </head>
-<body>
-    <div class="container">
-        <div class="header">
-            <div class="rscopy_info">
-                <div class="rscopy_stats">
-                    <p><strong>R.S COPY</strong></p>
-                    <p>Krouzova 3016/4</p>
-                    <p>143 00 Praha 4</p>
+    <body>
+        <div class="container">
+            <div class="header">
+                <div class="rscopy_info">
+                    <div class="rscopy_stats">
+                        <p><strong>R.S COPY</strong></p>
+                        <p>Krouzova 3016/4</p>
+                        <p>143 00 Praha 4</p>
+                    </div>
+                    <div class="logo">
+                        <img src="logo_rs.png" alt="R.S COPY"/>
+                    </div>
                 </div>
-                <div class="logo">
-                    <img src="logo_rs.png" alt="R.S COPY"/>
+                <div class="invoice_date_info">
+                    <div class="issued_date">
+                            <p><strong style="padding-left: 19ch">Datum vystavení: </strong><--DaVy--></p>
+                    </div>
+                    <div class="expiry_date">
+                        <p><strong style="padding-left: 19ch">Datum spaltnosti: </strong><--DaSp--></p>
+                    </div>
+                    <div class="taxable_performance_date">
+                        <p><strong>Datum uskutesneni zdanitelneho plneni: </strong><--DUZP--></p>
+
+                    </div>
                 </div>
             </div>
-            <div class="invoice_date_info">
-                <div class="issued_date">
-                        <p><strong style="padding-left: 19ch">Datum vystavení: </strong><--DaVy--></p>
-                </div>
-                <div class="expiry_date">
-                    <p><strong style="padding-left: 19ch">Datum spaltnosti: </strong><--DaSp--></p>
-                </div>
-                <div class="taxable_performance_date">
-                    <p><strong>Datum uskutesneni zdanitelneho plneni: </strong><--DUZP--></p>
 
+            <div class="info">
+                <div class="rscopy_contacts">
+
+                    <div class="rs_phone">
+                        <p style="margin: 0;">Tel:<strong>608 765 422</strong></p>
+                        <p style="margin: 0; padding-left: 4ch;"><strong>608 771 541</strong></p>
+                    </div>
+
+                    <div class="email">
+                        <p><strong>www.rscopy.cz</strong></p>
+                        <p><strong>rscopy@centrum.cz</strong></p>
+                    </div>
+                    <div class="ic">
+                        <p>IC": <strong>45303207</strong></p>
+                        <p>DIC": <strong>CZ7002063706</strong></p>
+                        <p>c.ú": <strong>65405359/0800</strong></p>
+                    </div>
+
+                </div>
+                <div class="receiver_info">
+                    <p><strong>Odberatel:</strong></p>
+                    <section>
+                        <p><--CustomerName--></p>
+                        <p><--CustomerAddressStreet--></p>
+                        <p><--CustomerAddressPSCCity--></p>
+                    </section>
+
+                    <div class="ICDIC"><span><strong>DIC </strong><--DIC-->;</span><span><strong>IC: </strong><--IC--></span></div>
                 </div>
             </div>
-        </div>
-
-        <div class="info">
-            <div class="rscopy_contacts">
-
-                <div class="rs_phone">
-                    <p style="margin: 0;">Tel:<strong>608 765 422</strong></p>
-                    <p style="margin: 0; padding-left: 4ch;"><strong>608 771 541</strong></p>
+            <div id="order_description">
+                <p id="mont">Montážní - dodací list</p>
+                <p>Daňový doklad - FAKTURA c. <--CF--></p>
+                <div>
+                    <section>
+                        <--orderDescription-->
+                    </section>
                 </div>
-
-                <div class="email">
-                    <p><strong>www.rscopy.cz</strong></p>
-                    <p><strong>rscopy@centrum.cz</strong></p>
-                </div>
-                <div class="ic">
-                    <p>IC": <strong>45303207</strong></p>
-                    <p>DIC": <strong>CZ7002063706</strong></p>
-                    <p>c.ú": <strong>65405359/0800</strong></p>
-                </div>
-
             </div>
-            <div class="receiver_info">
-                <p><strong>Odberatel:</strong></p>
-                <section>
-                    <p><--CustomerName--></p>
-                    <p><--CustomerAddressStreet--></p>
-                    <p><--CustomerAddressPSCCity--></p>
-                </section>
 
-                <div class="ICDIC"><span><strong>DIC </strong><--DIC-->;</span><span><strong>IC: </strong><--IC--></span></div>
-            </div>
-        </div>
-        <div id="order_description">
-            <p id="mont">Montážní - dodací list</p>
-            <p>Daňový doklad - FAKTURA c.</p>
-            <div>
-                <section>
-                    <--orderDescription-->
-                </section>
-            </div>
-        </div>
-        <div class="order_table">
-            <table>
-                <thead id="order_table_head">
+            <div class="order_table">
+                <table>
+                    <thead id="order_table_head">
                     <tr id="order_header_row">
                         <th>Práce - Zboží - Materiál - Doprava - Ostatní</th>
                         <th>m.j</th>
-                        <th>Pocet</th>
+                        <th>Počet</th>
                         <th>cena/m.j</th>
                         <th>cena celkem</th>
                     </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Pronájem stroje 1</td>
-                        <td>1</td>
-                        <td>5 702</td>
-                        <td>5 702</td>
-                        <td>5 702</td>
-                    </tr>
-                    <tr>
-                        <td>Pronájem stroje 1</td>
-                        <td>1</td>
-                        <td>5 702</td>
-                        <td>5 702</td>
-                        <td>5 702</td>
-                    </tr> <tr>
-                        <td>Pronájem stroje 1</td>
-                        <td>1</td>
-                        <td>5 702</td>
-                        <td>5 702</td>
-                        <td>5 702</td>
-                    </tr> <tr>
-                        <td>Pronájem stroje 1</td>
-                        <td>1</td>
-                        <td>5 702</td>
-                        <td>5 702</td>
-                        <td>5 702</td>
-                    </tr> <tr>
-                        <td>Pronájem stroje 1</td>
-                        <td>1</td>
-                        <td>5 702</td>
-                        <td>5 702</td>
-                        <td>5 702</td>
-                    </tr>
-<!--                    <--tableBody&ndash;&gt;-->
-                    <tr id="empty_row">
-                        <td></td><td></td><td></td><td></td><td></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="sum_table">
-
-            <div class="sign_stamp">
-                <div><span>Vystavil - jméno a podpis:</span><span>Razítko</span></div>
+                    </thead>
+                    <tbody>
+                        <--tableBody-->
+                        <tr id="empty_row">
+                            <td></td><td></td><td></td><td></td><td></td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
-            <div class="summary">
-                <div class="sum_row">
-                    <div>Cena bez DPH</div>
-                    <div><--CenaBezDPH--></div>
+            <div class="sum_table">
+
+                <div class="sign_stamp">
+                    <div><span>Vystavil - jméno a podpis:</span><span>Razítko</span></div>
                 </div>
-                <div class="sum_row">
-                    <div>DPH 21%</div>
-                    <div><--DPH--></div>
+                <div class="summary">
+                    <div class="sum_row">
+                        <div>Cena bez DPH</div>
+                        <div><--CenaBezDPH--></div>
+                    </div>
+                    <div class="sum_row">
+                        <div>DPH 21%</div>
+                        <div><--DPH--></div>
+                    </div>
+                    <div class="sum_row">
+                        <div>Cena celkem</div>
+                        <div><--CenaCelkem--></div>
+                    </div>
                 </div>
-                <div class="sum_row">
-                    <div>Cena celkem</div>
-                    <div><--CenaCelkem--></div>
-                </div>
+
             </div>
 
+            <div class="footer">
+                <p>Zákazník potvrzuje správnost dodávky a prevzetí zboží a faktury.</p>
+                <p><span>Jméno a podpis Razítko</span></p>
+                <br/>
+                <div><span>Objednávka c. ______________ ze dne:</span><span>Datum ______________</span></div>
+            </div>
         </div>
-
-        <div class="footer">
-            <p>Zákazník potvrzuje správnost dodávky a prevzetí zboží a faktury.</p>
-            <p><span>Jméno a podpis Razítko</span></p>
-            <br/>
-            <div><span>Objednávka c. ______________ ze dne:</span><span>Datum ______________</span></div>
+        <div class="container printer_tables">
+            <--PrintersTables-->
         </div>
-    </div>
-</body>
+    </body>
 </html>

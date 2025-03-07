@@ -1,6 +1,6 @@
 @page { size: A4; margin: 0; }
-body { border-collapse: collapse; font-family: Arial, sans-serif; margin: 0; padding: 0; box-sizing: border-box; display: flex; justify-content: center; align-items: center; background-color: rgba(66, 66, 66, 0.993);}
-.container { width: 100%; max-width: 210mm; min-height: 297mm; padding: 10mm; box-sizing: border-box; background-color: white;}
+body { border-collapse: collapse; font-family: Arial, sans-serif; margin: 0; padding: 0; box-sizing: border-box; display: grid; justify-content: center; align-items: center; background-color: rgba(66, 66, 66, 0.993);}
+.container { width: 100%; max-width: 210mm; min-height: 297mm; padding: 10mm; box-sizing: border-box; background-color: white; border: solid black 1px}
 .section { margin-bottom: 20px; }
 
 
@@ -119,6 +119,10 @@ body { border-collapse: collapse; font-family: Arial, sans-serif; margin: 0; pad
     padding: 2px;
 }
 
+#legend{
+    font-weight: normal;
+    font-size: 0.8em;
+}
 .order_table {
     display: flex;
     width: 100%;
@@ -134,10 +138,17 @@ th, td {
     border-left: 0.3mm solid black;
     border-right: 0.3mm solid black;
 }
-#order_table_head {
-    height: 2em;
-    background-color: #f2f2f2;
+/*#order_table_head {*/
+/*    height: 1em;*/
+/*}*/
+th{
+    border-bottom: solid black 0.3mm;
 }
+#order_header_row{
+    font-weight: bold;
+    font-size: 0.8em;
+}
+
 #order_header_row :nth-child(1){
     width: 100mm;
 }
@@ -226,5 +237,51 @@ tr td:last-child, th:last-child {
 .footer div :nth-child(1){
     margin-right: 50px;
 }
+
+
+/*2. PAGE*/
+.printer_tables{
+    padding: 1mm;
+}
+    .printer_table_container{
+        margin-top: 3mm;
+    }
+        .printer_table_container tr{
+            line-height: 3mm;
+        }
+        .printer_table_container tr :last-child{
+            width: 30mm;
+        }
+        .printer_table_container tr :nth-child(5){
+            width: 40mm;
+        }
+            .printer_table {
+            width: 100%;
+            border-collapse: collapse;
+            border-bottom: solid black 0.2mm;
+        }
+                .printer_table th{
+            font-size: 0.9em;
+        }
+                .printer_table th, .printer_table td {
+            padding: 1mm;
+            text-align: center;
+            font-size: 0.8em;
+        }
+            .printer_rent{
+                border-top: none;
+            }
+                .printer_rent tr :nth-child(2){
+                    width: 40mm;
+                }
+                .printer_rent tr :nth-child(1){
+                    text-align: center;
+                }
+                .printer_rent th, .printer_rent td{
+                        text-align: center;
+                        font-size: 0.8em;
+                        padding: 1mm;
+                    }
+
 
 

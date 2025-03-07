@@ -5,6 +5,7 @@ import com.itextpdf.html2pdf.HtmlConverter;
 //import cz.cvut.printer_rental.config.PathConfigRecord;
 import com.itextpdf.layout.font.FontProvider;
 import cz.cvut.printer_rental.model.Invoice;
+import cz.cvut.printer_rental.model.PrinterStateCopy;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -12,14 +13,14 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
+import java.text.DecimalFormat;
+import java.util.*;
 
 @Component
 public class PDFGenerator {
+    private static final DecimalFormat df = new DecimalFormat("0.00");
 
-//    private static PathConfigRecord pathConfigRecord;
+ //    private static PathConfigRecord pathConfigRecord;
 //
 //    @Autowired
 //    public PDFGenerator(PathConfigRecord pathConfigRecord) {
@@ -28,17 +29,18 @@ public class PDFGenerator {
 
     private static final String OUTPUT_DIR = "C:\\IdeaProjects\\Copy_Control\\InvoiceOutput";
     private static final String SOURCE_FILE = "/InvoiceTemplate.html";
-
+    private static final String PRINTER_TABLE_TEMPLATE = "/PrinterInvoiceTable";
 
     public static void generatePDF(Invoice invoice, String fileName) throws IOException {
         try {
             String HTMLTemplate = LoadTemplate();
             Map<String, Object> data = getValueMap(invoice);
             String fillData = replaceData(HTMLTemplate, data);
+            String fillRows = fillRows(fillData,makeRows(invoice));
+            String fillTables = fillTables(fillRows,makeTables(invoice));
 
 
-
-            convertHTMLToPDF(fillData, OUTPUT_DIR+"/"+fileName);
+            convertHTMLToPDF(fillTables, OUTPUT_DIR+"/"+fileName);
 
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -54,7 +56,6 @@ public class PDFGenerator {
         }
         return new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
     }
-
     private static  Map<String, Object> getValueMap(Invoice invoice) {
         Objects.requireNonNull(invoice);
         Map<String, Object> valueMap = new HashMap<>();
@@ -69,6 +70,8 @@ public class PDFGenerator {
             valueMap.put("<--CustomerAddressPSCCity-->", invoice.getCustomer().getAddress().getPostalCode()+invoice.getCustomer().getAddress().getCity());
             valueMap.put("<--DIC-->", (invoice.getCustomer().getDic()!=null) ? invoice.getCustomer().getDic() : "---");
             valueMap.put("<--IC-->", (invoice.getCustomer().getIco()!=null) ? invoice.getCustomer().getIco() : "---");
+//            INVOICE NUMBER
+            valueMap.put("<--CF-->", invoice.getInvoiceNumber());
 //            DESCRIPTION
             valueMap.put("<--orderDescription-->", "TODO Pronajem");
 
@@ -84,6 +87,94 @@ public class PDFGenerator {
         }
         return template;
     }
+
+    private static String fillRows (String template, String rows ) {
+        template = template.replace("<--tableBody-->", rows);
+        return template;
+    }
+    private static String makeRows(Invoice invoice) {
+        List<PrinterStateCopy> prinerCopyList = invoice.getPrinterStateCopies();
+        if (prinerCopyList.isEmpty()) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        DecimalFormat df = new DecimalFormat("#.00");
+        for (PrinterStateCopy printerCopy : prinerCopyList) {
+            sb.append(makeRow(printerCopy));
+        }
+        return sb.toString();
+    }
+    private static String makeRow(PrinterStateCopy prinerCopy) {
+        return "<tr>" +
+                "<td> Ponajem "+prinerCopy.getPrinter().getPrinterModel().getModelName()+"</td>"+
+                "<td>"+1+"</td>"+
+                "<td>"+1+"</td>"+
+                "<td></td>"+
+                "<td>" + df.format(prinerCopy.getTotalPrice()) + ",-</td>";
+    }
+
+    private static String fillTables (String template, String tables) {
+        template = template.replace("<--PrintersTables-->", tables);
+        return template;
+    }
+    private static String makeTables(Invoice invoice) throws IOException {
+        List<PrinterStateCopy> prinerCopyList = invoice.getPrinterStateCopies();
+        if (prinerCopyList.isEmpty()) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        String tableTemplate = LoadTableTemplate();
+        for (PrinterStateCopy printerCopy : prinerCopyList) {
+            sb.append(makeTable(printerCopy, tableTemplate));
+        }
+        return sb.toString();
+    }
+    private static String makeTable(PrinterStateCopy printerCopy, String tableTemplate) throws IOException {
+        return replaceData(tableTemplate, getPrinterTableMap(printerCopy));
+    }
+
+    private static String LoadTableTemplate() throws IOException {
+        InputStream inputStream = PDFGenerator.class.getResourceAsStream(PRINTER_TABLE_TEMPLATE);
+        if (inputStream == null) {
+            throw new IOException("Template file not found: " + PRINTER_TABLE_TEMPLATE);
+        }
+        return new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
+    }
+    private static Map<String,Object> getPrinterTableMap(PrinterStateCopy printerStateCopy) {
+        Objects.requireNonNull(printerStateCopy);
+        Map<String, Object> valueMap = new HashMap<>();
+        try {
+//            COLOR
+            valueMap.put("<--ColorStateSTART-->", printerStateCopy.getNumOfColorCopy());
+            valueMap.put("<--ColorStateEND-->", printerStateCopy.getCurrentNumOfColorCopy());
+            valueMap.put("<--ColorDiff-->", printerStateCopy.getCurrentNumOfColorCopy() - printerStateCopy.getNumOfColorCopy());
+            valueMap.put("<--ColorPricePerCopy-->", df.format(printerStateCopy.getColorPricePerCopy()));
+            valueMap.put("<--ColorTotalPrice-->", (df.format((printerStateCopy.getCurrentNumOfColorCopy() - printerStateCopy.getNumOfColorCopy())*printerStateCopy.getColorPricePerCopy())));
+//            BW
+            valueMap.put("<--BWStateSTART-->", printerStateCopy.getNumOfBWCopy());
+            valueMap.put("<--BWStateEND-->", printerStateCopy.getCurrentNumOfBWCopy());
+            valueMap.put("<--BWDiff-->", printerStateCopy.getCurrentNumOfBWCopy() - printerStateCopy.getNumOfBWCopy());
+            valueMap.put("<--BWPricePerCopy-->", df.format(printerStateCopy.getBwPricePerCopy()));
+            valueMap.put("<--BWTotalPrice-->", df.format((printerStateCopy.getCurrentNumOfBWCopy() -printerStateCopy.getNumOfBWCopy())* printerStateCopy.getBwPricePerCopy()));
+//            RENT
+            valueMap.put("<--rentPrice-->", df.format(printerStateCopy.getRentPrice()));
+            valueMap.put("<--totalRentPrice-->",df.format(printerStateCopy.getRentPrice()*3));
+        }catch (Exception e) {
+            e.printStackTrace();
+        }
+        return valueMap;
+    }
+
+
+
+
+
+
+
+
+
+
+
 
     private static void convertHTMLToPDF(String filledHTML, String outputPath) throws IOException {
         try {
@@ -101,7 +192,6 @@ public class PDFGenerator {
             e.printStackTrace();
         }
     }
-
     private void fillPlace(String targetTag, String replacement) {
         // Placeholder for fill logic
     }
