@@ -6,7 +6,6 @@ import com.itextpdf.html2pdf.HtmlConverter;
 import com.itextpdf.layout.font.FontProvider;
 import cz.cvut.printer_rental.model.Invoice;
 import cz.cvut.printer_rental.model.PrinterStateCopy;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.io.FileOutputStream;
@@ -27,20 +26,21 @@ public class PDFGenerator {
 //        PDFGenerator.pathConfigRecord = pathConfigRecord;
 //    }
 
+
     private static final String OUTPUT_DIR = "C:\\IdeaProjects\\Copy_Control\\InvoiceOutput";
     private static final String SOURCE_FILE = "/InvoiceTemplate.html";
     private static final String PRINTER_TABLE_TEMPLATE = "/PrinterInvoiceTable";
 
-    public static void generatePDF(Invoice invoice, String fileName) throws IOException {
+    public static void generatePDF(Invoice invoice) {
         try {
             String HTMLTemplate = LoadTemplate();
-            Map<String, Object> data = getValueMap(invoice);
-            String fillData = replaceData(HTMLTemplate, data);
-            String fillRows = fillRows(fillData,makeRows(invoice));
+            String fillCustomerData = fillCustomerData(HTMLTemplate,invoice);
+            String fillRows = fillRows(fillCustomerData,makeRows(invoice));
             String fillTables = fillTables(fillRows,makeTables(invoice));
 
 
-            convertHTMLToPDF(fillTables, OUTPUT_DIR+"/"+fileName);
+
+            convertHTMLToPDF(fillTables, OUTPUT_DIR+"/"+"Invoice_"+invoice.getInvoiceNumber()+".pdf");
 
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -56,7 +56,18 @@ public class PDFGenerator {
         }
         return new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
     }
-    private static  Map<String, Object> getValueMap(Invoice invoice) {
+
+    private static String replaceData(String template, Map<String, Object> valueMap) {
+        for (Map.Entry<String, Object> entry : valueMap.entrySet()) {
+            template = template.replace(entry.getKey(), String.valueOf(entry.getValue()));
+        }
+        return template;
+    }
+
+    private static String fillCustomerData(String template, Invoice invoice) {
+        return replaceData(template, getCustomerValueMap(invoice));
+    }
+    private static  Map<String, Object> getCustomerValueMap(Invoice invoice) {
         Objects.requireNonNull(invoice);
         Map<String, Object> valueMap = new HashMap<>();
         try {
@@ -74,19 +85,15 @@ public class PDFGenerator {
             valueMap.put("<--CF-->", invoice.getInvoiceNumber());
 //            DESCRIPTION
             valueMap.put("<--orderDescription-->", "TODO Pronajem");
-
+//            PRICE
+            valueMap.put("<--CenaBezDPH-->", df.format(invoice.getTotalPrice())+",-");
+            valueMap.put("<--DPH-->", df.format(invoice.getTotalPrice()*0.21)+",-");
+            valueMap.put("<--CenaCelkem-->", df.format(invoice.getTotalPrice()+(invoice.getTotalPrice()*0.21))+",-");
         }catch (Exception e) {
             e.printStackTrace();
         }
         return valueMap;
     };
-
-    private static String replaceData(String template, Map<String, Object> valueMap) {
-        for (Map.Entry<String, Object> entry : valueMap.entrySet()) {
-            template = template.replace(entry.getKey(), String.valueOf(entry.getValue()));
-        }
-        return template;
-    }
 
     private static String fillRows (String template, String rows ) {
         template = template.replace("<--tableBody-->", rows);

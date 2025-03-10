@@ -292,7 +292,6 @@ public class CustomerService extends AbstractCrudService<Customer> {
     }
   }
 
-  @Transactional
   private void checkForDuplicates(Customer entity) {
     Objects.requireNonNull(entity); // Kontrola, že entita není null
 

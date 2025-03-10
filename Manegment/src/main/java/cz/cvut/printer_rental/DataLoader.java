@@ -139,9 +139,9 @@ public class DataLoader implements CommandLineRunner {
     printers.forEach(printer -> {
       try {
         printerService.setCurrentNumOfBwCopy(printer.getId(),
-            printer.getCURRENTNumOfBWCopy() + random.nextInt(0, 200000));
+            printer.getCURRENTNumOfBWCopy() + random.nextInt(0, 200));
         printerService.setCurrentNumOfColorCopy(printer.getId(),
-            printer.getCURRENTNumOfColorCopy() + random.nextInt(0, 200000));
+            printer.getCURRENTNumOfColorCopy() + random.nextInt(0, 100));
       } catch (Exception e) {
         logger.warn(e.getMessage());
       }
@@ -154,7 +154,7 @@ public class DataLoader implements CommandLineRunner {
     List<SparePart> spareParts2 = spareParts.subList(5, 10);
     List<SparePart> spareParts3 = spareParts.subList(10, 15);
 
-    try {
+  /*  try {
 
       // ******************************* Create two Repairments *************************************************
 
@@ -188,7 +188,7 @@ public class DataLoader implements CommandLineRunner {
 
     } catch (Exception e) {
       logger.warn(e.getMessage());
-    }
+    }*/
 
     // ******************************* CLOSING INVOICES BY QUARTER YEAR*************************************************
     try {
@@ -303,7 +303,7 @@ public class DataLoader implements CommandLineRunner {
     try {
       QuarterYear quarterYear = quarterYearService.getCurrentQuarterYear();
       List<Invoice> invoices = invoiceService.findInvoicesByQuarterYearId(quarterYear.getId());
-      PDFGenerator.generatePDF(invoices.get(1), "Invoice1.pdf");
+      PDFGenerator.generatePDF(invoices.get(1));
     }catch (Exception e) {
       System.out.println(e);
       logger.warn(e.getMessage());
