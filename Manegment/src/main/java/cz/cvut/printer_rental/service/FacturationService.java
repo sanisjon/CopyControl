@@ -112,9 +112,12 @@ public class FacturationService {
     }
   }
 
-  // CLOSE INVOICE GENERATE NEW INVOICE AND SET TO CUSTOMER
-  // This function close Invoice at current state Set new Invoice to preview
-  // customer and establish his Printers
+  /* CLOSE INVOICE
+     SET INVOICE NUMBER
+     GENERATE NEW INVOICE AND SET TO CUSTOMER
+     This function close Invoice at current state Set new Invoice to preview
+     customer and establish his Printers
+   */
   @Transactional
   public void closeInvoiceAndResetPrinters(Integer invoiceId) {
     try {
@@ -123,7 +126,6 @@ public class FacturationService {
       Objects.requireNonNull(invoice);
 
       // Close Current Invoice
-
       invoice.setActual(false);
       invoice.setInvoiceNumber(invoiceNumberGenerator.generateInvoiceNumber(invoice));
       invoice.setDateOfCreation(LocalDateTime.now());

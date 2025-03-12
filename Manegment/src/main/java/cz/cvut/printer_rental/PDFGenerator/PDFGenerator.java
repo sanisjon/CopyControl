@@ -33,6 +33,7 @@ public class PDFGenerator {
 
     public static void generatePDF(Invoice invoice) {
         try {
+            System.out.println("Generating PDF..."+invoice.getId());
             String HTMLTemplate = LoadTemplate();
             String fillCustomerData = fillCustomerData(HTMLTemplate,invoice);
             String fillRows = fillRows(fillCustomerData,makeRows(invoice));

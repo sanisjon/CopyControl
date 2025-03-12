@@ -38,7 +38,6 @@ public class UserService extends AbstractCrudService<User> {
   }
 
   @Override
-  @Transactional
   public void save(User entity) {
     try {
       checkForDuplicates(entity);

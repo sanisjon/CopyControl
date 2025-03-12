@@ -25,7 +25,6 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 
 import java.util.List;
-
 @Configuration
 @EnableWebSecurity // Allows Spring Security
 @EnableMethodSecurity // Allow methods to be secured using annotation @PreAuthorize and @PostAuthorize

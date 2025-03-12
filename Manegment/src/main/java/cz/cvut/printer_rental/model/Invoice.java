@@ -96,8 +96,10 @@ public class Invoice extends AbstractEntity {
         "   TotalPrice=" + (totalPrice) + "\n" +
         "   Actual=" + actual + "\n" +
         "   QuarterYear=" + (quarterYear != null ? quarterYear.toString() : "No quarter") + "\n" +
-        // " ServiceRecords=" + (serviceRecords != null ? serviceRecords.size() : 0) + "
-        // service records\n" +
+          // " ServiceRecords=" + (serviceRecords != null ? serviceRecords.size() : 0) + "
+          // service records\n" +
+        "   InvoiceNumber=" + (invoiceNumber != null ? invoiceNumber:"null") + "\n" +
+        "   ID: "+ getId()+
         '}';
   }
 

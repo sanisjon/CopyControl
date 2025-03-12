@@ -9,6 +9,7 @@ import cz.cvut.printer_rental.model.Invoice;
 import cz.cvut.printer_rental.model.Printer;
 import cz.cvut.printer_rental.model.QuarterYear;
 import cz.cvut.printer_rental.model.Customer;
+import jakarta.persistence.NoResultException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -107,7 +108,21 @@ public class InvoiceService extends AbstractCrudService<Invoice> {
       Invoice invoice = invoiceDao.findInvoiceByHighestInvoiceNumber();
       return Optional.of(invoice);
     }catch (Exception e){
+      logger.error("Finding Invoice with highest InvoiceNumber {}", e.getMessage());
       return Optional.empty();
+    }
+  }
+
+  @Transactional
+  public Invoice findByInvoiceNumber(Integer invoiceNumber) {
+    try {
+      return invoiceDao.findByInvoiceNumber(invoiceNumber);
+    }catch (NoResultException e){
+      logger.error("No Invoice was found by InvoiceNumber {}",e.getMessage());
+      return null;
+    }catch (Exception e) {
+      logger.error("Find by InvoiceNumber {}",e.getMessage());
+      return null;
     }
   }
 

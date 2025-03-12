@@ -12,6 +12,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.autoconfigure.info.ProjectInfoProperties;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,6 +22,7 @@ import java.util.List;
 import java.util.Random;
 
 @Slf4j
+@Order(2)
 @Component
 public class DataLoader implements CommandLineRunner {
 
@@ -154,7 +156,7 @@ public class DataLoader implements CommandLineRunner {
     List<SparePart> spareParts2 = spareParts.subList(5, 10);
     List<SparePart> spareParts3 = spareParts.subList(10, 15);
 
-  /*  try {
+  try {
 
       // ******************************* Create two Repairments *************************************************
 
@@ -188,7 +190,8 @@ public class DataLoader implements CommandLineRunner {
 
     } catch (Exception e) {
       logger.warn(e.getMessage());
-    }*/
+    }
+
 
     // ******************************* CLOSING INVOICES BY QUARTER YEAR*************************************************
     try {
