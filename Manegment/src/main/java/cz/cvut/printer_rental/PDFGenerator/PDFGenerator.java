@@ -2,22 +2,21 @@ package cz.cvut.printer_rental.PDFGenerator;
 
 import com.itextpdf.html2pdf.ConverterProperties;
 import com.itextpdf.html2pdf.HtmlConverter;
-//import cz.cvut.printer_rental.config.PathConfigRecord;
 import com.itextpdf.layout.font.FontProvider;
 import cz.cvut.printer_rental.model.Invoice;
 import cz.cvut.printer_rental.model.PrinterStateCopy;
 import org.springframework.stereotype.Component;
 
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
+import java.io.*;
 import java.nio.charset.StandardCharsets;
-import java.text.DecimalFormat;
+import java.text.*;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 @Component
 public class PDFGenerator {
     private static final DecimalFormat df = new DecimalFormat("0.00");
+    private static final DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yyyy");
 
  //    private static PathConfigRecord pathConfigRecord;
 //
@@ -40,8 +39,11 @@ public class PDFGenerator {
             String fillTables = fillTables(fillRows,makeTables(invoice));
 
 
+            String pdfPath = OUTPUT_DIR + "/Invoice_" + invoice.getInvoiceNumber() + ".pdf";
+            convertHTMLToPDF(fillTables, pdfPath);
 
-            convertHTMLToPDF(fillTables, OUTPUT_DIR+"/"+"Invoice_"+invoice.getInvoiceNumber()+".pdf");
+//            signPDF(pdfPath, OUTPUT_DIR + "/Signed_Invoice_" + invoice.getInvoiceNumber() + ".pdf");
+
 
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -57,7 +59,6 @@ public class PDFGenerator {
         }
         return new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
     }
-
     private static String replaceData(String template, Map<String, Object> valueMap) {
         for (Map.Entry<String, Object> entry : valueMap.entrySet()) {
             template = template.replace(entry.getKey(), String.valueOf(entry.getValue()));
@@ -73,9 +74,9 @@ public class PDFGenerator {
         Map<String, Object> valueMap = new HashMap<>();
         try {
 //            INVOICE DATE INFO
-            valueMap.put("<--DaVy-->", invoice.getDateOfCreation());
-            valueMap.put("<--DaSp-->", "TODO");
-            valueMap.put("<--DUZP-->", "TODO");
+            valueMap.put("<--DaVy-->", invoice.getDateOfCreation().format(DATE_TIME_FORMATTER));
+            valueMap.put("<--DaSp-->", invoice.getDateOfCreation().toLocalDate().plusDays(14).format(DATE_TIME_FORMATTER));
+            valueMap.put("<--DUZP-->", invoice.getDateOfCreation().format(DATE_TIME_FORMATTER));
 //            RECEIVER INFO
             valueMap.put("<--CustomerName-->", invoice.getCustomer().getName());
             valueMap.put("<--CustomerAddressStreet-->", invoice.getCustomer().getAddress().getStreet());
@@ -176,14 +177,6 @@ public class PDFGenerator {
 
 
 
-
-
-
-
-
-
-
-
     private static void convertHTMLToPDF(String filledHTML, String outputPath) throws IOException {
         try {
             FileOutputStream outputStream = new FileOutputStream(outputPath);
@@ -199,8 +192,5 @@ public class PDFGenerator {
         }catch (Exception e) {
             e.printStackTrace();
         }
-    }
-    private void fillPlace(String targetTag, String replacement) {
-        // Placeholder for fill logic
     }
 }
