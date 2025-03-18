@@ -213,7 +213,7 @@ public class DataLoader implements CommandLineRunner {
     }
 
     // ******************************* Create NEW REPAIRMENTS *************************************************
-    Printer myPrinter3 = printers.get(2);
+/*    Printer myPrinter3 = printers.get(2);
     try {
       List<RepairItem> repairItems = spareParts1.stream()
           .map(sp -> repairItemService.CreateRepairItem(sp.getId(), 1, 100))
@@ -233,9 +233,9 @@ public class DataLoader implements CommandLineRunner {
 
     } catch (Exception e) {
       logger.warn(e.getMessage());
-    }
+    }*/
     // ******************************* CLOSING INVOICES BY NEXT QUARTER YEAR*************************************************
-    try {
+  /*  try {
       QuarterYear quarterYear = quarterYearService.getCurrentQuarterYear();
       QuarterYear next = quarterYearService.getNextQuarterYear(quarterYear);
       System.out.println(next);
@@ -254,50 +254,50 @@ public class DataLoader implements CommandLineRunner {
     } catch (Exception e) {
       logger.warn(e.getMessage());
     }
-
+*/
 
 
     // ******************************* GENERATE QUARTER TEST *************************************************
-
-//    try {
-//      System.out.println("Generating quarteryears");
-//      QuarterYear quarterYear = quarterYearService.getCurrentQuarterYear();
-//      QuarterYear next = quarterYearService.getNextQuarterYear(quarterYear);
-//      for (int i = 0; i < 10; i++) {
-//        System.out.println(next);
-//        next = quarterYearService.getNextQuarterYear(next);
-//      }
-//      System.out.println(next);
-//    } catch (Exception e) {
-//      e.printStackTrace();
-//      throw new RuntimeException(e);
-//    }
+/*
+    try {
+      System.out.println("Generating quarteryears");
+      QuarterYear quarterYear = quarterYearService.getCurrentQuarterYear();
+      QuarterYear next = quarterYearService.getNextQuarterYear(quarterYear);
+      for (int i = 0; i < 10; i++) {
+        System.out.println(next);
+        next = quarterYearService.getNextQuarterYear(next);
+      }
+      System.out.println(next);
+    } catch (Exception e) {
+      e.printStackTrace();
+      throw new RuntimeException(e);
+    }*/
 
     // ******************************* CLOSING INVOICES MULTI YEAR TEST*************************************************
-    //    QuarterYear quarterYear = quarterYearService.getCurrentQuarterYear();
-    //    QuarterYear next = quarterYearService.getNextQuarterYear(quarterYear);
-    //    QuarterYear nextNext;
-    //
-    //    System.out.println("************************* CLOSING MULTIPLE QUARTER YEAR **************************");
-    //    for (int i = 0; i < 10
-    //
-    //            ; i++) {
-    //      nextNext = quarterYearService.getNextQuarterYear(next);
-    //      System.out.println(nextNext);
-    //      List<Invoice> invoices = invoiceService.findInvoicesByQuarterYearId(nextNext.getId());
-    //      System.out.println("Invoice size: " + invoices.size() + "\n");
-    //      invoices.forEach(invoice -> {
-    //        try {
-    //          System.out.println("calculateInvoicePrinters");
-    //          facturationService.calculateInvoicePrinters(invoice.getId());
-    //          System.out.println("closeInvoiceAndResetPrinters");
-    //          facturationService.closeInvoiceAndResetPrinters(invoice.getId());
-    //        } catch (Exception e) {
-    //          logger.error(e.getMessage());
-    //        }
-    //      });
-    //      next = nextNext;
-    //    }
+/*        QuarterYear quarterYear = quarterYearService.getCurrentQuarterYear();
+        QuarterYear next = quarterYearService.getNextQuarterYear(quarterYear);
+        QuarterYear nextNext;
+
+        System.out.println("************************* CLOSING MULTIPLE QUARTER YEAR **************************");
+        for (int i = 0; i < 10
+
+                ; i++) {
+          nextNext = quarterYearService.getNextQuarterYear(next);
+          System.out.println(nextNext);
+          List<Invoice> invoices = invoiceService.findInvoicesByQuarterYearId(nextNext.getId());
+          System.out.println("Invoice size: " + invoices.size() + "\n");
+          invoices.forEach(invoice -> {
+            try {
+              System.out.println("calculateInvoicePrinters");
+              facturationService.calculateInvoicePrinters(invoice.getId());
+              System.out.println("closeInvoiceAndResetPrinters");
+              facturationService.closeInvoiceAndResetPrinters(invoice.getId());
+            } catch (Exception e) {
+              logger.error(e.getMessage());
+            }
+          });
+          next = nextNext;
+        }*/
 
 
     // ******************************* INVOICES PDF GEN  *************************************************
@@ -305,12 +305,13 @@ public class DataLoader implements CommandLineRunner {
     try {
       QuarterYear quarterYear = quarterYearService.getCurrentQuarterYear();
       List<Invoice> invoices = invoiceService.findInvoicesByQuarterYearId(quarterYear.getId());
-      PDFGenerator.generatePDF(invoices.get(1));
+      invoices.forEach(invoice -> {
+        PDFGenerator.generatePDF(invoice);
+      });
     }catch (Exception e) {
       System.out.println(e);
       logger.warn(e.getMessage());
     }
-
 
 
     System.out.println("LOADING HAS FINISHED");

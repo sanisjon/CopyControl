@@ -48,4 +48,7 @@ public class QuarterYear extends AbstractEntity {
                 "}";
     }
 
+    public String getTimePeriod() {
+        return firstMonth.getMonthName() + "-" + lastMonth.getMonthName()+"/"+currentYear;
+    }
 }

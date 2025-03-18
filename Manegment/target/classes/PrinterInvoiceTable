@@ -1,0 +1,48 @@
+<div class="printer_table_container">
+                <table class="printer_table">
+                    <thead>
+                    <tr>
+                        <th>Typ tisku</th>
+                        <th>Počáteční stav</th>
+                        <th>Konečný stav</th>
+                        <th>Rozdíl</th>
+                        <th>Cena za jednu kopii</th>
+                        <th>Cena celkem</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>A4-Col</td>
+                        <td><--ColorStateSTART--></td>
+                        <td><--ColorStateEND--></td>
+                        <td><--ColorDiff--></td>
+                        <td><--ColorPricePerCopy--></td>
+                        <td><--ColorTotalPrice--></td>
+                    </tr>
+                    <tr>
+                        <td>A4-BW</td>
+                        <td><--BWStateSTART--></td>
+                        <td><--BWStateEND--></td>
+                        <td><--BWDiff--></td>
+                        <td><--BWPricePerCopy--></td>
+                        <td><--BWTotalPrice--></td>
+                    </tr>
+                    </tbody>
+                </table>
+                <table class="printer_rent">
+                    <thead>
+                        <tr>
+                            <th>Cena pronájmu/měsíc</th>
+                            <th>Počet měsíců</th>
+                            <th>Cena celkem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><--rentPrice--></td>
+                            <td>3</td>
+                            <td><--totalRentPrice--></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>

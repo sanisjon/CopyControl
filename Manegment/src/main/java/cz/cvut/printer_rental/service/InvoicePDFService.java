@@ -34,7 +34,6 @@ public class InvoicePDFService extends AbstractCrudService<Invoice> {
     protected BaseDao<Invoice> selfDao() {
         return invoiceDao;
     }
-
     public File getInvoicePdfFileByInvoiceID(Integer invoiceId) throws Exception{
         Invoice invoice = invoiceDao.find(invoiceId);
         if(invoice.getInvoiceNumber() == null) {

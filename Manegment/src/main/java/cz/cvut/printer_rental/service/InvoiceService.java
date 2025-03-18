@@ -108,7 +108,7 @@ public class InvoiceService extends AbstractCrudService<Invoice> {
       Invoice invoice = invoiceDao.findInvoiceByHighestInvoiceNumber();
       return Optional.of(invoice);
     }catch (Exception e){
-      logger.error("Finding Invoice with highest InvoiceNumber {}", e.getMessage());
+      logger.warn("Finding Invoice with highest InvoiceNumber {}", e.getMessage());
       return Optional.empty();
     }
   }
