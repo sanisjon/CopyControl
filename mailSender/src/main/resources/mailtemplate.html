@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="cs" xmlns:mailto="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oznámení o fakturaci</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f8f8;
+        }
+        .container {
+            max-width: 600px;
+            background: #ffffff;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        p {
+            font-size: 16px;
+            color: #555;
+        }
+        .footer {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #888;
+            text-align: center;
+        }
+        .btn {
+            display: block;
+            width: 200px;
+            text-align: center;
+            margin: 20px auto;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        .company-info {
+            display: flex;
+            flex-direction: row;
+            margin-top: 30px;
+            padding: 15px;
+            background: #f8f8f8;
+            border-top: 2px solid #007bff;
+            font-size: 14px;
+            color: #666;
+        }
+        .company-info img {
+            margin-bottom: 10px;
+            margin-right: 10px;
+        }
+        .company-info a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .company-info a:hover {
+            text-decoration: underline;
+        }
+        .company{
+            display: flex;
+            flex-direction: column;
+        }
+        .company-row{
+            display: flex;
+            flex-direction: column;
+        }
+        .company-info p{
+            font-size: 16px;
+            margin: 3px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Oznámení o fakturaci</h1>
+    <p>Vážený/á zákazníku,</p>
+    <p>zasíláme Vám fakturu za období <strong>[OBDOBÍ]</strong>. Faktura je přiložena v příloze tohoto e-mailu.</p>
+    <p>V případě jakýchkoliv dotazů nás neváhejte kontaktovat.</p>
+
+    <!-- Firemní informace -->
+    <div class="company-info">
+        <img src="logo_rs.png" alt="Logo společnosti">
+        <div class="company">
+            <p><strong>R.S COPY</strong></p>
+            <div class="company-row">
+                    <p>Tel: 608 765 422    Web: <a href="www.rscopy.cz">www.rscopy.cz</a></p>
+                    <p>Email: <a href="mailto:rscopy@centrum.cz">rscopy@centrum.cz</a> IČO: 45303207</p>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

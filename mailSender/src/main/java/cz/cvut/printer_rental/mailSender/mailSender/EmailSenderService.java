@@ -1,17 +1,33 @@
 package cz.cvut.printer_rental.mailSender.mailSender;
 
+import cz.cvut.printer_rental.dto.request.MailInfoDTO;
+import jakarta.mail.internet.MimeMessage;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 
 @Service
 public class EmailSenderService {
+    private static final Logger logger = LoggerFactory.getLogger(EmailSenderService.class);
     private final JavaMailSender mailSender;
+    private final MessageBuilder messageBuilder;
 
     @Autowired
-    public EmailSenderService(JavaMailSender mailSender) {
+    public EmailSenderService(JavaMailSender mailSender, MessageBuilder messageBuilder) {
         this.mailSender = mailSender;
+        this.messageBuilder = messageBuilder;
     }
 
-
+    public void sendEmail(MailInfoDTO mailInfoDTO) {
+        try {
+            MimeMessage message = messageBuilder.buildEmailMessage(mailSender, mailInfoDTO);
+            message.setFrom("rscopy.fakturace@gmail.com");
+            mailSender.send(message);
+        }catch (Exception e) {
+            logger.error("Send email failed due to: {}", e.getMessage());
+        }
+    }
 }
