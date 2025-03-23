@@ -124,40 +124,43 @@ body { border-collapse: collapse; font-family: Arial, sans-serif; margin: 0; pad
     font-size: 0.8em;
 }
 .order_table {
-    display: flex;
     width: 100%;
 }
 table {
+
     width: 100%;
     border-collapse: collapse;
-    border: 0.6mm solid black;
+    border: solid black 0.4mm ;
+
     border-radius: 1mm;
 }
 th, td {
     padding: 2mm;
-    border-left: 0.3mm solid black;
-    border-right: 0.3mm solid black;
+    border-left:  solid black 0.3mm;
+    border-right: solid black 0.3mm;
 }
-/*#order_table_head {*/
-/*    height: 1em;*/
-/*}*/
 th{
-    border-bottom: solid black 0.3mm;
+    border-bottom: solid black 0.4mm;
 }
 #order_header_row{
     font-weight: bold;
     font-size: 0.8em;
 }
-
 #order_header_row :nth-child(1){
     width: 100mm;
 }
 #order_header_row :nth-child(2){
-    width: 10mm
+    /*width: 10mm*/
 }
 #order_header_row :nth-child(3) {
-    width: 15mm
+    /*width: 10mm*/
 }
+#order_header_row :nth-child(4) {
+    /*width: 20mm*/
+}
+#order_header_row :nth-child(5) {
+     /*width: 100%*/
+ }
 
 /* Align only the first column to the left */
 tr td:first-child, th:first-child {
@@ -176,11 +179,12 @@ tr td:last-child, th:last-child {
 }
 
 .sum_table{
-    width: 189mm;
+    /*width: 100%;*/
+
     display: flex;
-    flex-direction: row;
-    border-right: solid black 0.6mm;
-    border-left: solid black 2px;
+    /*flex-direction: row;*/
+    border-right: solid black 0.4mm;
+    border-left: solid black 0.4mm;
     border-collapse: collapse;
 }
 
@@ -219,7 +223,7 @@ tr td:last-child, th:last-child {
 
 .footer{
     display: grid;
-    border: solid black 2px;
+    border: solid black 0.3mm;
     padding: 5px;
 }
 .footer span {

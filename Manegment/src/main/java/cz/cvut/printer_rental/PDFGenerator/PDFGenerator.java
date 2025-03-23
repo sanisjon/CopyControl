@@ -153,6 +153,8 @@ public class PDFGenerator {
         Objects.requireNonNull(printerStateCopy);
         Map<String, Object> valueMap = new HashMap<>();
         try {
+//            NAME
+            valueMap.put("<--PrinterName-->", printerStateCopy.getPrinter().getPrinterModel().getModelName());
 //            COLOR
             valueMap.put("<--ColorStateSTART-->", printerStateCopy.getNumOfColorCopy());
             valueMap.put("<--ColorStateEND-->", printerStateCopy.getCurrentNumOfColorCopy());

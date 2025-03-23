@@ -39,13 +39,13 @@ public class MessageBuilder {
                     .append(mailInfo.getTimePeriod())
                     .append(END);
             helper.setText(b.toString(), true);
-
+//            touch PDF
             byte[] fileBytes = fileService.getFileByInvoiceId(mailInfo.getInvoiceId());
             if (fileBytes != null) {
                 ByteArrayResource byteArrayResource = new ByteArrayResource(fileBytes);
                 helper.addAttachment("faktura_"+mailInfo.getTimePeriod()+".pdf", byteArrayResource);
             }else{
-                System.out.println("Soubor nenalezen");
+                logger.error("File not found for invoice id:"+mailInfo.getInvoiceId());
             }
 
         } catch (MessagingException e) {

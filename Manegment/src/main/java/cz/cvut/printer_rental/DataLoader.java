@@ -44,6 +44,7 @@ public class DataLoader implements CommandLineRunner {
   private final FacturationService facturationService;
 
   private final RepairItemService repairItemService;
+  private final MailQueueService mailQueueService;
 
   private final PrinterServiceFacade printerServiceFacade;
   private final ServiceRecordService serviceRecordService;
@@ -52,7 +53,7 @@ public class DataLoader implements CommandLineRunner {
   public DataLoader(CustomerService customerService, PrinterService printerService, ModelService modelService,
                     BrandDao brandDao, BrandService brandService, SparePartService sparePartService, InvoiceService invoiceService,
                     InvoiceDao invoiceDao, QuarterYearService quarterYearService, FacturationService facturationService,
-                    ProjectInfoProperties projectInfoProperties, RepairItemService repairItemService,
+                    ProjectInfoProperties projectInfoProperties, RepairItemService repairItemService, MailQueueService mailQueueService,
                     PrinterServiceFacade printerServiceFacade, ServiceRecordService serviceRecordService, InvoiceNumberGenerator invoiceNumberGenerator) {
     this.customerService = customerService;
     this.printerService = printerService;
@@ -64,7 +65,8 @@ public class DataLoader implements CommandLineRunner {
 
     this.facturationService = facturationService;
     this.repairItemService = repairItemService;
-    this.printerServiceFacade = printerServiceFacade;
+      this.mailQueueService = mailQueueService;
+      this.printerServiceFacade = printerServiceFacade;
     this.serviceRecordService = serviceRecordService;
       this.invoiceNumberGenerator = invoiceNumberGenerator;
   }
@@ -308,8 +310,8 @@ public class DataLoader implements CommandLineRunner {
       invoices.forEach(invoice -> {
         PDFGenerator.generatePDF(invoice);
       });
+      mailQueueService.sendInvoiceToMailQueue(invoices);
     }catch (Exception e) {
-      System.out.println(e);
       logger.warn(e.getMessage());
     }
 
