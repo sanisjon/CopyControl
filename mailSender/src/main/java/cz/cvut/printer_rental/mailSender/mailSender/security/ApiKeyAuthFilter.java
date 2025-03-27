@@ -1,4 +1,4 @@
-package cz.cvut.printer_rental.mailSender.mailSender;
+package cz.cvut.printer_rental.mailSender.mailSender.security;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import jakarta.servlet.FilterChain;

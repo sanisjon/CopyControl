@@ -14,6 +14,7 @@ public class MailInfoDTO {
     private String customerMail;
     private String timePeriod;
     private Integer invoiceId;
+    private byte[] invoiceFile = null;
 
     public MailInfoDTO(Invoice invoice) {
         this.invoiceId = invoice.getId();

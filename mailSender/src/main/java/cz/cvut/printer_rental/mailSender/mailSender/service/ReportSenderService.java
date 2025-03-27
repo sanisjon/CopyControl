@@ -1,0 +1,44 @@
+package cz.cvut.printer_rental.mailSender.mailSender.service;
+
+import cz.cvut.printer_rental.config.MailSendErrorReport;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.*;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+
+@Service
+public class ReportSenderService {
+    private static final Logger logger = LoggerFactory.getLogger(ReportSenderService.class);
+    private static final String REPORT_ENDPOINT = "http://localhost:8080/api/v1/report/mail";
+    private final RestTemplate restTemplate;
+
+
+    @Autowired
+    public ReportSenderService(RestTemplate restTemplate) {
+        this.restTemplate = restTemplate;
+    }
+
+    public void sendReport(MailSendErrorReport report) {
+        if (report.getErrors().isEmpty()) {
+            return;
+        }
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+
+        HttpEntity<MailSendErrorReport> request = new HttpEntity<>(report, headers);
+
+        try {
+            ResponseEntity<String> response = restTemplate.exchange(REPORT_ENDPOINT, HttpMethod.POST, request, String.class);
+            if (response.getStatusCode().is2xxSuccessful()) {
+                logger.info("Report successfully sent to {}", REPORT_ENDPOINT);
+            } else {
+                logger.error("Failed to send report: {}", response.getBody());
+            }
+        } catch (Exception e) {
+            logger.error("Error sending report: {}", e.getMessage());
+        }
+    }
+}

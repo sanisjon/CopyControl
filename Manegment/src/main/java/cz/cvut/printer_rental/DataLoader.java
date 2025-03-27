@@ -45,7 +45,7 @@ public class DataLoader implements CommandLineRunner {
 
   private final RepairItemService repairItemService;
   private final MailQueueService mailQueueService;
-
+private final InvoicePDFService invoicePDFService;
   private final PrinterServiceFacade printerServiceFacade;
   private final ServiceRecordService serviceRecordService;
   private final InvoiceNumberGenerator invoiceNumberGenerator;
@@ -53,7 +53,7 @@ public class DataLoader implements CommandLineRunner {
   public DataLoader(CustomerService customerService, PrinterService printerService, ModelService modelService,
                     BrandDao brandDao, BrandService brandService, SparePartService sparePartService, InvoiceService invoiceService,
                     InvoiceDao invoiceDao, QuarterYearService quarterYearService, FacturationService facturationService,
-                    ProjectInfoProperties projectInfoProperties, RepairItemService repairItemService, MailQueueService mailQueueService,
+                    ProjectInfoProperties projectInfoProperties, RepairItemService repairItemService, MailQueueService mailQueueService, InvoicePDFService invoicePDFService,
                     PrinterServiceFacade printerServiceFacade, ServiceRecordService serviceRecordService, InvoiceNumberGenerator invoiceNumberGenerator) {
     this.customerService = customerService;
     this.printerService = printerService;
@@ -65,8 +65,9 @@ public class DataLoader implements CommandLineRunner {
 
     this.facturationService = facturationService;
     this.repairItemService = repairItemService;
-      this.mailQueueService = mailQueueService;
-      this.printerServiceFacade = printerServiceFacade;
+    this.mailQueueService = mailQueueService;
+    this.invoicePDFService = invoicePDFService;
+    this.printerServiceFacade = printerServiceFacade;
     this.serviceRecordService = serviceRecordService;
       this.invoiceNumberGenerator = invoiceNumberGenerator;
   }
@@ -307,9 +308,12 @@ public class DataLoader implements CommandLineRunner {
     try {
       QuarterYear quarterYear = quarterYearService.getCurrentQuarterYear();
       List<Invoice> invoices = invoiceService.findInvoicesByQuarterYearId(quarterYear.getId());
-      invoices.forEach(invoice -> {
-        PDFGenerator.generatePDF(invoice);
-      });
+//      invoices.forEach(PDFGenerator::generatePDF);
+//      System.out.println("Invoices saved to disk");
+      System.out.println("Sending ");
+//      System.out.println(invoiceService.findById(1));
+//      invoicePDFService.getInvoicePdfFileByInvoiceID(1);
+
       mailQueueService.sendInvoiceToMailQueue(invoices);
     }catch (Exception e) {
       logger.warn(e.getMessage());

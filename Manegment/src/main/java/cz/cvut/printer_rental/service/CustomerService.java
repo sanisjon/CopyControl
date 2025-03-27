@@ -54,7 +54,8 @@ public class CustomerService extends AbstractCrudService<Customer> {
   public void save(Customer entity) {
     Objects.requireNonNull(entity, "Customer cannot be null");
     try {
-      checkForDuplicates(entity);
+//      TODO !!!! Resetovat unikatnost constraint
+//      checkForDuplicates(entity);
       super.save(entity);
       invoiceService.initialInvoiceAssigment(entity);
     } catch (DuplicatePropertyException e) {

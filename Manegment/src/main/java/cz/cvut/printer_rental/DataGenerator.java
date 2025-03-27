@@ -125,7 +125,7 @@ public class DataGenerator {
             company.setCompanyName(companyNames[i]);
             company.setIco("ICO" + (1000 + i));
             company.setDic("CZ" + (1000 + i));
-            company.setEmail("firma" + (i+1) + "@example.com");
+            company.setEmail("jonassanislo@gmail.com");
             company.setAddress(new Address("Ulice " + (i+1), "Praha", "11000", "CZ"));
             company.setPhoneNumber(new PhoneNumber(Integer.toString(420), Integer.toString(11122233*10+ i)));
 
@@ -144,7 +144,7 @@ public class DataGenerator {
             Customer person = new Customer();
             person.setFirstName(personNames[i][0]);
             person.setLastName(personNames[i][1]);
-            person.setEmail("osoba" + (i+1) + "@example.com");
+            person.setEmail("jonassanislo@gmail.com");
             person.setAddress(new Address("Ulice " + (i+1), "Praha", "11000", "CZ"));
             person.setPhoneNumber(new PhoneNumber(Integer.toString(420), Integer.toString(31122233*10+ i)));
 
