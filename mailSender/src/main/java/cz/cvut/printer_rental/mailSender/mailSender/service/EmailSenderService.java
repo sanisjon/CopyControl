@@ -24,16 +24,13 @@ public class EmailSenderService {
         this.messageBuilder = messageBuilder;
     }
 
-    public void sendEmail(MailInfoDTO mailInfoDTO) throws MessagingException {
+    public void sendEmail(MailInfoDTO mailInfoDTO) throws MessagingException,InvoiceFileFetchFailException  {
         try {
             MimeMessage message = messageBuilder.buildEmailMessage(mailSender, mailInfoDTO);
             message.setFrom("rscopy.fakturace@gmail.com");
             mailSender.send(message);
         }catch (MessagingException | InvoiceFileFetchFailException e1){
             throw e1;
-        } catch (Exception e) {
-            logger.error("Send email failed due to: {}", e.getMessage());
-            throw e;
         }
     }
 }

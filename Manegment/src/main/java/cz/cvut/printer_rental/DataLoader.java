@@ -305,19 +305,19 @@ private final InvoicePDFService invoicePDFService;
 
     // ******************************* INVOICES PDF GEN  *************************************************
 
-    try {
-      QuarterYear quarterYear = quarterYearService.getCurrentQuarterYear();
-      List<Invoice> invoices = invoiceService.findInvoicesByQuarterYearId(quarterYear.getId());
+//    try {
+//      QuarterYear quarterYear = quarterYearService.getCurrentQuarterYear();
+//      List<Invoice> invoices = invoiceService.findInvoicesByQuarterYearId(quarterYear.getId());
 //      invoices.forEach(PDFGenerator::generatePDF);
 //      System.out.println("Invoices saved to disk");
-      System.out.println("Sending ");
-//      System.out.println(invoiceService.findById(1));
-//      invoicePDFService.getInvoicePdfFileByInvoiceID(1);
-
-      mailQueueService.sendInvoiceToMailQueue(invoices);
-    }catch (Exception e) {
-      logger.warn(e.getMessage());
-    }
+//      System.out.println("Sending ");
+////      System.out.println(invoiceService.findById(1));
+////      invoicePDFService.getInvoicePdfFileByInvoiceID(1);
+//
+//      mailQueueService.sendInvoiceToMailQueue(invoices);
+//    }catch (Exception e) {
+//      logger.warn(e.getMessage());
+//    }
 
 
     System.out.println("LOADING HAS FINISHED");

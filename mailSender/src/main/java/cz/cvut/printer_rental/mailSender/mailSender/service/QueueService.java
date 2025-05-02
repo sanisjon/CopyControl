@@ -20,15 +20,15 @@ public class QueueService {
         this.mailQueue = mailQueue;
     }
 
+    /*
+    * Load received MailInfoDTO in to queue and check for duplicity
+    * */
     public void loadQueue(List<MailInfoDTO> mailInfoList) {
         System.out.println("Loading queue...");
         mailQueue.addToQueue(mailInfoList);
     }
+    /* Return head of queue if not empty or null*/
     public MailInfoDTO pop(){
-        if(mailQueue.isEmpty()) return null;
         return mailQueue.pop();
-    }
-    public boolean isEmpty() {
-        return mailQueue.isEmpty();
     }
 }

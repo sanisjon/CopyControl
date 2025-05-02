@@ -37,8 +37,9 @@ public class MailQueue {
             listenerNotificationService.notifyListeners();
         }
     }
-
-    public synchronized void addToQueue(MailInfoDTO mailInfoDTO) {
+/*
+* check for duplicity and add to queue*/
+    public synchronized void addToQueue(MailInfoDTO mailInfoDTO) throws AlreadyInQueueException  {
         if (!queue.contains(mailInfoDTO)) {
             queue.add(mailInfoDTO);
         } else {
@@ -47,6 +48,8 @@ public class MailQueue {
         }
     }
 
+    /*
+    * Return adn remove head of queue if not empty or null*/
     public synchronized MailInfoDTO pop() {
         MailInfoDTO mail = queue.poll();
         if (mail == null) {

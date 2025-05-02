@@ -31,7 +31,7 @@ public class MailQueueListener implements EventListener {
     /****
      * Zpracovava pomoci QueuseService DTO a pokousi se
      * je odeslat, pokud se tak nepodari na nekolikaty
-     * pokus bude odeslana rasponse k valitativnimy parametry
+     * pokus bude odeslana rasponse s kvalitativnimy parametry
      */
     @Override
     public void update() {
