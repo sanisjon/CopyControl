@@ -5,6 +5,8 @@ import com.itextpdf.html2pdf.HtmlConverter;
 import com.itextpdf.layout.font.FontProvider;
 import cz.cvut.printer_rental.model.Invoice;
 import cz.cvut.printer_rental.model.PrinterStateCopy;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import java.io.*;
@@ -17,13 +19,14 @@ import java.util.*;
 public class PDFGenerator {
     private static final DecimalFormat df = new DecimalFormat("0.00");
     private static final DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+    private static final Logger logger = LoggerFactory.getLogger(PDFGenerator.class);
 
- //    private static PathConfigRecord pathConfigRecord;
-//
-//    @Autowired
-//    public PDFGenerator(PathConfigRecord pathConfigRecord) {
-//        PDFGenerator.pathConfigRecord = pathConfigRecord;
-//    }
+/*     private static PathConfigRecord pathConfigRecord;
+
+    @Autowired
+    public PDFGenerator(PathConfigRecord pathConfigRecord) {
+        PDFGenerator.pathConfigRecord = pathConfigRecord;
+    }*/
 
 
     private static final String OUTPUT_DIR = "C:\\IdeaProjects\\Copy_Control\\InvoiceOutput";
@@ -32,14 +35,18 @@ public class PDFGenerator {
 
     public static void generatePDF(Invoice invoice) {
         try {
-            System.out.println("Generating PDF..."+invoice.getId());
+            logger.info("Generating PDF...{}", invoice.getInvoiceNumber());
+
             String HTMLTemplate = LoadTemplate();
+
             String fillCustomerData = fillCustomerData(HTMLTemplate,invoice);
+
             String fillRows = fillRows(fillCustomerData,makeRows(invoice));
+
             String fillTables = fillTables(fillRows,makeTables(invoice));
 
-
             String pdfPath = OUTPUT_DIR + "/Invoice_" + invoice.getInvoiceNumber() + ".pdf";
+
             convertHTMLToPDF(fillTables, pdfPath);
 
 //            signPDF(pdfPath, OUTPUT_DIR + "/Signed_Invoice_" + invoice.getInvoiceNumber() + ".pdf");
@@ -113,14 +120,21 @@ public class PDFGenerator {
         }
         return sb.toString();
     }
-    private static String makeRow(PrinterStateCopy prinerCopy) {
+    private static String makeRow(PrinterStateCopy printerCopy) {
+        String printerName = "Stroj "+printerCopy.getPrinter().getSerialNumber();
+        if (printerCopy.getPrinter().getPrinterModel() != null) {
+            printerName = printerCopy.getPrinter().getPrinterModel().getModelName();
+        }
+
         return "<tr>" +
-                "<td> Ponajem "+prinerCopy.getPrinter().getPrinterModel().getModelName()+"</td>"+
-                "<td>"+1+"</td>"+
-                "<td>"+1+"</td>"+
-                "<td></td>"+
-                "<td>" + df.format(prinerCopy.getTotalPrice()) + ",-</td>";
+                "<td> Pronájem " + printerName + "</td>" +
+                "<td>1</td>" +
+                "<td>1</td>" +
+                "<td></td>" +
+                "<td>" + df.format(printerCopy.getTotalPrice()) + ",-</td>" +
+                "</tr>";
     }
+
 
     private static String fillTables (String template, String tables) {
         template = template.replace("<--PrintersTables-->", tables);
@@ -153,8 +167,12 @@ public class PDFGenerator {
         Objects.requireNonNull(printerStateCopy);
         Map<String, Object> valueMap = new HashMap<>();
         try {
+            String printerName = "Stroj "+printerStateCopy.getPrinter().getSerialNumber();
+            if (printerStateCopy.getPrinter().getPrinterModel() != null) {
+                printerName = printerStateCopy.getPrinter().getPrinterModel().getModelName();
+            }
 //            NAME
-            valueMap.put("<--PrinterName-->", printerStateCopy.getPrinter().getPrinterModel().getModelName());
+            valueMap.put("<--PrinterName-->",printerName);
 //            COLOR
             valueMap.put("<--ColorStateSTART-->", printerStateCopy.getNumOfColorCopy());
             valueMap.put("<--ColorStateEND-->", printerStateCopy.getCurrentNumOfColorCopy());

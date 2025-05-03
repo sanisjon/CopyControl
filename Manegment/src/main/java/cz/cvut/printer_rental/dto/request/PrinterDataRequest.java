@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 public class PrinterDataRequest {
     @JsonProperty("user_name")
     private String customerName;
-    @JsonProperty("printer_ip")
+    @JsonProperty("printer_ip_address")
     private String printerIp;
     @JsonProperty("cyan_toner_level")
     private int cyanTonerLevel;
@@ -28,15 +28,16 @@ public class PrinterDataRequest {
 
     @Override
     public String toString() {
-        return "PrinterDataRequest{" +
-                "customerName='" + customerName + '\'' +
-                ", printerIp='" + printerIp + '\'' +
-                ", cyanTonerLevel=" + cyanTonerLevel +
-                ", magentaTonerLevel=" + magentaTonerLevel +
-                ", yellowTonerLevel=" + yellowTonerLevel +
-                ", blackTonerLevel=" + blackTonerLevel +
-                ", blackCount=" + blackCount +
-                ", whiteCount=" + whiteCount +
+        return "PrinterDataRequest {\n" +
+                "  customerName='" + customerName + "',\n" +
+                "  printerIp='" + printerIp + "',\n" +
+                "  cyanTonerLevel=" + cyanTonerLevel + ",\n" +
+                "  magentaTonerLevel=" + magentaTonerLevel + ",\n" +
+                "  yellowTonerLevel=" + yellowTonerLevel + ",\n" +
+                "  blackTonerLevel=" + blackTonerLevel + ",\n" +
+                "  blackCount=" + blackCount + ",\n" +
+                "  whiteCount=" + whiteCount + "\n" +
                 '}';
     }
+
 }

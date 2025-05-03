@@ -1,9 +1,13 @@
 package cz.cvut.printer_rental.rest;
 
 import cz.cvut.printer_rental.dto.request.PrinterDataRequest;
+import cz.cvut.printer_rental.exception.CustomerNotFoundException;
+import cz.cvut.printer_rental.exception.NotAvailableException;
+import cz.cvut.printer_rental.exception.PrinterNotFoundException;
 import cz.cvut.printer_rental.model.Customer;
 import cz.cvut.printer_rental.model.Printer;
 import cz.cvut.printer_rental.service.CustomerService;
+import cz.cvut.printer_rental.service.PrinterDataService;
 import cz.cvut.printer_rental.service.PrinterService;
 import cz.cvut.printer_rental.service.UserService;
 import org.slf4j.Logger;
@@ -27,16 +31,11 @@ public class PrinterDataController {
 
     private static final Logger logger = LoggerFactory.getLogger(PrinterDataController.class);
 
-    private final PrinterService printerService;
-    private final UserService userService;
-    private final CustomerService customerService;
-
+    private final PrinterDataService printerDataService;
 
     @Autowired
-    public PrinterDataController(PrinterService printerService, UserService userService, CustomerService customerService) {
-        this.printerService = printerService;
-        this.userService = userService;
-        this.customerService = customerService;
+    public PrinterDataController(PrinterDataService printerDataService) {
+        this.printerDataService = printerDataService;
     }
 
     @PostMapping
@@ -44,27 +43,26 @@ public class PrinterDataController {
         System.out.println(printerData.toString());
         Map<String, Object> response = new HashMap<>();
         try {
-//            CUSTOMER
-            Customer customer = customerService.getCustomerByCompanyName(printerData.getCustomerName());
-            Objects.requireNonNull(customer);
-//            PRINTERS
-            List<Printer> printers = printerService.findByCustomer(customer.getId());
-            if (printers.isEmpty()) {
-                response.put("success", false);
-                return ResponseEntity.ok(response);
-            }
-//            TARGET PRINTER
-            Printer targetPrinter = printers.stream().filter(printer -> Objects.equals(printer.getIpAddress(), printerData.getPrinterIp())).findFirst().orElse(null);
-            if (targetPrinter == null) {
-                response.put("success", false);
-                return ResponseEntity.ok(response);
-            }
-//            TODO
-
-        }catch (Exception e) {
-            e.printStackTrace();
+            printerDataService.updatePrinterService(printerData);
+            response.put("success", true);
+            return ResponseEntity.status(200).body(response);
+        } catch (CustomerNotFoundException | PrinterNotFoundException e1) {
+            logger.warn(e1.getMessage());
+            response.put("success", false);
+            response.put("error", e1.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+        } catch (NotAvailableException e2) {
+            logger.warn(e2.getMessage());
+            response.put("success", false);
+            response.put("error", "Resource not available.");
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(response);
+        } catch (Exception e3) {
+            logger.warn(e3.getMessage());
+            response.put("success", false);
+            response.put("error", "Unexpected error.");
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
         }
-        response.put("success", true);
-        return ResponseEntity.ok(response);
     }
+
+
 }

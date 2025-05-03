@@ -72,9 +72,35 @@ private final InvoicePDFService invoicePDFService;
       this.invoiceNumberGenerator = invoiceNumberGenerator;
   }
 
+  /**
+   * @param args
+   * @throws Exception
+   */
   @Override
   @Transactional
   public void run(String... args) throws Exception {
+
+    Customer companySNMP = new Customer();
+    companySNMP.setCompanyName("JONAS s.r.o");
+    companySNMP.setIco("ICO" + 12345678);
+    companySNMP.setDic("CZ" + (123456666));
+    companySNMP.setEmail("jonassanislo@gmail.com");
+    companySNMP.setAddress(new Address("Krouzova 3016", "Praha", "14300", "CZ"));
+    companySNMP.setPhoneNumber(new PhoneNumber("420", "778009067"));
+    Printer printerSNMP = new Printer();
+    printerSNMP.setIpAddress("10.20.0.134");
+    printerSNMP.setIdentificationOfPrinter("Spodni sklep");
+    printerSNMP.setSerialNumber("MC1000001");
+    printerSNMP.setRent_price(500);
+    printerSNMP.setCURRENTNumOfBWCopy(1000);
+    printerSNMP.setCURRENTNumOfColorCopy(1000);
+
+
+    customerService.save(companySNMP);
+    printerService.save(printerSNMP);
+
+    customerService.assignPrinterToCustomer(companySNMP.getId(), printerSNMP.getId());
+
     DataGenerator DG = new DataGenerator();
     Random random = new Random();
     // ******************************* BRAND *************************************************
@@ -194,7 +220,6 @@ private final InvoicePDFService invoicePDFService;
       logger.warn(e.getMessage());
     }
 
-
     // ******************************* CLOSING INVOICES BY QUARTER YEAR*************************************************
     try {
       QuarterYear quarterYear = quarterYearService.getCurrentQuarterYear();
@@ -203,7 +228,7 @@ private final InvoicePDFService invoicePDFService;
       System.out.println("Invoice size: " + invoices.size() + "\n");
       invoices.forEach(invoice -> {
         try {
-          System.out.println("calculateInvoicePrinters");
+          System.out.println("calculateInvoicePrinters "+invoice.getCustomer().getName());
           facturationService.calculateInvoicePrinters(invoice.getId());
           System.out.println("closeInvoiceAndResetPrinters");
           facturationService.closeInvoiceAndResetPrinters(invoice.getId());
@@ -303,21 +328,20 @@ private final InvoicePDFService invoicePDFService;
         }*/
 
 
-    // ******************************* INVOICES PDF GEN  *************************************************
+//     ******************************* INVOICES PDF GEN  *************************************************
 
-//    try {
-//      QuarterYear quarterYear = quarterYearService.getCurrentQuarterYear();
-//      List<Invoice> invoices = invoiceService.findInvoicesByQuarterYearId(quarterYear.getId());
-//      invoices.forEach(PDFGenerator::generatePDF);
-//      System.out.println("Invoices saved to disk");
-//      System.out.println("Sending ");
-////      System.out.println(invoiceService.findById(1));
-////      invoicePDFService.getInvoicePdfFileByInvoiceID(1);
-//
+
+    try {
+      QuarterYear quarterYear = quarterYearService.getCurrentQuarterYear();
+      List<Invoice> invoices = invoiceService.findInvoicesByQuarterYearId(quarterYear.getId());
+      invoices.forEach(PDFGenerator::generatePDF);
+      System.out.println("Invoices saved to disk");
+      System.out.println("Sending ");
+
 //      mailQueueService.sendInvoiceToMailQueue(invoices);
-//    }catch (Exception e) {
-//      logger.warn(e.getMessage());
-//    }
+    }catch (Exception e) {
+      logger.warn(e.getMessage());
+    }
 
 
     System.out.println("LOADING HAS FINISHED");

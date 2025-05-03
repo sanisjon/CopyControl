@@ -51,10 +51,10 @@ public class Printer extends AbstractEntity {;
     private PrinterModel PrinterModel;
 
     @Column
-    private double bw_price_per_copy;
+    private double bw_price_per_copy = 0.1;
 
     @Column
-    private double color_price_per_copy;
+    private double color_price_per_copy = 0.2;
 
     @Column
     @Basic(optional = true)
@@ -62,23 +62,23 @@ public class Printer extends AbstractEntity {;
 
     @Column
     @Basic(optional = false)
-    private int NumOfBWCopy;
+    private int NumOfBWCopy=0;
 
     @Column
     @Basic(optional = false)
-    private int CURRENTNumOfBWCopy;
+    private int CURRENTNumOfBWCopy = 0;
 
     @Column
     @Basic(optional = false)
-    private int NumOfColorCopy;
+    private int NumOfColorCopy = 0;
 
     @Column
     @Basic(optional = false)
-    private int CURRENTNumOfColorCopy;
+    private int CURRENTNumOfColorCopy = 0;
 
     @Column
     @Basic(optional = false)
-    private double rent_price;
+    private double rent_price = 0;
 
     @Column(unique = true)
     @Basic(optional = false)
@@ -125,15 +125,24 @@ public class Printer extends AbstractEntity {;
     * Tato funkce nemění paramety podléhající bidirektiví vyzbě @Customer @Model*/
     public void copyFrom(Printer printerToCopy) {
         Objects.requireNonNull(printerToCopy);
+//        ID
+        this.ipAddress = printerToCopy.getIpAddress();
+        this.IdentificationOfPrinter = printerToCopy.getIdentificationOfPrinter();
+//        PRICE
         this.bw_price_per_copy = printerToCopy.getBw_price_per_copy();
         this.color_price_per_copy = printerToCopy.getColor_price_per_copy();
-        this.IdentificationOfPrinter = printerToCopy.getIdentificationOfPrinter();
 
+//        COPY COUNTER
         this.NumOfBWCopy = printerToCopy.getNumOfBWCopy();
         this.CURRENTNumOfBWCopy = printerToCopy.getCURRENTNumOfBWCopy();
         this.NumOfColorCopy = printerToCopy.getNumOfColorCopy();
         this.CURRENTNumOfColorCopy = printerToCopy.getCURRENTNumOfColorCopy();
         this.rent_price = printerToCopy.getRent_price();
 
+//        TONER
+        this.blackTonerLevel = printerToCopy.getBlackTonerLevel();
+        this.cyanTonerLevel = printerToCopy.getCyanTonerLevel();
+        this.magentaTonerLevel = printerToCopy.getMagentaTonerLevel();
+        this.yellowTonerLevel = printerToCopy.getYellowTonerLevel();
     }
 }

@@ -31,7 +31,6 @@ public class FacturationService {
   private final ServiceRecordService serviceRecordService;
   private final QuarterYearService quarterYearService;
 
-  private final InvoiceNumberGenerator generateInvoiceNumber;
   private final InvoiceNumberGenerator invoiceNumberGenerator;
 
   @Autowired
@@ -48,7 +47,6 @@ public class FacturationService {
     this.printerService = printerService;
     this.serviceRecordService = serviceRecordService;
     this.quarterYearService = quarterYearService;
-      this.generateInvoiceNumber = generateInvoiceNumber;
     this.invoiceNumberGenerator = invoiceNumberGenerator;
   }
 
