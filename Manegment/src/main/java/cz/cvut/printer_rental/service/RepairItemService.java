@@ -73,7 +73,6 @@ public class RepairItemService extends AbstractCrudService<RepairItem> {
     }
   }
 
-  // TODO test
   @Override
   @Transactional
   public void delete(RepairItem entity) {

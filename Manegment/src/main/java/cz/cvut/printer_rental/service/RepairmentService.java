@@ -18,7 +18,6 @@ public class RepairmentService extends AbstractCrudService<Repairment> {
   private final RepairmentDao repairmentDao;
   private final RepairItemService repairItemService;
 
-  // TODO
   @Autowired
   public RepairmentService(RepairmentDao dao, RepairItemService repairItemService) {
     this.repairmentDao = dao;

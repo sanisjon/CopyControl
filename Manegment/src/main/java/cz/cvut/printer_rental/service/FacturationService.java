@@ -93,7 +93,6 @@ public class FacturationService {
           .mapToDouble(PrinterStateCopy::getTotalPrice) // Získání totalPrice pro každou tiskárnu
           .sum(); // Součet všech cen z printerStateCopies
 
-      // //TODO test
       try {
         sum += serviceRecordDao.findByInvoice(invoice).stream()
             .peek(serviceRecordService::calculateTotalPrice)

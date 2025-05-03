@@ -53,7 +53,7 @@ public class Customer extends AbstractEntity {
   private Address address;
 
   @Basic(optional = false)
-  //TODO Reset unique, dej ho tam zpatky
+  //TODO Reset unique, dej ho tam zpatky z duvodu uniq mailu
   @Column(name = "email", nullable = false)
   private String email;
 

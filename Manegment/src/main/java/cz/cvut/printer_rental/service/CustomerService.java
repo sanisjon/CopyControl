@@ -54,7 +54,7 @@ public class CustomerService extends AbstractCrudService<Customer> {
   public void save(Customer entity) {
     Objects.requireNonNull(entity, "Customer cannot be null");
     try {
-//      TODO !!!! Resetovat unikatnost constraint
+//      TODO !!!! Resetovat unikatnost constraint z duvodu unikatnosti mail ted je neunikat
 //      checkForDuplicates(entity);
       super.save(entity);
       invoiceService.initialInvoiceAssigment(entity);

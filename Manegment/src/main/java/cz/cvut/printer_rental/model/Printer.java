@@ -53,7 +53,6 @@ public class Printer extends AbstractEntity {;
     @Column
     private double bw_price_per_copy;
 
-
     @Column
     private double color_price_per_copy;
 
@@ -84,6 +83,17 @@ public class Printer extends AbstractEntity {;
     @Column(unique = true)
     @Basic(optional = false)
     private String SerialNumber;
+
+    @Column
+    private String ipAddress = null;
+    @Column
+    private int cyanTonerLevel = 0;
+    @Column
+    private int magentaTonerLevel = 0;
+    @Column
+    private int yellowTonerLevel = 0;
+    @Column
+    private int blackTonerLevel = 0;
 
     @Override
     public String toString() {

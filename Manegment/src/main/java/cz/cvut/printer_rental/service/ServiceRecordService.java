@@ -91,7 +91,6 @@ public class ServiceRecordService extends AbstractCrudService<ServiceRecord> {
     }
   }
 
-  // TODO test
   @Transactional
   public ServiceRecord createServiceRecordForPrinter(Printer printer) {
     Objects.requireNonNull(printer);

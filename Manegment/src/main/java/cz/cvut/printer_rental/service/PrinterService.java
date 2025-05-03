@@ -3,6 +3,7 @@ package cz.cvut.printer_rental.service;
 import cz.cvut.printer_rental.dao.BaseDao;
 import cz.cvut.printer_rental.dao.CustomerDao;
 import cz.cvut.printer_rental.dao.PrinterDao;
+import cz.cvut.printer_rental.dto.request.PrinterDataRequest;
 import cz.cvut.printer_rental.exception.DuplicatePropertyException;
 import cz.cvut.printer_rental.exception.InvalidInputException;
 import cz.cvut.printer_rental.model.Customer;
@@ -106,6 +107,7 @@ public class PrinterService extends AbstractCrudService<Printer> {
     printerDao.update(printer);
   }
 
+/*Tato funkce srovná hodnotu posledního zápistu s aktuaálním stavem počítadel*/
   @Transactional
   public void establishCounts(Printer printer) {
     Objects.requireNonNull(printer);
