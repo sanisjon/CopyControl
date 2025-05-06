@@ -84,7 +84,7 @@ private final InvoicePDFService invoicePDFService;
     companySNMP.setCompanyName("JONAS s.r.o");
     companySNMP.setIco("ICO" + 12345678);
     companySNMP.setDic("CZ" + (123456666));
-    companySNMP.setEmail("jonassanislo@gmail.com");
+    companySNMP.setEmail("jonassanislo@gmaill.com");
     companySNMP.setAddress(new Address("Krouzova 3016", "Praha", "14300", "CZ"));
     companySNMP.setPhoneNumber(new PhoneNumber("420", "778009067"));
     Printer printerSNMP = new Printer();
@@ -100,8 +100,8 @@ private final InvoicePDFService invoicePDFService;
     printerService.save(printerSNMP);
 
     customerService.assignPrinterToCustomer(companySNMP.getId(), printerSNMP.getId());
-
-    DataGenerator DG = new DataGenerator();
+//  TODO
+    /*DataGenerator DG = new DataGenerator();
     Random random = new Random();
     // ******************************* BRAND *************************************************
     List<Brand> brands = DG.generateBrands();
@@ -218,7 +218,7 @@ private final InvoicePDFService invoicePDFService;
 
     } catch (Exception e) {
       logger.warn(e.getMessage());
-    }
+    }*/
 
     // ******************************* CLOSING INVOICES BY QUARTER YEAR*************************************************
     try {
@@ -338,7 +338,7 @@ private final InvoicePDFService invoicePDFService;
       System.out.println("Invoices saved to disk");
       System.out.println("Sending ");
 
-//      mailQueueService.sendInvoiceToMailQueue(invoices);
+      mailQueueService.sendInvoiceToMailQueue(invoices);
     }catch (Exception e) {
       logger.warn(e.getMessage());
     }

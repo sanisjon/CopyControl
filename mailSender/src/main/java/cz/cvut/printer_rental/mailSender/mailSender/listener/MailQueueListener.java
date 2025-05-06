@@ -1,6 +1,6 @@
 package cz.cvut.printer_rental.mailSender.mailSender.listener;
 
-import cz.cvut.printer_rental.config.MailSendErrorReport;
+import cz.cvut.printer_rental.dto.report.MailSendErrorReport;
 import cz.cvut.printer_rental.dto.request.MailInfoDTO;
 import cz.cvut.printer_rental.mailSender.mailSender.Exception.InvoiceFileFetchFailException;
 import cz.cvut.printer_rental.mailSender.mailSender.components.MailSendErrorReportBuilder;
@@ -58,7 +58,7 @@ public class MailQueueListener implements EventListener {
             }
         }
         MailSendErrorReport report = reportBuilder.build();
-        if (!report.getErrors().isEmpty()) {
+        if (!report.errors().isEmpty()) {
             reportSenderService.sendReport(report);
         }
 

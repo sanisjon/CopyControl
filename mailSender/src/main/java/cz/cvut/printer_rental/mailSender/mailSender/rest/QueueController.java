@@ -23,7 +23,6 @@ public class QueueController {
     @PostMapping("/send")
     public ResponseEntity<String> receiveMailInfoList(@RequestBody List<MailInfoDTO> mailInfoList) {
 
-        System.out.println("Received mail info list");
         mailInfoList.forEach(mailInfoDTO -> {
             System.out.println(mailInfoDTO.getInvoiceId());
         });

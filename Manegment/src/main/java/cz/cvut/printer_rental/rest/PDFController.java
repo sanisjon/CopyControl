@@ -24,12 +24,10 @@ import java.io.File;
 public class PDFController {
     private static final Logger logger = LoggerFactory.getLogger(PDFController.class);
     private static final String FILE_DIR = "C:\\IdeaProjects\\Copy_Control\\InvoiceOutput\\";
-    private final InvoiceService invoiceService;
     private final InvoicePDFService invoicePDFService;
     @Autowired
-    public PDFController(InvoiceService invoiceService, InvoicePDFService invoicePDFService) {
+    public PDFController(InvoicePDFService invoicePDFService) {
 
-        this.invoiceService = invoiceService;
         this.invoicePDFService = invoicePDFService;
     }
 

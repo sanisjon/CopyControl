@@ -29,8 +29,9 @@ public class EmailSenderService {
             MimeMessage message = messageBuilder.buildEmailMessage(mailSender, mailInfoDTO);
             message.setFrom("rscopy.fakturace@gmail.com");
             mailSender.send(message);
-        }catch (MessagingException | InvoiceFileFetchFailException e1){
-            throw e1;
+        } catch (Exception e){
+            throw e;
         }
+        throw new RuntimeException("Failed send Test");
     }
 }

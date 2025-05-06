@@ -73,6 +73,7 @@ public class MailQueueService {
             }
         }catch (Exception e) {
             logger.error("Queue push request failed: {}", e.getMessage());
+//            TODO Report Service for this kind of error
         }
     }
 

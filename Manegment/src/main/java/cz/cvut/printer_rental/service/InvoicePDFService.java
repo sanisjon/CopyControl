@@ -31,14 +31,11 @@ public class InvoicePDFService  {
     }
 
     public File getInvoicePdfFileByInvoiceID(Integer invoiceId) throws Exception{
-        System.out.println("getInvoicePdfFileByInvoiceID: " + invoiceId);
         Invoice invoice = invoiceService.findById(invoiceId);
-        System.out.println(invoice);
         if(invoice.getInvoiceNumber() == null) {
             throw new InvalidInvoiceException("Invoice has no invoice number "+invoice.getId());
         }else{
             File file = new File(FILE_DIR + "Invoice_"+ invoice.getInvoiceNumber() + ".pdf");
-            logger.info("Trying to fetch file from path: {}", file.getAbsolutePath());
             if (!file.exists() || !file.getName().endsWith(".pdf")) {
                 logger.error("File not found: {}", file.getAbsolutePath());
                 throw new FileNotFoundException("File not found: " + file.getAbsolutePath());

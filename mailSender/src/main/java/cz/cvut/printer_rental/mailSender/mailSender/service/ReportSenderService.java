@@ -1,6 +1,6 @@
 package cz.cvut.printer_rental.mailSender.mailSender.service;
 
-import cz.cvut.printer_rental.config.MailSendErrorReport;
+import cz.cvut.printer_rental.dto.report.MailSendErrorReport;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,7 +21,7 @@ public class ReportSenderService {
     }
 
     public void sendReport(MailSendErrorReport report) {
-        if (report.getErrors().isEmpty()) {
+        if (report.errors().isEmpty()) {
             return;
         }
 

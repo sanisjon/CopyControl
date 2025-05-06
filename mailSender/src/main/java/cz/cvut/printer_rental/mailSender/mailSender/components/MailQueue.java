@@ -32,6 +32,8 @@ public class MailQueue {
                 logger.error(e.getMessage());
             }
         }
+        logger.info("{} mails added to queue", mailInfoDTOS.size());
+        logger.info("{} mails in queue", queue.size());
         System.out.println("Queue size: " + queue.size());
         if (!isEmpty()) {
             listenerNotificationService.notifyListeners();

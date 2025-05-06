@@ -24,7 +24,7 @@ public class QueueService {
     * Load received MailInfoDTO in to queue and check for duplicity
     * */
     public void loadQueue(List<MailInfoDTO> mailInfoList) {
-        System.out.println("Loading queue...");
+        logger.info("Loading queue. {} elements", mailInfoList.size());
         mailQueue.addToQueue(mailInfoList);
     }
     /* Return head of queue if not empty or null*/

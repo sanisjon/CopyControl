@@ -1,6 +1,6 @@
 package cz.cvut.printer_rental.mailSender.mailSender.components;
 
-import cz.cvut.printer_rental.config.MailSendErrorReport;
+import cz.cvut.printer_rental.dto.report.MailSendErrorReport;
 import cz.cvut.printer_rental.dto.request.MailInfoDTO;
 
 import java.util.ArrayList;
