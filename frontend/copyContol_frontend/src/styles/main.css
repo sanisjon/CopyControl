@@ -1,0 +1,116 @@
+:root {
+    --base: #f7f7f8;
+    --base-text: #bdb7b7;
+    --base-gray-text: #5b5b5b;
+    --blue-text: #325aae;
+    --grid: #c2d1e9;
+    --blue_selected: #0074fd;
+
+    --base_block: #e3e0e0;
+    --selected_block_rest:#70C1FF;
+    --selected_block_same: #70ffc3;
+    --selected_sumFields: #27D7FF;
+    --selected_block: #ADF0FF;
+
+    --base_border: #527c9c;
+    --base-blue-element: #008cff;
+}
+
+html, body {
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+body {
+    font-family: Noto Sans, sans-serif;
+    display: block;
+    margin: 0;
+    height: 100vh;
+    width: 100vw;
+}
+#page {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--base);
+}
+
+#page header{
+    display: flex;
+    flex-direction: row;
+    height: 15%;
+    align-items: center;
+    justify-content: space-between;
+}
+#logo{
+    height: 100%;
+}
+#logo img{
+    height: 100%;
+    object-fit: contain;
+}
+
+#logout-btn {
+    background-color: #2ca0ff; /* Světle červená barva */
+    color: #fff; /* Bílý text */
+    border: none; /* Bez rámečku */
+    border-radius: 8px; /* Zakulacené rohy */
+    padding: 10px 20px; /* Velikost tlačítka */
+    font-size: 16px; /* Velikost písma */
+    font-weight: bold; /* Tučné písmo */
+    cursor: pointer; /* Ukazatel při najetí myší */
+    transition: all 0.3s ease; /* Plynulý přechod při hoveru */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Jemný stín */
+    margin-right: 2%;
+}
+#logout-btn:hover {
+    background-color: #1c93fa; /* Tmavší červená při hoveru */
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2); /* Zvýrazněný stín při hoveru */
+    transform: translateY(-2px); /* Jemné zvednutí při hoveru */
+}
+#logout-btn:active {
+    background-color: #1c92f9; /* Ještě tmavší červená při kliknutí */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* Mírnější stín při kliknutí */
+    transform: translateY(0); /* Reset zvednutí při kliknutí */
+}
+
+.service {
+    background-color: #27D7FF;
+}
+.customers {
+    background-color: orange;
+}
+.printers {
+    background-color: darkcyan;
+}
+.invoicing {
+    background-color: red;
+}
+
+.hidden{
+    display: none;
+}
+.visible{
+    display: flex;
+}
+
+/* OVERLAY */
+.overlay{
+    flex-direction: column;
+    justify-content: center;
+    position: absolute;
+    z-index: 100;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(229, 229, 229, 0.5); /* Poloprůhledný bílý pozadí */
+    backdrop-filter: blur(5px); /* Rozmazání obsahu za overlay */
+    -webkit-backdrop-filter: blur(5px); /* Pro Safari */
+}
+
+

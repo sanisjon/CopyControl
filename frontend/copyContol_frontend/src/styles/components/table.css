@@ -1,0 +1,74 @@
+.table_section .table_name{
+    margin-left: 1vw;
+}
+.table_section table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 16px;
+    text-align: left;
+}
+.table_section th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+}
+.table_section th {
+    background-color: #f4f4f4;
+}
+#table_body tr:hover td:not(:last-child) {
+    background-color: #d2e0ea;
+    border: #1f2937;
+}
+
+
+#table_add{
+    display: flex;
+    justify-content: start;
+}
+
+#table_add button {
+    margin-left: 1vw;
+    background-color: #2ca0ff;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+#table_add button:hover {
+    background-color: #1a87e5; /* Změna barvy na tmavší modrou */
+    transform: scale(1.05);    /* Jemné zvětšení tlačítka */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2); /* Zvýraznění stínu */
+    color: #eaf7ff;          /* Lehčí textová barva */
+}
+
+.delete-btn {
+    background-color: #ff4d4d; /* Sytě červená barva */
+    color: white; /* Barva textu */
+    border: none; /* Odstraní výchozí rámeček */
+    border-radius: 5px; /* Zaoblené rohy */
+    padding: 8px 12px; /* Velikost tlačítka */
+    font-size: 14px; /* Velikost textu */
+    cursor: pointer; /* Ukazatel myši změní na ruku */
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Animace při hoveru */
+}
+.delete-btn:hover {
+    background-color: #e60000; /* Tmavší červená barva při hoveru */
+    transform: scale(1.05); /* Mírné zvětšení tlačítka */
+}
+.delete-btn:active {
+    background-color: #cc0000; /* Ještě tmavší červená při kliknutí */
+    transform: scale(0.95); /* Mírné zmenšení tlačítka při kliknutí */
+}
+
+#table_info{
+    margin-top: 3%;
+    display: flex;
+    justify-content: center;
+    font-size: 2em;
+    color: #838383
+}

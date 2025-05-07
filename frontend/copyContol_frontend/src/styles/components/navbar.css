@@ -1,0 +1,78 @@
+.navbar {
+    margin-left: auto;
+    align-self: end;
+    display: flex;
+    align-items: center;
+    height: 100%;
+
+}
+
+.navbar ul {
+    height: 75%;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: space-around;  /* Vycentrování položek */
+    align-items: center;
+}
+
+/* Styl pro jednotlivé položky seznamu */
+.navbar ul li {
+    margin-right: 20px;
+    height: 100%;
+    aspect-ratio: 1/1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.navbar ul li a {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    border-radius: 50%;
+}
+
+/* Styl pro ikonky v odkazu */
+.navbar ul li a img {
+    height: 70%;
+    width: 70%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+
+}
+
+/* Efekt při najetí myší */
+.navbar ul li a img:hover {
+    transform: translateY(-10%);
+}
+
+/* Tooltip - skrytý obsah */
+.tooltip {
+    display: none;  /* Skrytý, dokud se neobjeví */
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 5px;
+    padding: 5px;
+    position: absolute;
+    top: 100%;  /* Posune tooltip pod položku */
+    left: 50%;
+    transform: translateX(-50%);  /* Vycentruje tooltip horizontálně */
+    margin-top: 5px;  /* Malý prostor mezi tooltipem a položkou */
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 10;  /* Zajistí, že tooltip bude nad ostatními prvky */
+}
+
+/* Zobrazení tooltipu při hoveru nad odkazem */
+.navbar ul li a:hover .tooltip {
+    display: block;  /* Zobrazí tooltip při najetí na odkaz */
+} li a:hover .tooltip {
+    display: block;
+}

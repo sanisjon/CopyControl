@@ -1,0 +1,53 @@
+
+
+#username{
+    margin-left:2%;
+}
+main {
+  display: flex;
+    height: 85%;
+    justify-content: center;
+    align-items: center;
+}
+.grid{
+    height: 60%;
+    aspect-ratio: 1/1;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    grid-template-rows: repeat(2,1fr);
+    gap: 2%;
+    border-radius: 2em;
+    overflow: hidden;
+}
+.grid-item {
+    position: relative; /* Enables child elements to be positioned relative to the grid item */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1 / 1; /* Maintain square aspect ratio for each grid cell */
+}
+
+.grid-item a {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    text-decoration: none; /* Remove underline from links */
+    color: inherit; /* Inherit text color if text is added later */
+    justify-content: center;
+    align-items: center;
+}
+
+.grid-item img {
+    width: 90%; /* Ensure the image spans the full width of the grid cell */
+    height: 90%; /* Ensure the image spans the full height of the grid cell */
+    object-fit: cover; /* Cover the grid cell completely while maintaining the aspect ratio */
+    transition: transform 0.3s ease; /* Smooth transition for hover effect */
+}
+
+.grid-item:hover img {
+    transform: translateY(-5%); /* Move the image slightly upwards on hover */
+}
+
+
+

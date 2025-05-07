@@ -1,4 +1,5 @@
 import { router } from './router';
+import './styles/main.css';
 
 function navigate(event: Event) {
     const target = event.target as HTMLElement;

@@ -1,0 +1,129 @@
+#page header{
+    height: 10%;
+    justify-content: flex-start;
+}
+#logo{
+    align-self: start;
+    height: 90%;
+    margin-left: 2%;
+}
+#logout-btn{
+    margin-right: 2%;
+}
+
+/*FORM*/
+#form_container{
+
+}
+#form_container h1{
+    text-align: center;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    margin: 0 auto;
+    padding: 20px 30px 20px 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+#phone_number_div span:nth-child(1) {
+    flex-grow: 1;
+}
+
+#phone_number_div span:nth-child(2) {
+    flex-grow: 20;
+}
+
+
+#address_div span:nth-child(1){
+    flex-grow: 5;
+}
+#address_div span:nth-child(2){
+    flex-grow: 5;
+}
+#address_div span:nth-child(3){
+    flex-grow: 5;
+}
+#address_div span:nth-child(4){
+    flex-grow: 1;
+}
+
+.box{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+
+}
+form span{
+    margin: 10px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+}
+
+form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+form input {
+    width: 98%;
+    height: 2em;
+    padding: 5px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+form button {
+    /*width: 100%;*/
+    width: 20%;
+    padding: 10px;
+    background-color: #2ca0ff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+form button:hover {
+    background-color: #007acc;
+}
+
+.message {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.message.success {
+    color: green;
+}
+
+.message.error {
+    color: red;
+}
+
+.close-btn {
+    position: relative;
+    align-self: end;
+    background-color: #f44336;
+    color: white;
+
+    transition: background-color 0.3s ease;
+}
+
+.close-btn:hover {
+    background-color: #d32f2f;
+}
+#buttons_div{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
