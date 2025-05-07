@@ -40,7 +40,6 @@ public class PrinterDataController {
 
     @PostMapping
     public ResponseEntity<Map<String, Object>> receivePrinterData(@RequestBody PrinterDataRequest printerData) {
-        System.out.println(printerData.toString());
         Map<String, Object> response = new HashMap<>();
         try {
             printerDataService.updatePrinterService(printerData);

@@ -35,7 +35,7 @@ public class ReportController {
 
         logger.warn("Received Mail Send Error Report with {} errors.", report.errors().size());
         report.errors().forEach(error ->
-                logger.error("Failed Invoice ID: {}, Reason: {}", error.invoiceId(), error.errorMessage())
+                logger.error("Failed Invoice: {}, Reason: {}", error.invoiceNumber(), error.errorMessage())
         );
         reportService.saveErrorReport(report);
         return ResponseEntity.ok("Report received and logged.");

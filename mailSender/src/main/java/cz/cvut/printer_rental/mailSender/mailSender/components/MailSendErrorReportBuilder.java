@@ -10,7 +10,7 @@ public class MailSendErrorReportBuilder {
     private final List<MailSendErrorReport.MailSendError> errors = new ArrayList<>();
 
     public void addError(MailInfoDTO mailInfoDTO, String errorMessage) {
-        errors.add(new MailSendErrorReport.MailSendError(mailInfoDTO.getInvoiceId(), mailInfoDTO.getCustomerMail(), errorMessage));
+        errors.add(new MailSendErrorReport.MailSendError(mailInfoDTO.getInvoiceNumber(), mailInfoDTO.getCustomerMail(), errorMessage));
     }
 
     public MailSendErrorReport build() {

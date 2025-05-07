@@ -3,10 +3,12 @@ package cz.cvut.printer_rental.PDFGenerator;
 import com.itextpdf.html2pdf.ConverterProperties;
 import com.itextpdf.html2pdf.HtmlConverter;
 import com.itextpdf.layout.font.FontProvider;
+import cz.cvut.printer_rental.config.OutputDirectoryConfig;
 import cz.cvut.printer_rental.model.Invoice;
 import cz.cvut.printer_rental.model.PrinterStateCopy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.io.*;
@@ -21,19 +23,19 @@ public class PDFGenerator {
     private static final DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yyyy");
     private static final Logger logger = LoggerFactory.getLogger(PDFGenerator.class);
 
-/*     private static PathConfigRecord pathConfigRecord;
+    private final OutputDirectoryConfig outputDirectoryConfig;
+    private final String OUTPUT_DIR;
 
-    @Autowired
-    public PDFGenerator(PathConfigRecord pathConfigRecord) {
-        PDFGenerator.pathConfigRecord = pathConfigRecord;
-    }*/
-
-
-    private static final String OUTPUT_DIR = "C:\\IdeaProjects\\Copy_Control\\InvoiceOutput";
     private static final String SOURCE_FILE = "/InvoiceTemplate.html";
     private static final String PRINTER_TABLE_TEMPLATE = "/PrinterInvoiceTable";
 
-    public static void generatePDF(Invoice invoice) {
+    @Autowired
+    public PDFGenerator(OutputDirectoryConfig outputDirectoryConfig) {
+        this.outputDirectoryConfig = outputDirectoryConfig;
+        this.OUTPUT_DIR = outputDirectoryConfig.getOutputDir(); // už je k dispozici
+    }
+
+    public void generatePDF(Invoice invoice) {
         try {
             logger.info("Generating PDF...{}", invoice.getInvoiceNumber());
 

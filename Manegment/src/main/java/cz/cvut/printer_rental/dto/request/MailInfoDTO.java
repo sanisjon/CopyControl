@@ -14,12 +14,14 @@ public class MailInfoDTO {
     private String customerMail;
     private String timePeriod;
     private Integer invoiceId;
+    private Integer invoiceNumber;
     private byte[] invoiceFile = null;
 
     public MailInfoDTO(Invoice invoice) {
         this.invoiceId = invoice.getId();
         this.timePeriod = invoice.getQuarterYear().getTimePeriod();
         this.customerMail = invoice.getCustomer().getEmail();
+        this.invoiceNumber = invoice.getInvoiceNumber();
     }
 }
 

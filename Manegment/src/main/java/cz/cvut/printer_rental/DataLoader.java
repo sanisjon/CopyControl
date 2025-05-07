@@ -45,16 +45,17 @@ public class DataLoader implements CommandLineRunner {
 
   private final RepairItemService repairItemService;
   private final MailQueueService mailQueueService;
-private final InvoicePDFService invoicePDFService;
+  private final InvoicePDFService invoicePDFService;
   private final PrinterServiceFacade printerServiceFacade;
   private final ServiceRecordService serviceRecordService;
   private final InvoiceNumberGenerator invoiceNumberGenerator;
+  private final PDFGenerator pdfGenerator;
   @Autowired
   public DataLoader(CustomerService customerService, PrinterService printerService, ModelService modelService,
                     BrandDao brandDao, BrandService brandService, SparePartService sparePartService, InvoiceService invoiceService,
                     InvoiceDao invoiceDao, QuarterYearService quarterYearService, FacturationService facturationService,
                     ProjectInfoProperties projectInfoProperties, RepairItemService repairItemService, MailQueueService mailQueueService, InvoicePDFService invoicePDFService,
-                    PrinterServiceFacade printerServiceFacade, ServiceRecordService serviceRecordService, InvoiceNumberGenerator invoiceNumberGenerator) {
+                    PrinterServiceFacade printerServiceFacade, ServiceRecordService serviceRecordService, InvoiceNumberGenerator invoiceNumberGenerator, PDFGenerator pdfGenerator) {
     this.customerService = customerService;
     this.printerService = printerService;
     this.modelService = modelService;
@@ -70,6 +71,7 @@ private final InvoicePDFService invoicePDFService;
     this.printerServiceFacade = printerServiceFacade;
     this.serviceRecordService = serviceRecordService;
       this.invoiceNumberGenerator = invoiceNumberGenerator;
+      this.pdfGenerator = pdfGenerator;
   }
 
   /**
@@ -334,7 +336,8 @@ private final InvoicePDFService invoicePDFService;
     try {
       QuarterYear quarterYear = quarterYearService.getCurrentQuarterYear();
       List<Invoice> invoices = invoiceService.findInvoicesByQuarterYearId(quarterYear.getId());
-      invoices.forEach(PDFGenerator::generatePDF);
+      invoices.forEach(pdfGenerator::generatePDF);
+
       System.out.println("Invoices saved to disk");
       System.out.println("Sending ");
 

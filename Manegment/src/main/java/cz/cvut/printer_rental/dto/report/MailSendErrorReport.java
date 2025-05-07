@@ -11,10 +11,10 @@ public record MailSendErrorReport(List<MailSendError> errors) implements ErrorRe
     public String getErrorMessage() {
         return errors.stream()
                 .map(error -> String.format("Invoice ID %d failed to send to %s: %s",
-                        error.invoiceId(), error.customerMail(), error.errorMessage()))
+                        error.invoiceNumber(), error.customerMail(), error.errorMessage()))
                 .collect(Collectors.joining("; "));
     }
 
-    public record MailSendError(Integer invoiceId, String customerMail, String errorMessage) {
+    public record MailSendError(Integer invoiceNumber, String customerMail, String errorMessage) {
     }
 }

@@ -32,6 +32,5 @@ public class EmailSenderService {
         } catch (Exception e){
             throw e;
         }
-        throw new RuntimeException("Failed send Test");
     }
 }
