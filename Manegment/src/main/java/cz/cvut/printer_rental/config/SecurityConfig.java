@@ -53,7 +53,7 @@ public class SecurityConfig {
 //        .authorizeHttpRequests(auth -> auth.anyRequest().permitAll())
             .authorizeHttpRequests(auth -> auth
                     .requestMatchers("/login").permitAll()              // login volně přístupný
-                    .requestMatchers("api/v1/user/details").permitAll()        // /details vyžaduje přihlášení
+                    .requestMatchers("api/v1/user/details").authenticated()        // /details vyžaduje přihlášení
                     .anyRequest().authenticated())                      // ostatní také
             .logout(lgt -> lgt
             .logoutRequestMatcher(new AntPathRequestMatcher("/logout", "POST"))

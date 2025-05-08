@@ -1,5 +1,6 @@
 package cz.cvut.printer_rental.rest;
 
+import cz.cvut.printer_rental.dto.request.UserDTO;
 import cz.cvut.printer_rental.service.UserService;
 import cz.cvut.printer_rental.model.User;
 import cz.cvut.printer_rental.security.SecurityUtils;
@@ -29,11 +30,11 @@ public class UserController {
   }
 
   @GetMapping("/details")
-  public ResponseEntity<User> getCurrentUsername() {
+  public ResponseEntity<UserDTO> getCurrentUsername() {
     try {
-      System.out.println("/details");
       User user = Objects.requireNonNull(userService.getCurentUser());
-      return ResponseEntity.ok(user);
+      UserDTO dto = new UserDTO(user);
+      return ResponseEntity.ok(dto);
     }catch (Exception e) {
       System.out.println(e.getMessage());
       return ResponseEntity.notFound().build();

@@ -56,7 +56,6 @@ async function fetchUsername(): Promise<string | null> {
 
             if (!response.ok) {
                 if (response.status === 401) {
-                    // Redirect to login if unauthorized
                     window.location.href = '/login';
                     return null;
                 }

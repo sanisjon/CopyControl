@@ -8,8 +8,8 @@ interface Route {
 
 const routes: Record<string, Route> = {
     '/': {
-        render: renderLogin,
-        init: initLoginForm
+        render: renderHome,
+        init: initUserHome
     },
     '/home': {
         render: renderHome,

@@ -1,15 +1,20 @@
 package cz.cvut.printer_rental.security;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.servlet.FilterChain;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.authentication.AuthenticationFailureHandler;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.ServletException;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+
 import java.io.IOException;
 import java.util.Map;
 
@@ -39,4 +44,28 @@ public class CustomUsernamePasswordAuthenticationFilter extends UsernamePassword
       AuthenticationException failed) throws IOException, ServletException {
     getFailureHandler().onAuthenticationFailure(request, response, failed);
   }
+
+  @Override
+  protected void successfulAuthentication(HttpServletRequest request,
+                                          HttpServletResponse response,
+                                          FilterChain chain,
+                                          Authentication authResult) throws IOException, ServletException {
+
+    logger.info("successfulAuthentication: " + authResult.toString());
+
+    // Vytvoříme nový kontext
+    SecurityContext context = SecurityContextHolder.createEmptyContext();
+    context.setAuthentication(authResult);
+    SecurityContextHolder.setContext(context);
+
+    // TADY SE DĚJE TO DŮLEŽITÉ – uložíme kontext do HTTP session
+    request.getSession(true)
+            .setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY, context);
+
+    // Můžeš sem dát redirect nebo odpověď – např. 200 OK
+    response.setStatus(HttpServletResponse.SC_OK);
+    response.getWriter().write("{\"status\": \"success\"}");
+    response.getWriter().flush();
+  }
+
 }
