@@ -28,8 +28,7 @@ public class AuthenticationSuccess implements AuthenticationSuccessHandler, Logo
   }
 
   @Override
-  public void onAuthenticationSuccess(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse,
-      Authentication authentication) throws IOException {
+  public void onAuthenticationSuccess(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse, Authentication authentication) throws IOException {
     final String username = getUsername(authentication);
     final String sessionId = httpServletRequest.getSession().getId();
     if (LOG.isTraceEnabled()) {

@@ -5,8 +5,10 @@ import cz.cvut.printer_rental.model.User;
 import cz.cvut.printer_rental.security.SecurityUtils;
 import cz.cvut.printer_rental.security.UserDetails;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -28,7 +30,13 @@ public class UserController {
 
   @GetMapping("/details")
   public ResponseEntity<User> getCurrentUsername() {
-    User user = Objects.requireNonNull(userService.getCurentUser());
-    return ResponseEntity.ok(user);
+    try {
+      System.out.println("/details");
+      User user = Objects.requireNonNull(userService.getCurentUser());
+      return ResponseEntity.ok(user);
+    }catch (Exception e) {
+      System.out.println(e.getMessage());
+      return ResponseEntity.notFound().build();
+    }
   }
 }

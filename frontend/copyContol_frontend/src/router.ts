@@ -1,24 +1,46 @@
-import { render as renderHome } from './pages/home';
-// import { render as renderCustomers } from './pages/customers';
-// import { render as renderLogin } from './pages/login';
+import { render as renderHome, initUserHome} from './pages/home';
+import { render as renderLogin, initLoginForm } from './pages/login';
 
-const routes: Record<string, () => string | HTMLElement> = {
-    '/': renderHome,
-    // '/customers': renderCustomers,
-    // '/login': renderLogin,
+interface Route {
+    render: () => string | HTMLElement;
+    init?: () => void;
+}
+
+const routes: Record<string, Route> = {
+    '/': {
+        render: renderLogin,
+        init: initLoginForm
+    },
+    '/home': {
+        render: renderHome,
+        init: initUserHome
+    },
+    '/login': {
+        render: renderLogin,
+        init: initLoginForm
+    }
 };
 
 export function router() {
     const path = window.location.pathname;
-    const view = routes[path] || notFound;
+    const route = routes[path] || { render: notFound };
+
     const app = document.getElementById('app');
     if (app) {
-        const result = view();
+        const result = route.render();
         app.innerHTML = '';
         if (typeof result === 'string') {
             app.innerHTML = result;
         } else {
             app.appendChild(result);
+        }
+
+        if (route.init) {
+            try {
+               route.init()
+            } catch (error) {
+                console.error(`Error during init function for route "${path}":`, error);
+            }
         }
     }
 }

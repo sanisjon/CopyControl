@@ -23,6 +23,8 @@ public class SecurityUtils {
      */
     public static UserDetails getCurrentUserDetails() {
         final SecurityContext context = SecurityContextHolder.getContext();
+//        TODO remove
+        System.out.println("context: " + context);
         if (context.getAuthentication() != null && context.getAuthentication().getPrincipal() instanceof UserDetails) {
             return (UserDetails) context.getAuthentication().getPrincipal();
         } else {
