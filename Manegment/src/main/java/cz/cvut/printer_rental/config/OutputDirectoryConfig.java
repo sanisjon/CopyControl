@@ -1,7 +1,10 @@
 package cz.cvut.printer_rental.config;
 
+import lombok.Getter;
+
 import java.nio.file.Paths;
 
+@Getter
 public class OutputDirectoryConfig {
     private final String outputDir;
 
@@ -12,10 +15,5 @@ public class OutputDirectoryConfig {
         this.outputDir = (env != null && !env.isEmpty()) ? env :
                 (sys != null && !sys.isEmpty()) ? sys :
                         Paths.get(System.getProperty("user.dir"), "InvoiceOutput").toString();
-    }
-
-    public String getOutputDir() {
-        System.out.println("outputDir: " + outputDir);
-        return outputDir;
     }
 }

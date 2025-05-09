@@ -32,5 +32,7 @@ public class EmailSenderService {
         } catch (Exception e){
             throw e;
         }
+//        TODO remove exception
+        throw new RuntimeException("Email fail test");
     }
 }

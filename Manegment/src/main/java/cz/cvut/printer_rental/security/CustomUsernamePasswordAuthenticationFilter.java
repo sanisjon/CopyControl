@@ -58,7 +58,7 @@ public class CustomUsernamePasswordAuthenticationFilter extends UsernamePassword
     context.setAuthentication(authResult);
     SecurityContextHolder.setContext(context);
 
-    // TADY SE DĚJE TO DŮLEŽITÉ – uložíme kontext do HTTP session
+    // uložíme kontext do HTTP session
     request.getSession(true)
             .setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY, context);
 
