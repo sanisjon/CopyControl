@@ -54,7 +54,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                     .requestMatchers("/login").permitAll()              // login volně přístupný
                     .requestMatchers("api/v1/user/details").authenticated()    // /details vyžaduje přihlášení
-                    .requestMatchers("/api/v1/printers/data").permitAll()   // 👈 povoleno pro agenty
+                    .requestMatchers("/api/v1/printers/data").permitAll()   // povoleno pro agenty
                     .requestMatchers("/api/v1/report/**").permitAll()
                     .anyRequest().authenticated())                      // ostatní také
             .logout(lgt -> lgt

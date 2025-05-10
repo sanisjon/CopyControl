@@ -1,0 +1,135 @@
+// FRORMS
+import type {Customer}from '../utils/ClassDef.ts'
+
+export function CreateCustomerForm():string {return`
+   <h1>Create New Customer</h1>
+    <form id="customerForm">
+      <label for="companyName">Company Name</label>
+      <input type="text" id="companyName" name="companyName" required>
+
+      <label for="firstName">First Name</label>
+      <input type="text" id="firstName" name="firstName">
+
+      <label for="lastName">Last Name</label>
+      <input type="text" id="lastName" name="lastName">
+
+      <label for="ico">ICO</label>
+      <input type="text" id="ICO" name="ico">
+
+      <label for="dic">DIC</label>
+      <input type="text" id="DIC" name="dic">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
+
+      <h3>Phone Number</h3>
+      <div id="phone_number_div" class="box">
+        <span>
+          <label for="phoneNumber.countryCode">Country Code</label>
+          <input type="text" id="phoneNumber.countryCode" name="phoneNumber.countryCode" placeholder="+420" required>
+        </span>
+
+        <span>
+          <label for="phoneNumber.phoneNumber">Phone Number</label>
+          <input type="tel" id="phoneNumber.phoneNumber" name="phoneNumber.phoneNumber" required>
+        </span>
+
+      </div>
+
+      <h3>Address</h3>
+      <div id="address_div" class="box">
+        <span>
+          <label for="address.street">Street</label>
+          <input type="text" id="address.street" name="address.street">
+        </span>
+
+        <span>
+          <label for="address.city">City</label>
+          <input type="text" id="address.city" name="address.city">
+        </span>
+
+        <span>
+          <label for="address.country">Country</label>
+          <input type="text" id="address.country" name="address.country">
+        </span>
+
+        <span>
+          <label for="address.postalCode">Postal Code</label>
+          <input type="text" id="address.postalCode" name="address.postalCode">
+        </span>
+      </div>
+
+      <div id="buttons_div">
+        <button type="submit">Submit</button>
+        <button type="button" id="closeFormButton" class="close-btn">Close</button>
+      </div>
+    </form>
+    `
+}
+export function UpdateCustomerForm(customer: Customer) {
+    return `
+   <h1>Update Customer</h1>
+    <form id="customerForm">
+      <input type="text" id="id" name="id" required value="${customer.id ?? ''}" style="display: none">
+        
+      <label for="companyName">Company Name</label>
+      <input type="text" id="companyName" name="companyName" required value="${customer.companyName ?? ''}">
+
+      <label for="firstName">First Name</label>
+      <input type="text" id="firstName" name="firstName" value="${customer.firstName ?? ''}">
+
+      <label for="lastName">Last Name</label>
+      <input type="text" id="lastName" name="lastName" value="${customer.lastName ?? ''}">
+
+      <label for="ico">ICO</label>
+      <input type="text" id="ICO" name="ico" value="${customer.ico ?? ''}">
+
+      <label for="dic">DIC</label>
+      <input type="text" id="DIC" name="dic" value="${customer.dic ?? ''}">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required value="${customer.email ?? ''}">
+
+      <h3>Phone Number</h3>
+      <div id="phone_number_div" class="box">
+        <span>
+          <label for="phoneNumber.countryCode">Country Code</label>
+          <input type="text" id="phoneNumber.countryCode" name="phoneNumber.countryCode" placeholder="+420" required value="${customer.phoneNumber?.countryCode ?? ''}">
+        </span>
+
+        <span>
+          <label for="phoneNumber.phoneNumber">Phone Number</label>
+          <input type="tel" id="phoneNumber.phoneNumber" name="phoneNumber.phoneNumber" required value="${customer.phoneNumber?.phoneNumber ?? ''}">
+        </span>
+      </div>
+
+      <h3>Address</h3>
+      <div id="address_div" class="box">
+        <span>
+          <label for="address.street">Street</label>
+          <input type="text" id="address.street" name="address.street" value="${customer.address?.street ?? ''}">
+        </span>
+
+        <span>
+          <label for="address.city">City</label>
+          <input type="text" id="address.city" name="address.city" value="${customer.address?.city ?? ''}">
+        </span>
+
+        <span>
+          <label for="address.country">Country</label>
+          <input type="text" id="address.country" name="address.country" value="${customer.address?.country ?? ''}">
+        </span>
+
+        <span>
+          <label for="address.postalCode">Postal Code</label>
+          <input type="text" id="address.postalCode" name="address.postalCode" value="${customer.address?.postalCode ?? ''}">
+        </span>
+      </div>
+
+      <div id="buttons_div">
+        <button type="submit" class="submit_update-btn">Update</button>
+        <button type="button" id="closeFormButton" class="close-btn">Close</button>
+      </div>
+    </form>
+    `;
+}

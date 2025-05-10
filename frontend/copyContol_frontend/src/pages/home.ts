@@ -48,12 +48,10 @@ async function fetchUsername(): Promise<string | null> {
         try {
             const response = await fetch(`${API_BASE_URL}/user/details`, {
                 method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
+
+
                 credentials: 'include',
             });
-
             if (!response.ok) {
                 if (response.status === 401) {
                     window.location.href = '/login';

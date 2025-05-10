@@ -1,5 +1,39 @@
-.table_section .table_name{
+.table_name{
     margin-left: 1vw;
+    font-weight: bold;
+    font-size: 2em;
+}
+
+#table_add{
+    display: flex;
+    justify-content: start;
+}
+#table_add button {
+    margin-left: 1vw;
+    background-color: #2ca0ff;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+#table_add button:hover {
+    background-color: #1a87e5; /* Změna barvy na tmavší modrou */
+    transform: scale(1.05);    /* Jemné zvětšení tlačítka */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2); /* Zvýraznění stínu */
+    color: #eaf7ff;          /* Lehčí textová barva */
+}
+
+.table_section{
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-content: center;
 }
 .table_section table {
     width: 100%;
@@ -21,30 +55,6 @@
 }
 
 
-#table_add{
-    display: flex;
-    justify-content: start;
-}
-
-#table_add button {
-    margin-left: 1vw;
-    background-color: #2ca0ff;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    padding: 10px 20px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-#table_add button:hover {
-    background-color: #1a87e5; /* Změna barvy na tmavší modrou */
-    transform: scale(1.05);    /* Jemné zvětšení tlačítka */
-    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2); /* Zvýraznění stínu */
-    color: #eaf7ff;          /* Lehčí textová barva */
-}
 
 .delete-btn {
     background-color: #ff4d4d; /* Sytě červená barva */

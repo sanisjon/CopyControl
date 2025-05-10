@@ -1,12 +1,20 @@
+
+import '../styles/main.css';
+import '../styles/customers.css';
+import '../styles/components/navbar.css';
+import '../styles/components/table.css';
 import serviceIcon from '../assets/service.svg';
 import printersIcon from '../assets/printers.svg';
 import invoicingIcon from '../assets/invoicing.svg';
 import homeIco from '../assets/copycontrollogo.png';
+import {API_BASE_URL} from "../config.ts";
+import {CreateCustomerForm, UpdateCustomerForm} from "../utils/form.ts";
+import type {Customer}from '../utils/ClassDef.ts';
 
+// EXPORT
 export function render(): string{
     return `
-    <div id="form_container" class="overlay hidden">
-    </div>
+    <div id="form_container" class="overlay hidden"></div>
     <header>
       <div id="logo">
         <a href="/home">
@@ -37,13 +45,14 @@ export function render(): string{
       </nav>
       <button id="logout-btn">Logout</button>
     </header>
+    
     <h1 class="table_name">Customers</h1>
+    
     <div id ="table_add">
       <button type="button" id="add_button">Add customer</button>
     </div>
+    
     <main class="table_section">
-
-
       <table>
         <thead>
       <tr>
@@ -61,7 +70,196 @@ export function render(): string{
         </tbody>
       </table>
       <div id="table_info">
-      No customers found
-    </div>
+        No customers found
+      </div>
     </main>`
+}
+
+export async function initCustomers(): Promise<void> {
+    const formContainer = document.getElementById("form_container") as HTMLDivElement;
+    const addButton = document.getElementById("add_button");
+
+    // Načíst zákazníky
+    try {
+        const customers = await fetchCustomers();
+        if (customers) {
+            renderCustomerTable(customers);
+        }
+    } catch (error) {
+        console.error("Error loading customers:", error);
+    }
+
+    // Přidání nového zákazníka
+    addButton?.addEventListener('click', () => {
+        if (formContainer) {
+            formContainer.innerHTML = CreateCustomerForm();
+            setupFormHandlers('create');
+        }
+    });
+
+    // Delegace pro update & delete
+    document.addEventListener("click", async (event) => {
+        const target = event.target as HTMLElement;
+
+        if (target.classList.contains("update-btn")) {
+            const customerId = target.getAttribute("data-id");
+            if (customerId && formContainer) {
+                const customer = await fetchCustomerByID(customerId);
+                if (customer) {
+                    formContainer.innerHTML = UpdateCustomerForm(customer);
+                    setupFormHandlers('update');
+                }
+            }
+        }
+
+        if (target.classList.contains("delete-btn")) {
+            const customerId = target.getAttribute("data-id");
+            if (customerId) {
+                await deleteCustomer(customerId);
+            }
+        }
+    });
+}
+
+
+
+
+function showElement(element: HTMLElement) {
+    element.classList.remove('hidden');
+    element.classList.add('visible');
+}
+function closeElement(element: HTMLElement) {
+    element.classList.add('hidden');
+    element.classList.remove('visible');
+    element.innerHTML = '';
+}
+
+function FormToJSON(form: HTMLFormElement): Record<string, any> {
+    const formData = new FormData(form);
+    const jsonObject: Record<string, any> = {};
+
+    formData.forEach((value, key) => {
+        if (key.includes(".")) {
+            const [group, subKey] = key.split(".");
+            jsonObject[group] = jsonObject[group] || {};
+            jsonObject[group][subKey] = value;
+        } else {
+            jsonObject[key] = value;
+        }
+    });
+
+    return jsonObject;
+}
+
+async function fetchCustomers(): Promise<Customer[] | null> {
+        const response = await fetch(`${API_BASE_URL}/customers`,{
+            method: 'GET',
+            headers:{'Content-Type': 'application/json',},
+            credentials: 'include'
+        });
+
+        if (!response.ok) throw new Error("Fetch failed");
+        return await response.json();
+}
+async function fetchCustomerByID(id: string): Promise<Customer | null> {
+    try {
+        const response = await fetch(`${API_BASE_URL}/customers/${id}`,{
+            method: 'GET',
+            headers:{'Content-Type': 'application/json',},
+            credentials: 'include'
+        });
+        if (!response.ok) throw new Error("Fetch failed");
+        return await response.json();
+    } catch (err) {
+        console.error("Error fetching customer:", err);
+        return null;
+    }
+}
+async function deleteCustomer(id: string): Promise<void> {
+    try {
+        const response = await fetch(`/customers/delete/${id}`, { method: 'DELETE' });
+        if (!response.ok) throw new Error("Delete failed");
+        alert("Customer deleted successfully");
+        window.location.reload();
+    } catch (err) {
+        alert("Error deleting customer");
+        console.error(err);
+    }
+}
+
+
+function setupFormHandlers(type: 'create' | 'update') {
+    const formContainer = document.getElementById("form_container") as HTMLElement;
+    const form = document.getElementById("customerForm") as HTMLFormElement;
+    const closeBtn = document.getElementById("closeFormButton");
+
+    closeBtn?.addEventListener("click", () => closeElement(formContainer));
+
+    form?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const data = FormToJSON(form);
+
+        try {
+            const endpoint = type === 'create' ? '/customers/register' : '/customers/update';
+            const method = type === 'create' ? 'POST' : 'PUT';
+
+            const response = await fetch(endpoint, {
+                method,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data),
+            });
+
+            if (!response.ok) {
+                const errData = await response.json();
+                throw new Error(errData.message);
+            }
+
+            alert(type === 'create' ? "Customer registered!" : "Customer updated!");
+            window.location.reload();
+        } catch (err) {
+            alert("Error submitting form");
+            console.error(err);
+        }
+    });
+
+    showElement(formContainer);
+}
+
+function renderCustomerTable(customers: Customer[]): void {
+    const tbody = document.getElementById("table_body");
+    const tableInfo = document.getElementById("table_info");
+
+    if (!tbody || !tableInfo) {
+        console.error("Table body or info element not found in the DOM");
+        return;
+    }
+
+
+    if (customers.length === 0) {
+        console.warn("Customers are empty")
+        return;
+    }
+
+    tbody.innerHTML = "";
+
+    tableInfo.textContent = "";
+
+    tbody.innerHTML = customers.map(makeCustomerRow).join("");
+}
+function makeCustomerRow(customer: Customer): string {
+    return `
+                <tr>
+                    <td>${customer.companyName ?? ""}</td>
+                    <td>${customer.firstName ?? ""}</td>
+                    <td>${customer.lastName ?? ""}</td>
+                    <td>${customer.ico ?? ""}</td>
+                    <td>${customer.dic ?? ""}</td>
+                    <td>${customer.email}</td>
+                    <td>+${customer.phoneNumber.countryCode} ${customer.phoneNumber.phoneNumber}</td>
+                    <td>
+                        <button class="delete-btn" data-id="${customer.id}">Delete</button>
+                        <button class="update-btn" data-id ="${customer.id}">Update</button>
+                    </td>
+                </tr>
+            `;
 }

@@ -102,9 +102,10 @@ public class DataLoader implements CommandLineRunner {
     printerService.save(printerSNMP);
 
     customerService.assignPrinterToCustomer(companySNMP.getId(), printerSNMP.getId());
-//  TODO
-    /*DataGenerator DG = new DataGenerator();
+    DataGenerator DG = new DataGenerator();
     Random random = new Random();
+//  TODO
+    /*
     // ******************************* BRAND *************************************************
     List<Brand> brands = DG.generateBrands();
     brands.forEach(brandService::save);
@@ -158,8 +159,10 @@ public class DataLoader implements CommandLineRunner {
       modelService.update(printerModel);
     }
     // ******************************* CUSTOMER *************************************************
+    */
     List<Customer> customers = DG.generateCustomers();
     customers.forEach(customerService::save);
+    /*
     // ******************************* ASSIGN PRINTER TO CUSTOMER *************************************************
     int customerIndex = 0;
     for (Printer printer : printers) {
