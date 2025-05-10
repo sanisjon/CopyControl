@@ -93,7 +93,7 @@ export async function initCustomers(): Promise<void> {
     addButton?.addEventListener('click', () => {
         if (formContainer) {
             formContainer.innerHTML = CreateCustomerForm();
-            setupFormHandlers('create');
+            setupFormHandlers('create',"");
         }
     });
 
@@ -107,7 +107,7 @@ export async function initCustomers(): Promise<void> {
                 const customer = await fetchCustomerByID(customerId);
                 if (customer) {
                     formContainer.innerHTML = UpdateCustomerForm(customer);
-                    setupFormHandlers('update');
+                    setupFormHandlers('update',customerId);
                 }
             }
         }
@@ -176,19 +176,27 @@ async function fetchCustomerByID(id: string): Promise<Customer | null> {
     }
 }
 async function deleteCustomer(id: string): Promise<void> {
-    try {
-        const response = await fetch(`/customers/delete/${id}`, { method: 'DELETE' });
-        if (!response.ok) throw new Error("Delete failed");
-        alert("Customer deleted successfully");
-        window.location.reload();
-    } catch (err) {
-        alert("Error deleting customer");
-        console.error(err);
+    const response = await fetch(`${API_BASE_URL}/customers/${id}`, {
+        method: 'DELETE',
+        headers:{'Content-Type': 'application/json',},
+        credentials: 'include'
+    });
+    if (!response.ok) {
+        try {
+            const errorData = await response.json();
+            alert("Error: " + (errorData.message || "Unknown error"));
+        } catch {
+            alert("Error deleting customer");
+        }
+        return;
     }
+    alert("Customer deleted successfully");
+    window.location.reload();
+
 }
 
 
-function setupFormHandlers(type: 'create' | 'update') {
+function setupFormHandlers(type: 'create' | 'update', id:string) {
     const formContainer = document.getElementById("form_container") as HTMLElement;
     const form = document.getElementById("customerForm") as HTMLFormElement;
     const closeBtn = document.getElementById("closeFormButton");
@@ -200,24 +208,31 @@ function setupFormHandlers(type: 'create' | 'update') {
         const data = FormToJSON(form);
 
         try {
-            const endpoint = type === 'create' ? '/customers/register' : '/customers/update';
+            const endpoint = type === 'create' ? '/customers' : `/customers/${id}`;
             const method = type === 'create' ? 'POST' : 'PUT';
 
-            const response = await fetch(endpoint, {
+            const response = await fetch(`${API_BASE_URL}${endpoint}`, {
                 method,
                 headers: { 'Content-Type': 'application/json' },
+                credentials: "include",
                 body: JSON.stringify(data),
             });
 
+
             if (!response.ok) {
-                const errData = await response.json();
-                throw new Error(errData.message);
+                try {
+                    const errData = await response.json();
+                    alert("Error submitting form: " + (errData.message || "Unknown error"));
+                } catch {
+                    alert("Error submitting form: unknown server error");
+                }
+                return;
             }
 
             alert(type === 'create' ? "Customer registered!" : "Customer updated!");
             window.location.reload();
+
         } catch (err) {
-            alert("Error submitting form");
             console.error(err);
         }
     });

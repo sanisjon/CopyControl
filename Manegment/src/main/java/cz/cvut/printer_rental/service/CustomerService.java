@@ -13,6 +13,7 @@ import cz.cvut.printer_rental.model.PhoneNumber;
 import jakarta.transaction.Transactional;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -93,15 +94,10 @@ public class CustomerService extends AbstractCrudService<Customer> {
   @Override
   @Transactional
   public void delete(Customer entity) {
-    try {
-      if (invoiceService.findInvoicesByCustomerId(entity.getId()).size() == 1) {
-        invoiceService.delete(invoiceService.findInvoicesByCustomerId(entity.getId()).get(0));
-      }
+    if (invoiceService.findInvoicesByCustomerId(entity.getId()).size() == 1) {
+      invoiceService.delete(invoiceService.findInvoicesByCustomerId(entity.getId()).get(0));
       super.delete(entity);
-    } catch (Exception e) {
-      logger.error(e.getMessage());
-      throw e;
-    }
+    }else throw new DataIntegrityViolationException("Custommer "+entity.getName()+" cannot be deleted since there are more than one invoice");
   }
 
   @Transactional

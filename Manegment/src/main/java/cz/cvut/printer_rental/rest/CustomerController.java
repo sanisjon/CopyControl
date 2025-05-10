@@ -17,9 +17,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import java.util.Collections;
-import java.util.List;
-import java.util.Objects;
+
+import java.util.*;
 
 @RestController
 @RequestMapping("/api/v1/customers")
@@ -86,30 +85,57 @@ public class CustomerController {
 
   // Create
   @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
-  public ResponseEntity<Customer> createCustomer(@RequestBody Customer customer) {
-    Customer createdCustomer = customer; // TODO: Return created customer from Service layer
-    customerService.save(createdCustomer);
-    logger.debug("Customer created: {}", createdCustomer);
-    return new ResponseEntity<>(createdCustomer, HttpStatus.CREATED);
+  public ResponseEntity<Map<String, String>> createCustomer(@RequestBody Customer customer) {
+    Map<String, String> response = new HashMap<>();
+    try {
+      customerService.save(customer);
+      logger.debug("Customer created: {}", customer);
+      response.put("message", "Customer created successfully");
+      return new ResponseEntity<>(response, HttpStatus.CREATED);
+    } catch (Exception e) {
+      logger.error("Error creating customer: {}", e.getMessage());
+      response.put("message", "Error creating customer: " + e.getMessage());
+      return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
   }
+
 
   // Update
   @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
-  public ResponseEntity<Customer> updateCustomer(@PathVariable Integer id, @RequestBody Customer customer) {
-    customer.setId(id); // Set the customer ID from the URL to the customer object
-    Customer updatedCustomer = customer; // TODO: Return updated customer from Service layer
-    customerService.update(updatedCustomer);
-    logger.debug("Customer updated: {}", updatedCustomer);
-    return new ResponseEntity<>(updatedCustomer, HttpStatus.OK);
+  public ResponseEntity<Map<String, String>> updateCustomer(@PathVariable Integer id, @RequestBody Customer customer) {
+    Map<String, String> response = new HashMap<>();
+    try {
+      customer.setId(id);
+      customerService.update(customer);
+      logger.debug("Customer updated: {}", customer);
+      response.put("message", "Customer updated successfully");
+      return new ResponseEntity<>(response, HttpStatus.OK);
+    } catch (Exception e) {
+      logger.error("Error updating customer: {}", e.getMessage());
+      response.put("message", "Error updating customer: " + e.getMessage());
+      return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
   }
+
+
 
   // Delete
   @DeleteMapping(path = "/{id}")
-  public ResponseEntity<Void> deleteCustomer(@PathVariable Integer id) {
-    customerService.deleteById(id);
-    logger.debug("Customer deleted with id: {}", id);
-    return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+  public ResponseEntity<Map<String, String>> deleteCustomer(@PathVariable Integer id) {
+    Map<String, String> response = new HashMap<>();
+    try {
+      customerService.deleteById(id);
+      logger.debug("Customer deleted with id: {}", id);
+      response.put("message", "Customer deleted successfully");
+      return new ResponseEntity<>(response, HttpStatus.OK);
+    } catch (Exception e) {
+      logger.error("Error deleting customer with id {}: {}", id, e.getMessage());
+      response.put("message", "Error deleting customer: " + e.getMessage());
+      return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
   }
+
+
 
   // Custom
   @PostMapping(path = "/assign-printer/{customerId}/{printerId}")

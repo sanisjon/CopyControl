@@ -13,6 +13,7 @@
     <option name="ignoredFiles">
       <set>
         <option value="$PROJECT_DIR$/PDFGenerator/pom.xml" />
+        <option value="$PROJECT_DIR$/StatusFetcher/pom.xml" />
       </set>
     </option>
   </component>
