@@ -45,6 +45,10 @@ body {
     align-items: center;
     justify-content: space-between;
 }
+#username{
+    font-size: 2em;
+    font-weight: bold;
+}
 #logo{
     height: 100%;
 }

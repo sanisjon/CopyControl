@@ -1,5 +1,6 @@
 import logo from '../assets/copycontrollogo.png';
-import '../styles/output.css';
+import '../styles/main.css';
+import '../styles/login.css';
 
 import {protocol} from'../config.ts';
 import {host} from'../config.ts';
@@ -7,29 +8,31 @@ import {port} from'../config.ts';
 
 export function render(): string {
     return `
-<div class="h-screen flex justify-center items-center bg-gray-100">
-
-    <div class="w-full max-w-sm p-4 bg-white border border-gray-200 rounded-lg shadow sm:p-6 md:p-8 dark:bg-gray-800 dark:border-gray-700">
-        <div class="flex justify-center mb-6">
-            <img src=="${logo}" alt="Logo" class="h-16">
+    <div class="login-page">
+        <div class="login-card">
+            <div class="login-logo">
+                <img src="${logo}" alt="Logo" />
+            </div>
+    
+            <div id="message" class="message hidden"></div>
+    
+            <form id="loginForm" class="login-form">
+                <h5 class="login-title">Sign in to our platform</h5>
+    
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" name="username" id="username" required />
+                </div>
+    
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" name="password" id="password" required />
+                </div>
+    
+                <button type="submit" class="btn-login">Login</button>
+            </form>
         </div>
-
-        <div id="message" class="hidden text-red-600 mb-4 text-sm text-center font-semibold"></div>
-
-        <form id="loginForm" class="space-y-6">
-            <h5 class="text-xl font-medium text-gray-900 dark:text-white">Sign in to our platform</h5>
-            <div>
-                <label for="username" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Username</label>
-                <input type="text" name="username" id="username" class="input" required />
-            </div>
-            <div>
-                <label for="password" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Password</label>
-                <input type="password" name="password" id="password" class="input" required />
-            </div>
-            <button type="submit" class="btn-primary">Login</button>
-        </form>
     </div>
-</div>
     `;
 }
 

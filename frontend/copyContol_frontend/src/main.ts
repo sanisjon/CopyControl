@@ -8,7 +8,7 @@ function navigate(event: Event) {
         const href = (target as HTMLAnchorElement).getAttribute('href');
         if (href) {
             history.pushState(null, '', href);
-            router();
+            router().then();
         }
     }
 }

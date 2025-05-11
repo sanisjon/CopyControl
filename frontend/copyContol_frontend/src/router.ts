@@ -1,8 +1,10 @@
 import { render as renderHome, initUserHome} from './pages/home';
 import { render as renderLogin, initLoginForm } from './pages/login';
 import {render as renderCustomers, initCustomers}from'./pages/customers.ts';
+import{render as renderCustomerPage }from './pages/customer.ts'
+
 interface Route {
-    render: () => string | HTMLElement;
+    render: () => Promise<string> | string
     init?: () => void;
 }
 
@@ -22,34 +24,38 @@ const routes: Record<string, Route> = {
     '/customers': {
         render: renderCustomers,
         init: initCustomers
+    },
+    '/customer':{
+        render: renderCustomerPage,
+        // init:
     }
+
 
 
 };
 
-export function router() {
-    const path = window.location.pathname;
-    const route = routes[path] || { render: notFound };
-
+export async function router() {
     const app = document.getElementById('app');
-    if (app) {
-        const result = route.render();
-        app.innerHTML = '';
-        if (typeof result === 'string') {
-            app.innerHTML = result;
-        } else {
-            app.appendChild(result);
-        }
+    const path = window.location.pathname;
+    let route = routes[path];
 
-        if (route.init) {
-            try {
-               route.init()
-            } catch (error) {
-                console.error(`Error during init function for route "${path}":`, error);
-            }
+    if (!route) {
+        route = { render: notFound };
+    }
+
+    const result = await route.render()
+    if (app) app.innerHTML = result;
+
+    if (route.init) {
+        try {
+            route.init();
+        } catch (error) {
+            console.error(`Error during init function for route "${path}":`, error);
         }
     }
 }
+
+
 
 function notFound(): string {
     return `<h1>404 - Stránka nenalezena</h1>`;

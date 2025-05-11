@@ -45,13 +45,14 @@
 .table_section th, td {
     padding: 12px;
     border: 1px solid #ddd;
+    cursor: pointer;
 }
 .table_section th {
     background-color: #f4f4f4;
 }
 #table_body tr:hover td:not(:last-child) {
     background-color: #d2e0ea;
-    border: #1f2937;
+    transform: scale(1.05);
 }
 
 
@@ -74,6 +75,22 @@
     background-color: #cc0000; /* Ještě tmavší červená při kliknutí */
     transform: scale(0.95); /* Mírné zmenšení tlačítka při kliknutí */
 }
+
+.update-btn{
+    background-color: #d2e0ea; /* Sytě červená barva */
+    color: #1a1a1a; /* Barva textu */
+    border-radius: 5px; /* Zaoblené rohy */
+    padding: 8px 12px; /* Velikost tlačítka */
+    font-size: 14px; /* Velikost textu */
+    cursor: pointer; /* Ukazatel myši změní na ruku */
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    border: solid #676767 1px;
+}
+.update-btn:hover {
+    background-color: #4ec5ea;
+    transform: scale(1.05);
+}
+
 
 #table_info{
     margin-top: 3%;

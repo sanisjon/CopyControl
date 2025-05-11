@@ -57,6 +57,7 @@ public class Customer extends AbstractEntity {
   @Column(name = "email", nullable = false)
   private String email;
 
+//  TODO predelat authentifikaci zakaznika na provoz z agenta dle phoneNu,ber
   @Embedded
   @Basic(optional = false)
   @Column(unique = true)

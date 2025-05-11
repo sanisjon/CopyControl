@@ -118,6 +118,14 @@ export async function initCustomers(): Promise<void> {
                 await deleteCustomer(customerId);
             }
         }
+
+        const row = target.closest("tr[data-id]");
+        if (row && !target.closest("button")) { // ignoruj klik na tlačítka
+            const customerId = row.getAttribute("data-id");
+            if (customerId) {
+                window.location.href = `/customer?id=${customerId}`;
+            }
+        }
     });
 }
 
@@ -139,17 +147,21 @@ function FormToJSON(form: HTMLFormElement): Record<string, any> {
     const jsonObject: Record<string, any> = {};
 
     formData.forEach((value, key) => {
+        const val = value.toString().trim();
+        const finalValue = val === "" ? null : val;
+
         if (key.includes(".")) {
             const [group, subKey] = key.split(".");
             jsonObject[group] = jsonObject[group] || {};
-            jsonObject[group][subKey] = value;
+            jsonObject[group][subKey] = finalValue;
         } else {
-            jsonObject[key] = value;
+            jsonObject[key] = finalValue;
         }
     });
 
     return jsonObject;
 }
+
 
 async function fetchCustomers(): Promise<Customer[] | null> {
         const response = await fetch(`${API_BASE_URL}/customers`,{
@@ -161,7 +173,7 @@ async function fetchCustomers(): Promise<Customer[] | null> {
         if (!response.ok) throw new Error("Fetch failed");
         return await response.json();
 }
-async function fetchCustomerByID(id: string): Promise<Customer | null> {
+export async function fetchCustomerByID(id: string): Promise<Customer | null> {
     try {
         const response = await fetch(`${API_BASE_URL}/customers/${id}`,{
             method: 'GET',
@@ -175,6 +187,35 @@ async function fetchCustomerByID(id: string): Promise<Customer | null> {
         return null;
     }
 }
+
+function validateForm(formData: FormData): boolean {
+    const regExMap: Record<string, RegExp> = {
+        email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+        ico: /^\d{8}$/,
+        dic: /^CZ\d{8,10}$/,
+        "phoneNumber.countryCode": /^\+?\d{1,4}$/,
+        "phoneNumber.phoneNumber": /^\d{6,14}$/,
+    };
+
+    for (const [key, value] of formData.entries()) {
+        const regex = regExMap[key];
+        if (regex && value.toString().trim() !== "") {
+            if (!validateField(value.toString(), regex, key)) {
+                return false; // přeruší validaci při první chybě
+            }
+        }
+    }
+
+    return true; // vše prošlo
+}
+function validateField(value: string, regex: RegExp, fieldName: string): boolean {
+    if (!regex.test(value)) {
+        alert(`Neplatný formát pro pole "${fieldName}".`);
+        return false;
+    }
+    return true;
+}
+
 async function deleteCustomer(id: string): Promise<void> {
     const response = await fetch(`${API_BASE_URL}/customers/${id}`, {
         method: 'DELETE',
@@ -194,8 +235,6 @@ async function deleteCustomer(id: string): Promise<void> {
     window.location.reload();
 
 }
-
-
 function setupFormHandlers(type: 'create' | 'update', id:string) {
     const formContainer = document.getElementById("form_container") as HTMLElement;
     const form = document.getElementById("customerForm") as HTMLFormElement;
@@ -206,6 +245,23 @@ function setupFormHandlers(type: 'create' | 'update', id:string) {
     form?.addEventListener("submit", async (e) => {
         e.preventDefault();
         const data = FormToJSON(form);
+        const formData = new FormData(form);
+
+
+        // Podmínka: companyName || (firstName && lastName)
+        const companyName = formData.get("companyName")?.toString().trim();
+        const firstName = formData.get("firstName")?.toString().trim();
+        const lastName = formData.get("lastName")?.toString().trim();
+
+        if (!companyName && (!firstName || !lastName)) {
+            alert("Vyplňte buď Company Name, nebo First Name i Last Name.");
+            return;
+        }
+
+        // Regex validace
+        if (!validateForm(formData)) {
+            return;
+        }
 
         try {
             const endpoint = type === 'create' ? '/customers' : `/customers/${id}`;
@@ -263,7 +319,7 @@ function renderCustomerTable(customers: Customer[]): void {
 }
 function makeCustomerRow(customer: Customer): string {
     return `
-                <tr>
+                <tr data-id="${customer.id}">
                     <td>${customer.companyName ?? ""}</td>
                     <td>${customer.firstName ?? ""}</td>
                     <td>${customer.lastName ?? ""}</td>

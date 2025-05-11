@@ -5,7 +5,7 @@ export function CreateCustomerForm():string {return`
    <h1>Create New Customer</h1>
     <form id="customerForm">
       <label for="companyName">Company Name</label>
-      <input type="text" id="companyName" name="companyName" required>
+      <input type="text" id="companyName" name="companyName">
 
       <label for="firstName">First Name</label>
       <input type="text" id="firstName" name="firstName">
@@ -40,22 +40,22 @@ export function CreateCustomerForm():string {return`
       <div id="address_div" class="box">
         <span>
           <label for="address.street">Street</label>
-          <input type="text" id="address.street" name="address.street">
+          <input type="text" id="address.street" name="address.street" required>
         </span>
 
         <span>
           <label for="address.city">City</label>
-          <input type="text" id="address.city" name="address.city">
+          <input type="text" id="address.city" name="address.city" required>
         </span>
 
         <span>
           <label for="address.country">Country</label>
-          <input type="text" id="address.country" name="address.country">
+          <input type="text" id="address.country" name="address.country" required>
         </span>
 
         <span>
           <label for="address.postalCode">Postal Code</label>
-          <input type="text" id="address.postalCode" name="address.postalCode">
+          <input type="text" id="address.postalCode" name="address.postalCode" required>
         </span>
       </div>
 
@@ -73,7 +73,7 @@ export function UpdateCustomerForm(customer: Customer) {
       <input type="text" id="id" name="id" required value="${customer.id ?? ''}" style="display: none">
         
       <label for="companyName">Company Name</label>
-      <input type="text" id="companyName" name="companyName" required value="${customer.companyName ?? ''}">
+      <input type="text" id="companyName" name="companyName" value="${customer.companyName ?? ''}">
 
       <label for="firstName">First Name</label>
       <input type="text" id="firstName" name="firstName" value="${customer.firstName ?? ''}">
@@ -107,22 +107,22 @@ export function UpdateCustomerForm(customer: Customer) {
       <div id="address_div" class="box">
         <span>
           <label for="address.street">Street</label>
-          <input type="text" id="address.street" name="address.street" value="${customer.address?.street ?? ''}">
+          <input type="text" id="address.street" name="address.street" required value="${customer.address?.street ?? ''}">
         </span>
 
         <span>
           <label for="address.city">City</label>
-          <input type="text" id="address.city" name="address.city" value="${customer.address?.city ?? ''}">
+          <input type="text" id="address.city" name="address.city" required value="${customer.address?.city ?? ''}">
         </span>
 
         <span>
           <label for="address.country">Country</label>
-          <input type="text" id="address.country" name="address.country" value="${customer.address?.country ?? ''}">
+          <input type="text" id="address.country" name="address.country" required value="${customer.address?.country ?? ''}">
         </span>
 
         <span>
           <label for="address.postalCode">Postal Code</label>
-          <input type="text" id="address.postalCode" name="address.postalCode" value="${customer.address?.postalCode ?? ''}">
+          <input type="text" id="address.postalCode" name="address.postalCode" required value="${customer.address?.postalCode ?? ''}">
         </span>
       </div>
 
