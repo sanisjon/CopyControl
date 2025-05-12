@@ -112,6 +112,7 @@ public class FacturationService {
   /* CLOSE INVOICE
      SET INVOICE NUMBER
      GENERATE NEW INVOICE AND SET TO CUSTOMER
+     ESTABLISH PRINTERS COUNTS TOTAL = CURRENT
      This function close Invoice at current state Set new Invoice to preview
      customer and establish his Printers
    */

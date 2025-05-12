@@ -58,7 +58,7 @@ public class Printer extends AbstractEntity {;
 
     @Column
     @Basic(optional = true)
-    private String IdentificationOfPrinter;
+    private String IdentificationOfPrinter = "";
 
     @Column
     @Basic(optional = false)

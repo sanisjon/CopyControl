@@ -1,0 +1,57 @@
+#table_section{
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-content: center;
+}
+
+.customer_info {
+    max-width: 600px;
+    margin: 2rem 1rem;
+    padding-left: 1rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #1f2937;
+}
+.customer_info h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #111827;
+    text-align: left;
+}
+.customer_info p {
+    margin: 0.25rem 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+.customer_info p strong {
+    color: #374151;
+    margin-right: 0.25rem;
+    font-weight: bold;
+}
+
+
+.view-toggle {
+    display: flex;
+    gap: 10px;
+}
+.view-toggle input[type="radio"] {
+    display: none;
+}
+.view-toggle label {
+    padding: 10px 20px;
+    border: 2px solid #6a6a6a;
+    border-radius: 5px;
+    background-color: #f1f1f1;
+    color: #333;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+input[type="radio"]:checked + label {
+    background-color: #13bb3c;
+    color: #fff;
+    border-color: #039111;
+    transform: scale(1.05);
+}

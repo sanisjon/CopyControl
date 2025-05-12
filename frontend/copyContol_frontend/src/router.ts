@@ -1,7 +1,7 @@
 import { render as renderHome, initUserHome} from './pages/home';
 import { render as renderLogin, initLoginForm } from './pages/login';
 import {render as renderCustomers, initCustomers}from'./pages/customers.ts';
-import{render as renderCustomerPage }from './pages/customer.ts'
+import{render as renderCustomerPage, initCustomer }from './pages/customer.ts'
 
 interface Route {
     render: () => Promise<string> | string
@@ -27,7 +27,7 @@ const routes: Record<string, Route> = {
     },
     '/customer':{
         render: renderCustomerPage,
-        // init:
+        init: initCustomer
     }
 
 

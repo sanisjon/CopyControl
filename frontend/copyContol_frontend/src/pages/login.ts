@@ -57,20 +57,16 @@ export async function initLoginForm(): Promise<void> {
                 credentials: "include"
             });
 
-            console.log("Odpověď ze serveru:", response.status, response.statusText);
-
             if (response.ok) {
-                console.log("Přihlášení úspěšné, přesměrování na /home");
                 window.location.href = "/home";
             } else {
-                console.warn("Neúspěšné přihlášení");
-                messageDiv.textContent = "Špatné přihlašovací údaje.";
+                messageDiv.textContent = "Wrong login data.";
                 messageDiv.classList.remove("hidden");
             }
 
         } catch (error) {
-            console.error("Chyba při připojení k backendu:", error);
-            messageDiv.textContent = "Chyba při připojení k serveru.";
+            alert("Server connection error: "+error)
+            messageDiv.textContent = "Connection error.";
             messageDiv.classList.remove("hidden");
         }
     });

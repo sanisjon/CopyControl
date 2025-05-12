@@ -43,7 +43,6 @@ export function render(): string{
           </li>
         </ul>
       </nav>
-      <button id="logout-btn">Logout</button>
     </header>
     
     <h1 class="table_name">Customers</h1>

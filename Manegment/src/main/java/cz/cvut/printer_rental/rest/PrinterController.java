@@ -1,5 +1,6 @@
 package cz.cvut.printer_rental.rest;
 
+import cz.cvut.printer_rental.dto.request.PrinterDTO;
 import cz.cvut.printer_rental.model.Printer;
 import cz.cvut.printer_rental.service.PrinterService;
 import cz.cvut.printer_rental.dto.request.SetCopiesRequest;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Collections;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/v1/printers")
@@ -48,6 +50,22 @@ public class PrinterController {
       return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
     return ResponseEntity.ok(printer);
+  }
+
+
+  @GetMapping(value = "/customer/{customerId}", produces = MediaType.APPLICATION_JSON_VALUE)
+  public ResponseEntity<List<PrinterDTO>> getPrinterByCustomerId(@PathVariable Integer customerId) {
+    List<Printer> printers = printerService.findByCustomer(customerId);
+
+    if (printers.isEmpty()) {
+      return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
+
+    List<PrinterDTO> dtos = printers.stream()
+            .map(PrinterDTO::new)
+            .collect(Collectors.toList());
+
+    return ResponseEntity.ok(dtos);
   }
 
   // Create a new printer
@@ -90,4 +108,5 @@ public class PrinterController {
     printerService.setCurrentNumOfColorCopy(id, request.getAmount());
     return new ResponseEntity<>(HttpStatus.OK);
   }
+
 }

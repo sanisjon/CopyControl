@@ -7,7 +7,7 @@ import customerIcon from '../assets/customer.svg';
 import serviceIcon from '../assets/service.svg';
 import printersIcon from '../assets/printers.svg';
 import invoicingIcon from '../assets/invoicing.svg';
-import {API_BASE_URL} from "../config.ts";
+import {API_BASE_URL, host, port, protocol} from "../config.ts";
 
 export function render(): string {
     return`<header>
@@ -48,8 +48,6 @@ async function fetchUsername(): Promise<string | null> {
         try {
             const response = await fetch(`${API_BASE_URL}/user/details`, {
                 method: 'GET',
-
-
                 credentials: 'include',
             });
             if (!response.ok) {
@@ -71,6 +69,8 @@ async function fetchUsername(): Promise<string | null> {
 
 export async function initUserHome(): Promise<void> {
         const usernameElement = document.getElementById('username');
+        const logout = document.getElementById('logout-btn') as HTMLElement;
+
         if (!usernameElement) {
             console.error('Username element not found in DOM.');
             return;
@@ -82,8 +82,22 @@ export async function initUserHome(): Promise<void> {
         } else {
             usernameElement.innerText = 'Guest';
         }
+        logout?.addEventListener("click", () => LogOut())
     }
 
 
 
-
+async function LogOut(){
+    try {
+        await fetch(`${protocol}://${host}:${port}/logout`,{
+            method: 'POST',
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: 'include'
+        });
+        window.location.href = '/login'
+    }catch (e){
+        alert("Error: "+e)
+    }
+}

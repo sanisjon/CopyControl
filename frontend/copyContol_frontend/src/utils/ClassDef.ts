@@ -21,3 +21,22 @@ export interface Customer {
     dic: string;
     ico: string;
 }
+
+export interface Printer {
+    brand: string;
+    modelName: string;
+    bwPricePerCopy: number;
+    colorPricePerCopy: number;
+    identificationOfPrinter: string | null;
+    numOfBWCopy: number;
+    currentNumOfBWCopy: number;
+    numOfColorCopy: number;
+    currentNumOfColorCopy: number;
+    rentPrice: number;
+    serialNumber: string;
+    ipAddress: string | null;
+    cyanTonerLevel: number;
+    magentaTonerLevel: number;
+    yellowTonerLevel: number;
+    blackTonerLevel: number;
+}

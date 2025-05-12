@@ -46,9 +46,13 @@ body {
     justify-content: space-between;
 }
 #username{
+    font-weight: bold;
+}
+header #username{
     font-size: 2em;
     font-weight: bold;
 }
+
 #logo{
     height: 100%;
 }
