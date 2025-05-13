@@ -1,5 +1,7 @@
 package cz.cvut.printer_rental.rest;
 
+import cz.cvut.printer_rental.dto.request.InvoiceDTO;
+import cz.cvut.printer_rental.dto.request.PrinterDTO;
 import cz.cvut.printer_rental.model.Invoice;
 import cz.cvut.printer_rental.service.InvoiceService;
 import org.slf4j.Logger;
@@ -13,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Collections;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/v1/invoices")
@@ -65,6 +68,19 @@ public class InvoiceController {
     return ResponseEntity.ok(invoice);
   }
 
+  @GetMapping(value = "/customer/{customerId}",produces = MediaType.APPLICATION_JSON_VALUE)
+  public ResponseEntity<List<InvoiceDTO>> getCustomerInvoices(@PathVariable Integer customerId) {
+    List<Invoice> invoices = invoiceService.findInvoicesByCustomerId(customerId);
+    if (invoices.isEmpty()) {
+      return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
+
+    List<InvoiceDTO> dtos = invoices.stream()
+            .map(InvoiceDTO::new)
+            .collect(Collectors.toList());
+
+    return ResponseEntity.ok(dtos);
+  }
   // Create a new invoice
   @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<Invoice> createInvoice(@RequestBody Invoice invoice) {

@@ -105,7 +105,6 @@ public class DataLoader implements CommandLineRunner {
     DataGenerator DG = new DataGenerator();
     Random random = new Random();
 //  TODO
-    /*
     // ******************************* BRAND *************************************************
     List<Brand> brands = DG.generateBrands();
     brands.forEach(brandService::save);
@@ -129,6 +128,7 @@ public class DataLoader implements CommandLineRunner {
     List<Printer> printers = DG.generatePrinters(printerModels);
     printers.forEach(printerService::save);
 
+    /*
     // ******************************* SPARE PART + MODEL *************************************************
 
     List<SparePartModel> CanonSparePartsModels = DG.generateSparePartModels(brands.get(0));
@@ -162,7 +162,7 @@ public class DataLoader implements CommandLineRunner {
     */
     List<Customer> customers = DG.generateCustomers();
     customers.forEach(customerService::save);
-    /*
+
     // ******************************* ASSIGN PRINTER TO CUSTOMER *************************************************
     int customerIndex = 0;
     for (Printer printer : printers) {
@@ -173,6 +173,11 @@ public class DataLoader implements CommandLineRunner {
     // ******************************* SETTING COUNTS FOR PRINTER *************************************************
     printers.forEach(printer -> {
       try {
+        printer.setCyanTonerLevel(random.nextInt(10,100));
+        printer.setMagentaTonerLevel(random.nextInt(10,100));
+        printer.setYellowTonerLevel(random.nextInt(10,100));
+        printer.setBlackTonerLevel(random.nextInt(10,100));
+        printerService.update(printer);
         printerService.setCurrentNumOfBwCopy(printer.getId(),
             printer.getCURRENTNumOfBWCopy() + random.nextInt(0, 200));
         printerService.setCurrentNumOfColorCopy(printer.getId(),
@@ -181,6 +186,7 @@ public class DataLoader implements CommandLineRunner {
         logger.warn(e.getMessage());
       }
     });
+    /*
     // ******************************* Create Repairment and add Repairment *************************************************
 
     Printer myPrinter1 = printers.get(0);

@@ -1,14 +1,16 @@
 #table_section{
+    padding: 10px 10px;
     height: auto;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-content: center;
+    justify-content: normal;
+    align-content: normal;
+    align-items: normal;
+    overflow: scroll;
 }
 
 .customer_info {
     max-width: 600px;
-    margin: 2rem 1rem;
     padding-left: 1rem;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: #1f2937;
@@ -35,6 +37,7 @@
 .view-toggle {
     display: flex;
     gap: 10px;
+    margin: 1rem;
 }
 .view-toggle input[type="radio"] {
     display: none;
@@ -54,4 +57,10 @@ input[type="radio"]:checked + label {
     color: #fff;
     border-color: #039111;
     transform: scale(1.05);
+}
+
+.download-button{
+    background-color: #26ccff;
+    border: none;
+    border-radius: 5px;
 }

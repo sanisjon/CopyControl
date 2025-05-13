@@ -4,9 +4,8 @@
     justify-content: space-evenly;
     align-content: center;
     height: auto;
-}
-.printer_card img{
-    height: 90%;
+    border-top: solid black 2px;
+    margin-top: 10px;
 }
 
 .printer_info{
@@ -26,6 +25,50 @@
 }
 
 .printer_data{
-    display: block;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
 }
 
+.printer_data table {
+    border-collapse: collapse;
+    max-width: 800px;
+    background-color: #fff;
+}
+.printer_data th,
+.printer_data td {
+    padding: 12px 16px;
+    text-align: center;
+}
+.printer_data thead {
+    background-color: #21587c;
+    color: #383838;
+    font-size: 16px;
+}
+.printer_data tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+.printer_data tbody tr:hover {
+    background-color: #e0f0ff;
+}
+
+.printer_toners_level {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-start;
+}
+.toner-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.toner-label {
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+.toner-canvas {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}

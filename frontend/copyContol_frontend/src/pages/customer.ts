@@ -2,12 +2,14 @@ import '../styles/main.css';
 import '../styles/components/table.css';
 import '../styles/components/printerCard.css';
 import '../styles/customer.css';
-
-
 import homeIco from '../assets/copycontrollogo.png';
+import printerImg from '../assets/km_c368.png';
+import download from '../assets/download.png';
+import check from '../assets/check.png';
+import not from '../assets/not.png';
 
 import {fetchCustomerByID} from './customers.ts'
-import type {Customer, Printer} from '../utils/ClassDef.ts';
+import type {Customer, Printer, Invoice} from '../utils/ClassDef.ts';
 import {API_BASE_URL} from "../config.ts";
 
 function getParamFromURL(parametr: string): string | null {
@@ -61,7 +63,6 @@ export async function render(): Promise<string> {
         </p>` : ''}
 </div>
 
-
 <div class="view-toggle">
     <input type="radio" id="view-printers" name="view" value="printers" checked>
     <label for="view-printers">Printers</label>
@@ -70,29 +71,54 @@ export async function render(): Promise<string> {
     <label for="view-invoice">Invoice</label>
 </div>
 
-
-
-<main id="table_section">
-</main>
+<div class="table_section" id="table_section">
+</div>
     <div id="table_info">No content found</div>
 `;
 }
 
-export async function initCustomer():Promise<void>{
-    try{
-        // const selectedView =getSelectedView();
-        const printers = await fetchPrinters();
-        if(!printers)return;
-        renderPrinters(printers)
-    }catch (e){
-        console.error(e)
+export async function initCustomer(): Promise<void> {
+    try {
+        setupViewToggleListener(); // přidá event listener
+        await renderCurrentView(); // vykreslí pohled podle výběru
+    } catch (e) {
+        console.error(e);
     }
 }
 
-// function getSelectedView(): string | null {
-//     const selected = document.querySelector<HTMLInputElement>('input[name="view"]:checked');
-//     return selected ? selected.value : null;
-// }
+
+function getSelectedView(): string | null {
+    const selected = document.querySelector<HTMLInputElement>('input[name="view"]:checked');
+    return selected ? selected.value : null;
+}
+
+function setupViewToggleListener(): void {
+    const viewToggles = document.querySelectorAll<HTMLInputElement>('input[name="view"]');
+    viewToggles.forEach(toggle => {
+        toggle.addEventListener('change', () => {
+            renderCurrentView().then();
+        });
+    });
+}
+
+
+async function renderCurrentView(): Promise<void> {
+    const selectedView = getSelectedView();
+
+    if (selectedView === 'printers') {
+        const printers = await fetchPrinters();
+        if (printers) renderPrinters(printers);
+    } else if (selectedView === 'invoice') {
+        const invoices = await fetchInvoices();
+        if (invoices) renderInvoices(invoices);
+    } else {
+        console.warn("Unknown view selected");
+    }
+}
+
+
+
+
 
 async function fetchPrinters(): Promise<Printer[] | null> {
     const customerId = getParamFromURL('id');
@@ -103,10 +129,22 @@ async function fetchPrinters(): Promise<Printer[] | null> {
         credentials: 'include'
     });
 
-    if (!response.ok) throw new Error("Fetch failed");
+    if (!response.ok) throw new Error("Fetch printers failed");
     return await response.json();
 }
 
+async function fetchInvoices(): Promise<Invoice[] | null>{
+    const customerId = getParamFromURL('id');
+    const response = await fetch(`${API_BASE_URL}/invoices/customer/${customerId}`,{
+        method: 'GET',
+        headers:{'Content-Type': 'application/json',},
+        credentials: 'include'
+    });
+    if (!response.ok) throw new Error("Fetch invoices failed");
+    return await response.json();
+}
+
+// Table Rende
 function renderPrinters(printers: Printer[]){
     if (printers.length === 0) return;
     const tableInfo = document.getElementById("table_info");
@@ -116,23 +154,61 @@ function renderPrinters(printers: Printer[]){
         console.error("Table section or info element not found in the DOM");
         return;
     }
-    tableSection.innerHTML = printers.map(makePrinterCard).join("")
+    tableSection.innerHTML = "";
 
+    for (const printer of printers) {
+        const card = makePrinterCard(printer);
+        tableSection.appendChild(card);
+    }
 
-    tableInfo.textContent = "";
+    tableInfo.innerHTML=''
+
+}
+function renderInvoices(invoices: Invoice[]){
+    if (invoices.length === 0) return;
+    const tableInfo = document.getElementById("table_info");
+    const tableSection = document.getElementById('table_section');
+
+    if (!tableSection || !tableInfo) {
+        console.error("Table section or info element not found in the DOM");
+        return;
+    }
+    tableSection.innerHTML = `
+    <table>
+        <thead>
+          <tr>
+            <th>Invoice Number</th>
+            <th>Date of Creation</th>
+            <th>Quarter Year</th>
+            <th>Total Price</th>
+            <th>Actual</th>
+            <th>Is Paid</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="table_body"></tbody>
+    </table>`;
+
+    const tbody = document.getElementById("table_body");
+    if (!tbody) return;
+
+    tbody.innerHTML = invoices.map(makeInvoiceRow).join("")
+
+    tableInfo.innerHTML=''
 }
 
+// Component
 function makePrinterCard(printer: Printer): HTMLElement {
     const container = document.createElement('div');
     container.className = 'printer_card';
 
     container.innerHTML = `
-        <img src="../assets/KM_C368.gif" alt="Printer img">
+        <img src="${printerImg}" alt="Printer img">
         <div class="printer_info">
-            ${printer.brand ? `<p><strong>Brand:</strong> ${printer.brand}</p>` : ''}
-            ${printer.modelName ? `<p><strong>Model:</strong> ${printer.modelName}</p>` : ''}
-            ${printer.ipAddress ? `<p><strong>IP:</strong> ${printer.ipAddress}</p>` : ''}
-            ${printer.identificationOfPrinter ? `<p><strong>Identificator:</strong> ${printer.identificationOfPrinter}</p>` : ''}
+            <p><strong>Brand:</strong> ${printer.brand ?? 'Unknown'}</p>
+            <p><strong>Model:</strong> ${printer.modelName ?? 'Unknown'}</p>
+            <p><strong>IP:</strong> ${printer.ipAddress ?? 'Unknown'}</p>
+            <p><strong>Identificator:</strong> ${printer.identificationOfPrinter ?? 'Unknown'}</p>
         </div>
         <div class="printer_data">
             <table>
@@ -177,15 +253,43 @@ function makePrinterCard(printer: Printer): HTMLElement {
 
     return container;
 }
+function makeInvoiceRow(invoice: Invoice): string {
+    const actualIcon = invoice.actual === true
+        ? `<img src="${check}" alt="✅" class="status-icon" title="Actual">`
+        : invoice.actual === false
+            ? `<img src="${not}" alt="❌" class="status-icon" title="Not Actual">`
+            : `<span title="Unknown">❓</span>`;
 
-// Výpočet procentuální úrovně toneru
+    const paidIcon = invoice.isPaid === true
+        ? `<img src="${check}" alt="✅" class="status-icon" title="Paid">`
+        : invoice.isPaid === false
+            ? `<img src="${not}" alt="❌" class="status-icon" title="Unpaid">`
+            : `<span title="Unknown">❓</span>`;
+
+    return `
+    <tr class="invoice-row">
+      <td>${invoice.invoiceNumber ?? 'N/A'}</td>
+      <td>${formatDate(invoice.dateOfCreation)}</td>
+      <td>${invoice.quarterYear ?? 'N/A'}</td>
+      <td>${invoice.totalPrice !== null ? invoice.totalPrice.toFixed(2) + ' Kč' : 'N/A'}</td>
+      <td>${actualIcon}</td>
+      <td>${paidIcon}</td>
+      <td>
+        <button class="download-button" data-id="${invoice.id}"><img src="${download}" alt="Download"></button>
+      </td>
+    </tr>
+  `;
+}
+
+
+
+
+// Utils
 function calculateTonerLevel(currentLevel: number, maxLevel: number = 100): number {
     if (maxLevel <= 0) return 0;
     const level = (currentLevel / maxLevel) * 100;
     return Math.max(0, Math.min(100, level));
 }
-
-// Vykreslí canvas toneru do daného elementu
 function renderTonerCanvas(level: number, color: string, labelText: string): HTMLDivElement {
     const wrapper = document.createElement('div');
     wrapper.className = 'toner-wrapper';
@@ -222,8 +326,15 @@ function renderTonerCanvas(level: number, color: string, labelText: string): HTM
 
     return wrapper;
 }
+function formatDate(dateString: string | null): string {
+    if (!dateString) return 'N/A';
+    const date = new Date(dateString);
+    if (isNaN(date.getTime())) return 'Invalid date';
 
-
+    return `${date.getFullYear()}-${(date.getMonth() + 1)
+        .toString()
+        .padStart(2, '0')}-${date.getDate().toString().padStart(2, '0')}`;
+}
 
 
 

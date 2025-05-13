@@ -40,3 +40,12 @@ export interface Printer {
     yellowTonerLevel: number;
     blackTonerLevel: number;
 }
+export interface Invoice {
+    id: number | null;
+    actual: boolean | null;
+    invoiceNumber: number | null;
+    dateOfCreation: string | null;
+    isPaid: boolean | null;
+    totalPrice: number | null;
+    quarterYear: string | null;
+}

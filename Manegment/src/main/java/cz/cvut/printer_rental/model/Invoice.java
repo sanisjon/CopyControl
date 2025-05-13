@@ -64,10 +64,6 @@ public class Invoice extends AbstractEntity {
   @Column
   private double totalPrice;
 
-  // @OneToMany(mappedBy = "invoice")
-  // @JsonManagedReference
-  // private List<ServiceRecord> serviceRecords;
-
   @OneToMany
   private List<PrinterStateCopy> printerStateCopies;
 
