@@ -9,7 +9,6 @@ import lombok.EqualsAndHashCode;
 @Data
 public class PrinterStateCopy extends AbstractEntity {
 
-    // Konstruktor, který přijímá objekt Printer a naplňuje hodnoty
     public PrinterStateCopy(Printer printer) {
         this.printer = printer;
         this.numOfBWCopy = printer.getNumOfBWCopy();

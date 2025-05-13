@@ -79,11 +79,46 @@ export async function render(): Promise<string> {
 
 export async function initCustomer(): Promise<void> {
     try {
-        setupViewToggleListener(); // přidá event listener
-        await renderCurrentView(); // vykreslí pohled podle výběru
+        setupViewToggleListener();
+        await renderCurrentView();
     } catch (e) {
         console.error(e);
     }
+    document.addEventListener("click", async (event) => {
+        const target = (event.target as HTMLElement).closest(".download-button");
+        if (target) {
+            const invoiceId = target.getAttribute("data-id");
+            if (invoiceId) {
+                try {
+                    const response = await fetch(`${API_BASE_URL}/pdf/${invoiceId}`,{
+                        method:'GET',
+                        credentials:'include'
+                    });
+                    if (!response.ok) {
+                        alert("PDF is not available.");
+                        return;
+                    }
+
+                    const blob = await response.blob();
+                    const blobUrl = URL.createObjectURL(blob);
+                    window.open(blobUrl, "_blank");
+
+                } catch (error) {
+                    alert("Can not download PDF.");
+                }
+            }
+        }
+
+        const target2 = event.target as HTMLElement;
+        const row = target2.closest("tr[data-id]");
+        if (row && !target) { // ignoruj klik na tlačítka
+            const invoiceId = row.getAttribute("data-id");
+            if (invoiceId) {
+                window.location.href = `/invoice?id=${invoiceId}`;
+            }
+        }
+    });
+
 }
 
 
@@ -91,7 +126,6 @@ function getSelectedView(): string | null {
     const selected = document.querySelector<HTMLInputElement>('input[name="view"]:checked');
     return selected ? selected.value : null;
 }
-
 function setupViewToggleListener(): void {
     const viewToggles = document.querySelectorAll<HTMLInputElement>('input[name="view"]');
     viewToggles.forEach(toggle => {
@@ -100,8 +134,6 @@ function setupViewToggleListener(): void {
         });
     });
 }
-
-
 async function renderCurrentView(): Promise<void> {
     const selectedView = getSelectedView();
 
@@ -267,7 +299,7 @@ function makeInvoiceRow(invoice: Invoice): string {
             : `<span title="Unknown">❓</span>`;
 
     return `
-    <tr class="invoice-row">
+    <tr class="invoice-row" data-id='${invoice.id}'>
       <td>${invoice.invoiceNumber ?? 'N/A'}</td>
       <td>${formatDate(invoice.dateOfCreation)}</td>
       <td>${invoice.quarterYear ?? 'N/A'}</td>
@@ -275,13 +307,11 @@ function makeInvoiceRow(invoice: Invoice): string {
       <td>${actualIcon}</td>
       <td>${paidIcon}</td>
       <td>
-        <button class="download-button" data-id="${invoice.id}"><img src="${download}" alt="Download"></button>
+        <button class="download-button" data-id='${invoice.id}'><img src="${download}" alt="Download"></button>
       </td>
     </tr>
   `;
 }
-
-
 
 
 // Utils
@@ -326,7 +356,7 @@ function renderTonerCanvas(level: number, color: string, labelText: string): HTM
 
     return wrapper;
 }
-function formatDate(dateString: string | null): string {
+export function formatDate(dateString: string | null): string {
     if (!dateString) return 'N/A';
     const date = new Date(dateString);
     if (isNaN(date.getTime())) return 'Invalid date';

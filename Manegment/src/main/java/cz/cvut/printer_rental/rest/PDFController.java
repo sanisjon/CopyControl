@@ -23,7 +23,6 @@ import java.io.File;
 @RequestMapping("/api/v1/pdf")
 public class PDFController {
     private static final Logger logger = LoggerFactory.getLogger(PDFController.class);
-    private static final String FILE_DIR = "C:\\IdeaProjects\\Copy_Control\\InvoiceOutput\\";
     private final InvoicePDFService invoicePDFService;
     @Autowired
     public PDFController(InvoicePDFService invoicePDFService) {
@@ -31,10 +30,16 @@ public class PDFController {
         this.invoicePDFService = invoicePDFService;
     }
 
-    @GetMapping(value = "/{id}",produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<FileSystemResource> getInvoicePDFByInvoiceID(@PathVariable Integer id) throws Exception {
-
+    @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getInvoicePDFByInvoiceID(@PathVariable Integer id) {
+        try {
             File file = invoicePDFService.getInvoicePdfFileByInvoiceID(id);
+
+            if (file == null || !file.exists()) {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                        .body("Invoice is not closed yet, there for it is not available to download.");
+            }
+
             FileSystemResource resource = new FileSystemResource(file);
             HttpHeaders headers = new HttpHeaders();
             headers.add(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=" + file.getName());
@@ -42,8 +47,13 @@ public class PDFController {
             return ResponseEntity.ok()
                     .headers(headers)
                     .contentLength(file.length())
-                    .contentType(org.springframework.http.MediaType.APPLICATION_PDF)
+                    .contentType(MediaType.APPLICATION_PDF)
                     .body(resource);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Fetching PDF error.");
+        }
     }
+
 }
 

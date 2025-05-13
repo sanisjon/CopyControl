@@ -59,13 +59,14 @@ public class InvoiceController {
 
   // Get invoice by ID
   @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-  public ResponseEntity<Invoice> getInvoice(@PathVariable Integer id) {
+  public ResponseEntity<InvoiceDTO> getInvoice(@PathVariable Integer id) {
     Invoice invoice = invoiceService.findById(id);
     if (invoice == null) {
       logger.warn("Invoice not found with id {}", id);
       return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
-    return ResponseEntity.ok(invoice);
+    InvoiceDTO invoiceDTO = new InvoiceDTO(invoice);
+    return ResponseEntity.ok(invoiceDTO);
   }
 
   @GetMapping(value = "/customer/{customerId}",produces = MediaType.APPLICATION_JSON_VALUE)

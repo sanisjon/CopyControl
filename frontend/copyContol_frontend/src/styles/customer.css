@@ -8,6 +8,25 @@
     align-items: normal;
     overflow: scroll;
 }
+#table_section td:nth-last-child(-n+3) {
+    text-align: center;
+    vertical-align: middle;
+}
+
+
+.download-button{
+    position: relative;
+    z-index: 10;
+    cursor: pointer;
+    background-color: #26ccff;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    pointer-events: auto;
+}
+.download-button:active{
+    background-color: #1d4ed8;
+}
 
 .customer_info {
     max-width: 600px;
@@ -59,8 +78,3 @@ input[type="radio"]:checked + label {
     transform: scale(1.05);
 }
 
-.download-button{
-    background-color: #26ccff;
-    border: none;
-    border-radius: 5px;
-}

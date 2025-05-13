@@ -2,6 +2,8 @@ import { render as renderHome, initUserHome} from './pages/home';
 import { render as renderLogin, initLoginForm } from './pages/login';
 import {render as renderCustomers, initCustomers}from'./pages/customers.ts';
 import{render as renderCustomerPage, initCustomer }from './pages/customer.ts'
+import{render as renderInvoice} from './pages/invoice.ts'
+import {API_BASE_URL} from "./config.ts";
 
 interface Route {
     render: () => Promise<string> | string
@@ -28,8 +30,10 @@ const routes: Record<string, Route> = {
     '/customer':{
         render: renderCustomerPage,
         init: initCustomer
+    },
+    '/invoice':{render: renderInvoice,
+        // init:null
     }
-
 
 
 };
@@ -41,6 +45,10 @@ export async function router() {
 
     if (!route) {
         route = { render: notFound };
+    }
+
+    if(path != '/login'){
+        await isLogin()
     }
 
     const result = await route.render()
@@ -59,4 +67,20 @@ export async function router() {
 
 function notFound(): string {
     return `<h1>404 - Stránka nenalezena</h1>`;
+}
+async function isLogin(): Promise<void> {
+    try {
+        const response = await fetch(`${API_BASE_URL}/user/details`, {
+            method: 'GET',
+            credentials: 'include',
+        });
+        if (response.status == 401){
+            window.location.href = '/login';
+            return;
+        }
+    } catch (error) {
+        console.error('Error fetching username:', error);
+        window.location.href = '/login';
+        return;
+    }
 }

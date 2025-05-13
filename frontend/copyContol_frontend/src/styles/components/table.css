@@ -52,7 +52,7 @@
     background-color: #f4f4f4;
 }
 #table_body tr:hover td:not(:last-child) {
-    background-color: #d2e0ea;
+    background-color: #d1eaff;
     transform: scale(1.05);
 }
 
