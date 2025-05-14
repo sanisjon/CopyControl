@@ -102,9 +102,27 @@ export async function initInvoice(): Promise<void>{
                 alert("Can`t calculate closed invoice")
             }
         }
-        if (target.classList.contains("close-button")){}
+        if (target.classList.contains("close-button")){
+             try{
+                 await CloseInvoice(invoiceId);
+                 location.reload()
+            }catch (e){
+                alert("Can`t closed invoice"+e)
+            }
+        }
     });
 }
+
+
+async function CloseInvoice(invoiceId : string):Promise<void>{
+        await calculateInvoice(invoiceId)
+        const response =  await fetch(`${API_BASE_URL}/facturations/close-and-reset-printers/${invoiceId}`,{
+            method: 'POST',
+            credentials:'include'
+        })
+        if (!response.ok) throw Error;
+}
+
 
 async function calculateInvoice(invoiceId : string):Promise<void>{
     const response =  await fetch(`${API_BASE_URL}/facturations/calculate-printers/${invoiceId}`,{

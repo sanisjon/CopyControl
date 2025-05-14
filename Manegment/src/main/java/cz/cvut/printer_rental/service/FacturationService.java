@@ -1,5 +1,6 @@
 package cz.cvut.printer_rental.service;
 
+import cz.cvut.printer_rental.PDFGenerator.PDFGenerator;
 import cz.cvut.printer_rental.dao.CustomerDao;
 import cz.cvut.printer_rental.dao.InvoiceDao;
 import cz.cvut.printer_rental.dao.PrinterStateCopyDao;
@@ -32,7 +33,7 @@ public class FacturationService {
   private final QuarterYearService quarterYearService;
 
   private final InvoiceNumberGenerator invoiceNumberGenerator;
-
+  private final PDFGenerator pdfGenerator;
   @Autowired
   public FacturationService(
           InvoiceDao invoiceDao,
@@ -40,7 +41,10 @@ public class FacturationService {
           ServiceRecordDao serviceRecordDao,
           PrinterService printerService,
           ServiceRecordService serviceRecordService,
-          QuarterYearService quarterYearService, InvoiceNumberGenerator generateInvoiceNumber, InvoiceNumberGenerator invoiceNumberGenerator) {
+          QuarterYearService quarterYearService,
+          InvoiceNumberGenerator invoiceNumberGenerator,
+          PDFGenerator pdfGenerator
+  ) {
     this.invoiceDao = invoiceDao;
     this.printerStateCopyDao = printerStateCopyDao;
     this.serviceRecordDao = serviceRecordDao;
@@ -48,8 +52,8 @@ public class FacturationService {
     this.serviceRecordService = serviceRecordService;
     this.quarterYearService = quarterYearService;
     this.invoiceNumberGenerator = invoiceNumberGenerator;
+    this.pdfGenerator = pdfGenerator;
   }
-
   @Transactional
   public void calculateInvoicePrinters(Integer invoiceId) throws IllegalAccessException {
     try {
@@ -125,7 +129,9 @@ public class FacturationService {
 
       // Close Current Invoice
       invoice.setActual(false);
-      invoice.setInvoiceNumber(invoiceNumberGenerator.generateInvoiceNumber(invoice));
+      if(invoice.getInvoiceNumber() == null){
+        invoice.setInvoiceNumber(invoiceNumberGenerator.generateInvoiceNumber(invoice));
+      }
       invoice.setDateOfCreation(LocalDateTime.now());
       invoiceDao.update(invoice);
 
@@ -142,6 +148,8 @@ public class FacturationService {
       if (customersPrinters != null) {
         customersPrinters.forEach(printerService::establishCounts);
       }
+
+      pdfGenerator.generatePDF(invoice);
 
     } catch (Exception e) {
       logger.error(e.getMessage());
