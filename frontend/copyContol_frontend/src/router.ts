@@ -2,7 +2,7 @@ import { render as renderHome, initUserHome} from './pages/home';
 import { render as renderLogin, initLoginForm } from './pages/login';
 import {render as renderCustomers, initCustomers}from'./pages/customers.ts';
 import{render as renderCustomerPage, initCustomer }from './pages/customer.ts'
-import{render as renderInvoice} from './pages/invoice.ts'
+import{render as renderInvoice, initInvoice} from './pages/invoice.ts'
 import {API_BASE_URL} from "./config.ts";
 
 interface Route {
@@ -32,7 +32,7 @@ const routes: Record<string, Route> = {
         init: initCustomer
     },
     '/invoice':{render: renderInvoice,
-        // init:null
+        init:initInvoice
     }
 
 

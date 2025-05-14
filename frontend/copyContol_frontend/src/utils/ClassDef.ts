@@ -49,3 +49,19 @@ export interface Invoice {
     totalPrice: number | null;
     quarterYear: string | null;
 }
+export interface PrinterStateDTO{
+    brand: string|null;
+    modelName: string|null;
+
+    identificationOfPrinter: string | null;
+
+    numOfBWCopy: number;
+    currentNumOfBWCopy: number;
+    numOfColorCopy: number;
+    currentNumOfColorCopy: number;
+
+    pricePerBwCopy: number;
+    pricePerColorCopy: number;
+    rentPrice: number;
+    serialNumber: string;
+}

@@ -48,7 +48,6 @@ public class CustomerController {
     List<Customer> customers = Collections.emptyList();
 
     // TODO: More sophisticated where it is possible to have more than 1 query
-    // params
     if (companyName != null) {
       customers = CustomerUtils.getCustomerList(customerService.getCustomerByCompanyName(companyName));
     } else if (firstName != null) {

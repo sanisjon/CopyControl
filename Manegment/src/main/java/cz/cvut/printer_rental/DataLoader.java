@@ -251,6 +251,24 @@ public class DataLoader implements CommandLineRunner {
       logger.warn(e.getMessage());
     }
 
+    // ******************************* INCREMENT COUNTS FOR PRINTER 2 *************************************************
+    printerService.findAll().forEach(printer -> {
+      try {
+        printer.setCyanTonerLevel(random.nextInt(10,100));
+        printer.setMagentaTonerLevel(random.nextInt(10,100));
+        printer.setYellowTonerLevel(random.nextInt(10,100));
+        printer.setBlackTonerLevel(random.nextInt(10,100));
+        printerService.update(printer);
+        printerService.setCurrentNumOfBwCopy(printer.getId(),
+                printer.getCURRENTNumOfBWCopy() + random.nextInt(0, 200));
+        printerService.setCurrentNumOfColorCopy(printer.getId(),
+                printer.getCURRENTNumOfColorCopy() + random.nextInt(0, 100));
+      } catch (Exception e) {
+        logger.warn(e.getMessage());
+      }
+    });
+
+
     // ******************************* Create NEW REPAIRMENTS *************************************************
 /*    Printer myPrinter3 = printers.get(2);
     try {

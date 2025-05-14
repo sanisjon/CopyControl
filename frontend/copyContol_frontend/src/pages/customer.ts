@@ -85,38 +85,8 @@ export async function initCustomer(): Promise<void> {
         console.error(e);
     }
     document.addEventListener("click", async (event) => {
-        const target = (event.target as HTMLElement).closest(".download-button");
-        if (target) {
-            const invoiceId = target.getAttribute("data-id");
-            if (invoiceId) {
-                try {
-                    const response = await fetch(`${API_BASE_URL}/pdf/${invoiceId}`,{
-                        method:'GET',
-                        credentials:'include'
-                    });
-                    if (!response.ok) {
-                        alert("PDF is not available.");
-                        return;
-                    }
-
-                    const blob = await response.blob();
-                    const blobUrl = URL.createObjectURL(blob);
-                    window.open(blobUrl, "_blank");
-
-                } catch (error) {
-                    alert("Can not download PDF.");
-                }
-            }
-        }
-
-        const target2 = event.target as HTMLElement;
-        const row = target2.closest("tr[data-id]");
-        if (row && !target) { // ignoruj klik na tlačítka
-            const invoiceId = row.getAttribute("data-id");
-            if (invoiceId) {
-                window.location.href = `/invoice?id=${invoiceId}`;
-            }
-        }
+        await setUpDownloadButton(event)
+        await setUpOpenInvoice(event)
     });
 
 }
@@ -148,10 +118,47 @@ async function renderCurrentView(): Promise<void> {
     }
 }
 
+// ACTION
+export async function setUpDownloadButton(event:MouseEvent){
+    const target = (event.target as HTMLElement).closest(".download-button");
+    if (target) {
+        const invoiceId = target.getAttribute("data-id");
+        if (invoiceId) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/pdf/${invoiceId}`,{
+                    method:'GET',
+                    credentials:'include'
+                });
+                if (!response.ok) {
+                    alert("PDF is not available.");
+                    return;
+                }
+
+                const blob = await response.blob();
+                const blobUrl = URL.createObjectURL(blob);
+                window.open(blobUrl, "_blank");
+
+            } catch (error) {
+                alert("Can not download PDF.");
+            }
+        }
+    }
+
+}
+async function setUpOpenInvoice(event:MouseEvent){
+    const target = (event.target as HTMLElement).closest(".download-button");
+    const target2 = event.target as HTMLElement;
+    const row = target2.closest("tr[data-id]");
+    if (row && !target) {
+        const invoiceId = row.getAttribute("data-id");
+        if (invoiceId) {
+            window.location.href = `/invoice?id=${invoiceId}`;
+        }
+    }
+}
 
 
-
-
+// FETCH
 async function fetchPrinters(): Promise<Printer[] | null> {
     const customerId = getParamFromURL('id');
 
@@ -164,7 +171,6 @@ async function fetchPrinters(): Promise<Printer[] | null> {
     if (!response.ok) throw new Error("Fetch printers failed");
     return await response.json();
 }
-
 async function fetchInvoices(): Promise<Invoice[] | null>{
     const customerId = getParamFromURL('id');
     const response = await fetch(`${API_BASE_URL}/invoices/customer/${customerId}`,{
@@ -239,6 +245,7 @@ function makePrinterCard(printer: Printer): HTMLElement {
         <div class="printer_info">
             <p><strong>Brand:</strong> ${printer.brand ?? 'Unknown'}</p>
             <p><strong>Model:</strong> ${printer.modelName ?? 'Unknown'}</p>
+            <p><strong>SN:</strong> ${printer.serialNumber ?? 'Unknown'}</p>            
             <p><strong>IP:</strong> ${printer.ipAddress ?? 'Unknown'}</p>
             <p><strong>Identificator:</strong> ${printer.identificationOfPrinter ?? 'Unknown'}</p>
         </div>

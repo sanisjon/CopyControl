@@ -1,28 +1,98 @@
-.invoice-card {
-    max-width: 600px;
-    margin: 2rem auto;
-    padding: 1.5rem;
-    background: #f9f9f9;
-    border-radius: 12px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-}
-
-.invoice-card h1 {
-    margin-bottom: 1rem;
-}
-
-.invoice-card dl {
-    display: grid;
-    grid-template-columns: 150px 1fr;
-    row-gap: 0.5rem;
-    column-gap: 1rem;
-}
-
-.invoice-card dt {
-    font-weight: bold;
-}
-
-.invoice-card dd {
+.invoice-details {
+    list-style: none;
     margin: 0;
+    padding-left: 1rem;
+}
+.invoice-details li {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center; /* Vertically align icon and text */
+}
+.invoice-details li strong {
+    font-size: 1.1em;
+    margin-right: 8px;
+    color: #333; /* Darker color for labels */
+    min-width: 150px; /* Ensure labels have consistent width */
+    display: inline-block;
+}
+.invoice-details li span {
+    display: flex;
+    font-size: 1em;
+    color: #555; /* Slightly lighter color for values */
+    align-items: center;
+    justify-content: center;
+}
+.invoice-details .status-icon {
+    width: 30px; /* Adjust size as needed */
+    height: 30px;
+    margin-right: 5px; /* Space between icon and text */
+}
+.invoice-header {
+    font-size: 2em;
+    color: #2c3e50; /* Darker, more professional color */
+    margin-bottom: 20px;
+    border-bottom: 2px solid #ecf0f1; /* Light border for separation */
+    padding-bottom: 10px;
+}
+
+#action_container{
+    padding: 0.5em 1em;
+    display: flex;
+    gap: 50px;
+}
+#action_container button{
+    padding: 10px;
+    color: #f2f2f2;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    font-weight: bold;}
+
+#action_container .calculate-button{
+    background-color: #4CAF50;
+}
+#action_container .close-button{
+    background-color: #be0409;
+}
+.disable{
+    display: none;
+}
+
+
+
+/* Styles for buttons (you can adjust as needed) */
+.actions-section {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px; /* Space between buttons */
+}
+.action-button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: #4CAF50;
+    color: white;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+}
+
+.action-button:hover {
+    background-color: #367c39;
+}
+.action-button.secondary {
+    background-color: #3498db;
+    &:hover {
+        background-color: #217dbb;
+    }
+}
+.error-message {
+    color: red;
+    font-size: 1em;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #ffe0e0;
+    border: 1px solid #ffb3b3;
+    border-radius: 5px;
 }
 
