@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -94,6 +95,9 @@ public class Printer extends AbstractEntity {;
     private int yellowTonerLevel = 0;
     @Column
     private int blackTonerLevel = 0;
+
+    @Column
+    private LocalDateTime lastUpdated = LocalDateTime.now();
 
     @Override
     public String toString() {

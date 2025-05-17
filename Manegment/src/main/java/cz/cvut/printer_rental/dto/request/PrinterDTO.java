@@ -1,6 +1,8 @@
 package cz.cvut.printer_rental.dto.request;
 import cz.cvut.printer_rental.model.Printer;
 
+import java.time.LocalDateTime;
+
 public record PrinterDTO(
         String brand,
         String modelName,
@@ -17,7 +19,8 @@ public record PrinterDTO(
         int cyanTonerLevel,
         int magentaTonerLevel,
         int yellowTonerLevel,
-        int blackTonerLevel
+        int blackTonerLevel,
+        LocalDateTime lastUpdated
 ) {
     public PrinterDTO(Printer printer) {
         this(
@@ -41,7 +44,8 @@ public record PrinterDTO(
                 printer != null ? printer.getCyanTonerLevel() : 0,
                 printer != null ? printer.getMagentaTonerLevel() : 0,
                 printer != null ? printer.getYellowTonerLevel() : 0,
-                printer != null ? printer.getBlackTonerLevel() : 0
+                printer != null ? printer.getBlackTonerLevel() : 0,
+                printer != null ? printer.getLastUpdated():null
         );
     }
 }

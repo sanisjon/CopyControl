@@ -106,3 +106,15 @@
     text-align: right;
     color: #01536c;
 }
+
+.lastUpdate {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.lastUpdate span img{
+    height: 40px;
+    width: 40px;
+}
+

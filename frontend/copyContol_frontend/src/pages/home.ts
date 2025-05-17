@@ -19,7 +19,7 @@ export function render(): string {
         </header>
         <main>
           <div class="grid">
-            <div class="grid-item service">
+            <div class="grid-item printers">
               <a href="/printers">
                 <img src="${printersIcon}" alt="SERVICE">
               </a>
@@ -34,7 +34,7 @@ export function render(): string {
                 <img src="${invoicingIcon}" alt="PRINTERS">
               </a>
             </div>
-            <div class="grid-item printers">
+            <div class="grid-item service">
               <a href="/reports">
                 <img src="${report}" alt="INVOICE">
               </a>

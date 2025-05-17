@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpClientErrorException;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
 
@@ -49,6 +50,7 @@ public class PrinterDataService {
 
         targetPrinter.setCURRENTNumOfBWCopy(printerData.getBlackCount());
         targetPrinter.setCURRENTNumOfColorCopy(printerData.getWhiteCount());
+        targetPrinter.setLastUpdated(LocalDateTime.now());
 
         printerService.update(targetPrinter);
     }

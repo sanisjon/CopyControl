@@ -3,7 +3,7 @@ import '../styles/main.css';
 import '../styles/customers.css';
 import '../styles/components/navbar.css';
 import '../styles/components/table.css';
-import serviceIcon from '../assets/service.svg';
+import reportIcon from '../assets/bug.svg';
 import printersIcon from '../assets/printers.svg';
 import invoicingIcon from '../assets/invoicing.svg';
 import homeIco from '../assets/copycontrollogo.png';
@@ -24,8 +24,8 @@ export function render(): string{
       <nav class="navbar">
         <ul>
           <li>
-            <a href="/service" class="service">
-              <img src="${serviceIcon}" alt="service">
+            <a href="/reports" class="service">
+              <img src="${reportIcon}" alt="service">
               <span class="tooltip">Service</span>
             </a>
           </li>
@@ -36,7 +36,7 @@ export function render(): string{
             </a>
           </li>
           <li>
-            <a href="/invoices" class="invoicing">
+            <a href="/invoicing" class="invoicing">
               <img src="${invoicingIcon}" alt="Invoicing">
               <span class="tooltip">Invoicing</span>
             </a>

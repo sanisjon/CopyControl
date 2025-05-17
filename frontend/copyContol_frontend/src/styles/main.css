@@ -86,13 +86,13 @@ header #username{
 }
 
 .service {
-    background-color: #27D7FF;
+    background-color: red;
 }
 .customers {
     background-color: orange;
 }
 .printers {
-    background-color: red;
+    background-color: #27D7FF;
 }
 .invoicing {
     background-color: darkcyan;

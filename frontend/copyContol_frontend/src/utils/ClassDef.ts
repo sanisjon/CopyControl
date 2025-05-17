@@ -39,9 +39,11 @@ export interface Printer {
     magentaTonerLevel: number;
     yellowTonerLevel: number;
     blackTonerLevel: number;
+    lastUpdated: string|null;
 }
 export interface Invoice {
     id: number | null;
+
     actual: boolean | null;
     invoiceNumber: number | null;
     dateOfCreation: string | null;

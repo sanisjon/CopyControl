@@ -7,6 +7,8 @@ import printerImg from '../assets/km_c368.png';
 import download from '../assets/download.png';
 import check from '../assets/check.png';
 import not from '../assets/not.png';
+import allDone from '../assets/allDone.svg';
+import warning from '../assets/warning.svg';
 
 import {fetchCustomerByID} from './customers.ts'
 import type {Customer, Printer, Invoice} from '../utils/ClassDef.ts';
@@ -298,6 +300,7 @@ function makePrinterCard(printer: Printer): HTMLElement {
             </table>
         </div>
         <div class="printer_toners_level"></div>
+        <div class="lastUpdate"></div>
     `;
 
     // Vložení tonerů
@@ -307,6 +310,11 @@ function makePrinterCard(printer: Printer): HTMLElement {
         tonerSection.appendChild(renderTonerCanvas(calculateTonerLevel(printer.magentaTonerLevel), 'magenta', 'M'));
         tonerSection.appendChild(renderTonerCanvas(calculateTonerLevel(printer.yellowTonerLevel), 'yellow', 'Y'));
         tonerSection.appendChild(renderTonerCanvas(calculateTonerLevel(printer.blackTonerLevel), 'black', 'K'));
+    }
+    // 💡 Vložení lastUpdated
+    const lastUpdateDiv = container.querySelector('.lastUpdate');
+    if (lastUpdateDiv) {
+        renderLastUpdateInfo(lastUpdateDiv as HTMLElement, printer.lastUpdated);
     }
 
     return container;
@@ -390,6 +398,38 @@ export function formatDate(dateString: string | null): string {
     return `${date.getFullYear()}-${(date.getMonth() + 1)
         .toString()
         .padStart(2, '0')}-${date.getDate().toString().padStart(2, '0')}`;
+}
+function renderLastUpdateInfo(container: HTMLElement, lastUpdatedStr: string | null) {
+    if (!lastUpdatedStr) {
+        container.textContent = "Last update time is not available.";
+        return;
+    }
+
+    const updatedDate = new Date(lastUpdatedStr);
+    const now = new Date();
+    const diffMs = now.getTime() - updatedDate.getTime();
+    const diffHours = diffMs / (1000 * 60 * 60);
+    const isStale = diffHours > 12;
+
+    container.innerHTML = "";
+
+    const icon = document.createElement("span");
+    icon.style.cursor = "pointer";
+    icon.innerHTML = isStale ? `<img src="${warning}" alt="Warning">` : `<img src="${allDone}" alt="OK">`;
+    icon.title = isStale ? "Last update is older than 12h" : "Data up to date";
+
+    const detail = document.createElement("div");
+    detail.style.display = "none";
+    detail.style.marginTop = "5px";
+    detail.style.color = isStale ? "red" : "green";
+    detail.textContent = `Last update: ${updatedDate.toLocaleString()}`;
+
+    icon.addEventListener("click", () => {
+        detail.style.display = detail.style.display === "none" ? "block" : "none";
+    });
+
+    container.appendChild(icon);
+    container.appendChild(detail);
 }
 
 

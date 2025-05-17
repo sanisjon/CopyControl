@@ -32,7 +32,7 @@ export function render():string{
             </a>
           </li>
           <li>
-            <a href="/invoices" class="invoicing">
+            <a href="/invoicing" class="invoicing">
               <img src="${invoicingIcon}" alt="Invoicing">
               <span class="tooltip">Invoicing</span>
             </a>
