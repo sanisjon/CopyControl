@@ -145,7 +145,7 @@ export async function setUpDownloadButton(event:MouseEvent){
     }
 
 }
-async function setUpOpenInvoice(event:MouseEvent){
+export async function setUpOpenInvoice(event:MouseEvent){
     const target = (event.target as HTMLElement).closest(".download-button");
     const target2 = event.target as HTMLElement;
     const row = target2.closest("tr[data-id]");
@@ -181,9 +181,28 @@ async function fetchInvoices(): Promise<Invoice[] | null>{
     if (!response.ok) throw new Error("Fetch invoices failed");
     return await response.json();
 }
+export async function fetchAllInvoices(): Promise<Invoice[] | null>{
+    const response = await fetch(`${API_BASE_URL}/invoices`,{
+        method: 'GET',
+        headers:{'Content-Type': 'application/json',},
+        credentials: 'include'
+    });
+    if (!response.ok) throw new Error(`Fetch invoices failed status: ${response.status}`);
+    return await response.json();
+}
+export async function fetchAllPrinters(): Promise<Printer[] | null> {
+    const response = await fetch(`${API_BASE_URL}/printers`,{
+        method: 'GET',
+        headers:{'Content-Type': 'application/json',},
+        credentials: 'include'
+    });
+
+    if (!response.ok) throw new Error("Fetch printers failed");
+    return await response.json();
+}
 
 // Table Rende
-function renderPrinters(printers: Printer[]){
+export function renderPrinters(printers: Printer[]){
     if (printers.length === 0) return;
     const tableInfo = document.getElementById("table_info");
     const tableSection = document.getElementById('table_section');
@@ -202,7 +221,7 @@ function renderPrinters(printers: Printer[]){
     tableInfo.innerHTML=''
 
 }
-function renderInvoices(invoices: Invoice[]){
+export function renderInvoices(invoices: Invoice[]){
     if (invoices.length === 0) return;
     const tableInfo = document.getElementById("table_info");
     const tableSection = document.getElementById('table_section');

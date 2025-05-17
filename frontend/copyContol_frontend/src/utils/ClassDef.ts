@@ -65,3 +65,10 @@ export interface PrinterStateDTO{
     rentPrice: number;
     serialNumber: string;
 }
+export interface Report{
+    id: number,
+    customerName: String,
+    customerId: number|null,
+    report: string | null,
+    time: string |null,
+}

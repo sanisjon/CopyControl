@@ -148,7 +148,7 @@ public class FacturationService {
       if (customersPrinters != null) {
         customersPrinters.forEach(printerService::establishCounts);
       }
-
+//      GENERATE PDF
       pdfGenerator.generatePDF(invoice);
 
     } catch (Exception e) {

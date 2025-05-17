@@ -82,51 +82,52 @@ public class DataLoader implements CommandLineRunner {
   @Transactional
   public void run(String... args) throws Exception {
 
-    Customer companySNMP = new Customer();
-    companySNMP.setCompanyName("JONAS s.r.o");
-    companySNMP.setIco("ICO" + 12345678);
-    companySNMP.setDic("CZ" + (123456666));
-    companySNMP.setEmail("jonassanislo@gmaill.com");
-    companySNMP.setAddress(new Address("Krouzova 3016", "Praha", "14300", "CZ"));
-    companySNMP.setPhoneNumber(new PhoneNumber("420", "778009067"));
-    Printer printerSNMP = new Printer();
-    printerSNMP.setIpAddress("10.20.0.134");
-    printerSNMP.setIdentificationOfPrinter("Spodni sklep");
-    printerSNMP.setSerialNumber("MC1000001");
-    printerSNMP.setRent_price(500);
-    printerSNMP.setCURRENTNumOfBWCopy(1000);
-    printerSNMP.setCURRENTNumOfColorCopy(1000);
+    try {
+      Customer companySNMP = new Customer();
+      companySNMP.setCompanyName("JONAS s.r.o");
+      companySNMP.setIco("ICO" + 12345678);
+      companySNMP.setDic("CZ" + (123456666));
+      companySNMP.setEmail("jonassanislo@gmaill.com");
+      companySNMP.setAddress(new Address("Krouzova 3016", "Praha", "14300", "CZ"));
+      companySNMP.setPhoneNumber(new PhoneNumber("420", "778009067"));
+      Printer printerSNMP = new Printer();
+      printerSNMP.setIpAddress("10.20.0.134");
+      printerSNMP.setIdentificationOfPrinter("Spodni sklep");
+      printerSNMP.setSerialNumber("MC1000001");
+      printerSNMP.setRent_price(500);
+      printerSNMP.setCURRENTNumOfBWCopy(1000);
+      printerSNMP.setCURRENTNumOfColorCopy(1000);
 
 
-    customerService.save(companySNMP);
-    printerService.save(printerSNMP);
+      customerService.save(companySNMP);
+      printerService.save(printerSNMP);
 
-    customerService.assignPrinterToCustomer(companySNMP.getId(), printerSNMP.getId());
-    DataGenerator DG = new DataGenerator();
-    Random random = new Random();
+      customerService.assignPrinterToCustomer(companySNMP.getId(), printerSNMP.getId());
+      DataGenerator DG = new DataGenerator();
+      Random random = new Random();
 //  TODO
-    // ******************************* BRAND *************************************************
-    List<Brand> brands = DG.generateBrands();
-    brands.forEach(brandService::save);
+      // ******************************* BRAND *************************************************
+      List<Brand> brands = DG.generateBrands();
+      brands.forEach(brandService::save);
 
-    // ******************************* PRINTER + MODEL *************************************************
+      // ******************************* PRINTER + MODEL *************************************************
 
-    List<PrinterModel> CanonPrinterModels = DG.generatePrinterModels(brands.get(0));
-    CanonPrinterModels.forEach(modelService::save);
+      List<PrinterModel> CanonPrinterModels = DG.generatePrinterModels(brands.get(0));
+      CanonPrinterModels.forEach(modelService::save);
 
-    List<PrinterModel> HPPrinterModels = DG.generatePrinterModels(brands.get(1));
-    HPPrinterModels.forEach(modelService::save);
+      List<PrinterModel> HPPrinterModels = DG.generatePrinterModels(brands.get(1));
+      HPPrinterModels.forEach(modelService::save);
 
-    List<PrinterModel> MinoltaPrinterModels = DG.generatePrinterModels(brands.get(2));
-    MinoltaPrinterModels.forEach(modelService::save);
+      List<PrinterModel> MinoltaPrinterModels = DG.generatePrinterModels(brands.get(2));
+      MinoltaPrinterModels.forEach(modelService::save);
 
-    List<PrinterModel> printerModels = new ArrayList<>();
-    printerModels.addAll(CanonPrinterModels);
-    printerModels.addAll(HPPrinterModels);
-    printerModels.addAll(MinoltaPrinterModels);
+      List<PrinterModel> printerModels = new ArrayList<>();
+      printerModels.addAll(CanonPrinterModels);
+      printerModels.addAll(HPPrinterModels);
+      printerModels.addAll(MinoltaPrinterModels);
 
-    List<Printer> printers = DG.generatePrinters(printerModels);
-    printers.forEach(printerService::save);
+      List<Printer> printers = DG.generatePrinters(printerModels);
+      printers.forEach(printerService::save);
 
     /*
     // ******************************* SPARE PART + MODEL *************************************************
@@ -160,32 +161,32 @@ public class DataLoader implements CommandLineRunner {
     }
     // ******************************* CUSTOMER *************************************************
     */
-    List<Customer> customers = DG.generateCustomers();
-    customers.forEach(customerService::save);
+      List<Customer> customers = DG.generateCustomers();
+      customers.forEach(customerService::save);
 
-    // ******************************* ASSIGN PRINTER TO CUSTOMER *************************************************
-    int customerIndex = 0;
-    for (Printer printer : printers) {
-      Customer actual = customers.get(customerIndex % customers.size());
-      customerService.assignPrinterToCustomer(actual.getId(), printer.getId());
-      customerIndex++;
-    }
-    // ******************************* SETTING COUNTS FOR PRINTER *************************************************
-    printers.forEach(printer -> {
-      try {
-        printer.setCyanTonerLevel(random.nextInt(10,100));
-        printer.setMagentaTonerLevel(random.nextInt(10,100));
-        printer.setYellowTonerLevel(random.nextInt(10,100));
-        printer.setBlackTonerLevel(random.nextInt(10,100));
-        printerService.update(printer);
-        printerService.setCurrentNumOfBwCopy(printer.getId(),
-            printer.getCURRENTNumOfBWCopy() + random.nextInt(0, 200));
-        printerService.setCurrentNumOfColorCopy(printer.getId(),
-            printer.getCURRENTNumOfColorCopy() + random.nextInt(0, 100));
-      } catch (Exception e) {
-        logger.warn(e.getMessage());
+      // ******************************* ASSIGN PRINTER TO CUSTOMER *************************************************
+      int customerIndex = 0;
+      for (Printer printer : printers) {
+        Customer actual = customers.get(customerIndex % customers.size());
+        customerService.assignPrinterToCustomer(actual.getId(), printer.getId());
+        customerIndex++;
       }
-    });
+      // ******************************* SETTING COUNTS FOR PRINTER *************************************************
+      printers.forEach(printer -> {
+        try {
+          printer.setCyanTonerLevel(random.nextInt(10, 100));
+          printer.setMagentaTonerLevel(random.nextInt(10, 100));
+          printer.setYellowTonerLevel(random.nextInt(10, 100));
+          printer.setBlackTonerLevel(random.nextInt(10, 100));
+          printerService.update(printer);
+          printerService.setCurrentNumOfBwCopy(printer.getId(),
+                  printer.getCURRENTNumOfBWCopy() + random.nextInt(0, 200));
+          printerService.setCurrentNumOfColorCopy(printer.getId(),
+                  printer.getCURRENTNumOfColorCopy() + random.nextInt(0, 100));
+        } catch (Exception e) {
+          logger.warn(e.getMessage());
+        }
+      });
     /*
     // ******************************* Create Repairment and add Repairment *************************************************
 
@@ -231,45 +232,45 @@ public class DataLoader implements CommandLineRunner {
       logger.warn(e.getMessage());
     }*/
 
-    // ******************************* CLOSING INVOICES BY QUARTER YEAR*************************************************
-    try {
-      QuarterYear quarterYear = quarterYearService.getCurrentQuarterYear();
-      System.out.println(quarterYear);
-      List<Invoice> invoices = invoiceService.findInvoicesByQuarterYearId(quarterYear.getId());
-      System.out.println("Invoice size: " + invoices.size() + "\n");
-      invoices.forEach(invoice -> {
-        try {
-          System.out.println("calculateInvoicePrinters "+invoice.getCustomer().getName());
-          facturationService.calculateInvoicePrinters(invoice.getId());
-          System.out.println("closeInvoiceAndResetPrinters");
-          facturationService.closeInvoiceAndResetPrinters(invoice.getId());
-        } catch (Exception e) {
-          logger.error(e.getMessage());
-        }
-      });
-    } catch (Exception e) {
-      logger.warn(e.getMessage());
-    }
-
-    // ******************************* INCREMENT COUNTS FOR PRINTER 2 *************************************************
-    printerService.findAll().forEach(printer -> {
+      // ******************************* CLOSING INVOICES BY QUARTER YEAR*************************************************
       try {
-        printer.setCyanTonerLevel(random.nextInt(10,100));
-        printer.setMagentaTonerLevel(random.nextInt(10,100));
-        printer.setYellowTonerLevel(random.nextInt(10,100));
-        printer.setBlackTonerLevel(random.nextInt(10,100));
-        printerService.update(printer);
-        printerService.setCurrentNumOfBwCopy(printer.getId(),
-                printer.getCURRENTNumOfBWCopy() + random.nextInt(0, 200));
-        printerService.setCurrentNumOfColorCopy(printer.getId(),
-                printer.getCURRENTNumOfColorCopy() + random.nextInt(0, 100));
+        QuarterYear quarterYear = quarterYearService.getCurrentQuarterYear();
+        System.out.println(quarterYear);
+        List<Invoice> invoices = invoiceService.findInvoicesByQuarterYearId(quarterYear.getId());
+        System.out.println("Invoice size: " + invoices.size() + "\n");
+        invoices.forEach(invoice -> {
+          try {
+            System.out.println("calculateInvoicePrinters " + invoice.getCustomer().getName());
+            facturationService.calculateInvoicePrinters(invoice.getId());
+            System.out.println("closeInvoiceAndResetPrinters");
+            facturationService.closeInvoiceAndResetPrinters(invoice.getId());
+          } catch (Exception e) {
+            logger.error(e.getMessage());
+          }
+        });
       } catch (Exception e) {
         logger.warn(e.getMessage());
       }
-    });
+
+      // ******************************* INCREMENT COUNTS FOR PRINTER 2 *************************************************
+      printerService.findAll().forEach(printer -> {
+        try {
+          printer.setCyanTonerLevel(random.nextInt(10, 100));
+          printer.setMagentaTonerLevel(random.nextInt(10, 100));
+          printer.setYellowTonerLevel(random.nextInt(10, 100));
+          printer.setBlackTonerLevel(random.nextInt(10, 100));
+          printerService.update(printer);
+          printerService.setCurrentNumOfBwCopy(printer.getId(),
+                  printer.getCURRENTNumOfBWCopy() + random.nextInt(0, 200));
+          printerService.setCurrentNumOfColorCopy(printer.getId(),
+                  printer.getCURRENTNumOfColorCopy() + random.nextInt(0, 100));
+        } catch (Exception e) {
+          logger.warn(e.getMessage());
+        }
+      });
 
 
-    // ******************************* Create NEW REPAIRMENTS *************************************************
+      // ******************************* Create NEW REPAIRMENTS *************************************************
 /*    Printer myPrinter3 = printers.get(2);
     try {
       List<RepairItem> repairItems = spareParts1.stream()
@@ -291,7 +292,7 @@ public class DataLoader implements CommandLineRunner {
     } catch (Exception e) {
       logger.warn(e.getMessage());
     }*/
-    // ******************************* CLOSING INVOICES BY NEXT QUARTER YEAR*************************************************
+      // ******************************* CLOSING INVOICES BY NEXT QUARTER YEAR*************************************************
   /*  try {
       QuarterYear quarterYear = quarterYearService.getCurrentQuarterYear();
       QuarterYear next = quarterYearService.getNextQuarterYear(quarterYear);
@@ -314,7 +315,7 @@ public class DataLoader implements CommandLineRunner {
 */
 
 
-    // ******************************* GENERATE QUARTER TEST *************************************************
+      // ******************************* GENERATE QUARTER TEST *************************************************
 /*
     try {
       System.out.println("Generating quarteryears");
@@ -330,7 +331,7 @@ public class DataLoader implements CommandLineRunner {
       throw new RuntimeException(e);
     }*/
 
-    // ******************************* CLOSING INVOICES MULTI YEAR TEST*************************************************
+      // ******************************* CLOSING INVOICES MULTI YEAR TEST*************************************************
 /*        QuarterYear quarterYear = quarterYearService.getCurrentQuarterYear();
         QuarterYear next = quarterYearService.getNextQuarterYear(quarterYear);
         QuarterYear nextNext;
@@ -360,21 +361,23 @@ public class DataLoader implements CommandLineRunner {
 //     ******************************* INVOICES PDF GEN  *************************************************
 
 
-    try {
-      QuarterYear quarterYear = quarterYearService.getCurrentQuarterYear();
-      List<Invoice> invoices = invoiceService.findInvoicesByQuarterYearId(quarterYear.getId());
-      invoices.forEach(pdfGenerator::generatePDF);
+      try {
+        QuarterYear quarterYear = quarterYearService.getCurrentQuarterYear();
+        List<Invoice> invoices = invoiceService.findInvoicesByQuarterYearId(quarterYear.getId());
+        invoices.forEach(pdfGenerator::generatePDF);
 
-      System.out.println("Invoices saved to disk");
-      System.out.println("Sending ");
+        System.out.println("Invoices saved to disk");
+        System.out.println("Sending ");
 
-      mailQueueService.sendInvoiceToMailQueue(invoices);
+        mailQueueService.sendInvoiceToMailQueue(invoices);
+      } catch (Exception e) {
+        logger.warn(e.getMessage());
+      }
+
+
+      System.out.println("LOADING HAS FINISHED");
     }catch (Exception e) {
-      logger.warn(e.getMessage());
+      logger.error(e.getMessage());
     }
-
-
-    System.out.println("LOADING HAS FINISHED");
-
   }
 }

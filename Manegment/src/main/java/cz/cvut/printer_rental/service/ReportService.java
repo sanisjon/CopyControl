@@ -11,6 +11,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Objects;
 
 @Service
@@ -37,8 +38,12 @@ public class ReportService extends AbstractCrudService<Report>{
         dao.persist(report);
     }
 
-
-
     @Override
     protected BaseDao<Report> selfDao() {return dao;}
+
+    public List<Report> getReportByCustomerId(Integer customerId) {
+        Customer customer = customerService.findById(customerId);
+        Objects.requireNonNull(customer, "Customer cannot be null");
+        return dao.findByCustomer(customer);
+    }
 }

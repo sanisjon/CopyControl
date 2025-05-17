@@ -92,10 +92,10 @@ header #username{
     background-color: orange;
 }
 .printers {
-    background-color: darkcyan;
+    background-color: red;
 }
 .invoicing {
-    background-color: red;
+    background-color: darkcyan;
 }
 
 .hidden{

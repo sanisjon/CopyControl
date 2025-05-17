@@ -34,7 +34,7 @@ public class InvoiceController {
 
   // Get all invoices
   @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-  public ResponseEntity<List<Invoice>> getAllInvoices(
+  public ResponseEntity<List<InvoiceDTO>> getAllInvoices(
       @RequestParam(required = false) Integer customerId,
       @RequestParam(required = false) Integer quarterYearId,
       @RequestParam(required = false) Boolean paid) {
@@ -55,8 +55,8 @@ public class InvoiceController {
       logger.warn("No invoices found");
       return ResponseEntity.ok(Collections.emptyList());
     }
-
-    return ResponseEntity.ok(invoices);
+    List<InvoiceDTO> dtos = invoices.stream().map(InvoiceDTO::new).toList();
+    return ResponseEntity.ok(dtos);
   }
 
   // Get invoice by ID

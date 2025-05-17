@@ -32,13 +32,14 @@ public class PrinterController {
 
   // Get all printers
   @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-  public ResponseEntity<List<Printer>> getAllPrinters() {
+  public ResponseEntity<List<PrinterDTO>> getAllPrinters() {
     List<Printer> printers = printerService.findAll();
     if (printers.isEmpty()) {
       logger.warn("No printers found");
-      return ResponseEntity.ok(Collections.emptyList());
+      return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
-    return ResponseEntity.ok(printers);
+    List<PrinterDTO> dtos = printerService.findAll().stream().map(PrinterDTO::new).toList();
+    return ResponseEntity.ok(dtos);
   }
 
   // Get printer by ID

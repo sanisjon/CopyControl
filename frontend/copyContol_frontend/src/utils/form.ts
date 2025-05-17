@@ -14,10 +14,10 @@ export function CreateCustomerForm():string {return`
       <input type="text" id="lastName" name="lastName">
 
       <label for="ico">ICO</label>
-      <input type="text" id="ICO" name="ico">
+      <input type="text" id="ICO" name="ico" placeholder="{8}">
 
       <label for="dic">DIC</label>
-      <input type="text" id="DIC" name="dic">
+      <input type="text" id="DIC" name="dic" placeholder="CZ{8/10}">
 
       <label for="email">Email</label>
       <input type="email" id="email" name="email" required>
@@ -26,12 +26,12 @@ export function CreateCustomerForm():string {return`
       <div id="phone_number_div" class="box">
         <span>
           <label for="phoneNumber.countryCode">Country Code</label>
-          <input type="text" id="phoneNumber.countryCode" name="phoneNumber.countryCode" placeholder="+420" required>
+          <input type="text" id="phoneNumber.countryCode" name="phoneNumber.countryCode" placeholder="+420" required value="+420">
         </span>
 
         <span>
           <label for="phoneNumber.phoneNumber">Phone Number</label>
-          <input type="tel" id="phoneNumber.phoneNumber" name="phoneNumber.phoneNumber" required>
+          <input type="tel" id="phoneNumber.phoneNumber" name="phoneNumber.phoneNumber" required placeholder="111222333">
         </span>
 
       </div>

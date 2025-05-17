@@ -3,6 +3,9 @@ import { render as renderLogin, initLoginForm } from './pages/login';
 import {render as renderCustomers, initCustomers}from'./pages/customers.ts';
 import{render as renderCustomerPage, initCustomer }from './pages/customer.ts'
 import{render as renderInvoice, initInvoice} from './pages/invoice.ts'
+import{render as renderReports, initReports} from './pages/reports.ts'
+import{render as renderInvoicing, initInvoices} from './pages/invoices.ts'
+import {render as renderPrinters, initPrinters} from "./pages/printers.ts"
 import {API_BASE_URL} from "./config.ts";
 
 interface Route {
@@ -33,9 +36,19 @@ const routes: Record<string, Route> = {
     },
     '/invoice':{render: renderInvoice,
         init:initInvoice
+    },
+    '/reports':{
+        render: renderReports,
+            init: initReports
+    },
+    '/invoicing':{
+        render: renderInvoicing,
+        init: initInvoices
+    },
+    '/printers':{
+        render: renderPrinters,
+        init: initPrinters
     }
-
-
 };
 
 export async function router() {

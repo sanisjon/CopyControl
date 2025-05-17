@@ -4,9 +4,9 @@ import '../styles/home.css';
 
 import logo from '../assets/copycontrollogo.png';
 import customerIcon from '../assets/customer.svg';
-import serviceIcon from '../assets/service.svg';
 import printersIcon from '../assets/printers.svg';
 import invoicingIcon from '../assets/invoicing.svg';
+import report from '../assets/bug.svg';
 import {API_BASE_URL, host, port, protocol} from "../config.ts";
 
 export function render(): string {
@@ -20,8 +20,8 @@ export function render(): string {
         <main>
           <div class="grid">
             <div class="grid-item service">
-              <a href="#service">
-                <img src="${serviceIcon}" alt="SERVICE">
+              <a href="/printers">
+                <img src="${printersIcon}" alt="SERVICE">
               </a>
             </div>
             <div class="grid-item customers">
@@ -29,14 +29,14 @@ export function render(): string {
                 <img src="${customerIcon}" alt="CUSTOMERS">
               </a>
             </div>
-            <div class="grid-item printers">
-              <a href="#administration">
-                <img src="${printersIcon}" alt="PRINTERS">
+            <div class="grid-item invoicing">
+              <a href="/invoicing">
+                <img src="${invoicingIcon}" alt="PRINTERS">
               </a>
             </div>
-            <div class="grid-item invoicing">
-              <a href="#invoicing">
-                <img src="${invoicingIcon}" alt="INVOICE">
+            <div class="grid-item printers">
+              <a href="/reports">
+                <img src="${report}" alt="INVOICE">
               </a>
             </div>
           </div>

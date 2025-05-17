@@ -1,0 +1,56 @@
+.mail_report{
+    border: solid #1483fd 3px;
+
+}
+.user_report{
+    border: solid #fea401 3px;
+}
+.report_card{
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 5px;
+}
+    .source{
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        color: #132d3f;
+        border-bottom: solid 1px #8f8f8f;
+        align-items: center;
+    }
+    .source h2 {
+        font-size: 2em;
+        font-weight: bold;
+    }
+    .source span{
+        padding-right: 20px;
+    }
+
+    .card_content{
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        min-height: 60px;
+    }
+        .report_content{
+            color: #af0000;
+            font-size: 1em;
+        }
+        .delete_btn{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-content: center;
+            padding-right: 20px;
+        }
+        .delete_btn button{
+            height: 50px;
+            width: 50px;
+            background-color: red;
+            border: none;
+            border-radius: 5px;
+            padding: 5px;
+        }
+        .report_card button img{
+    height: 100%;
+}

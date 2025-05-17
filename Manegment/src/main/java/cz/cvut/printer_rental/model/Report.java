@@ -13,6 +13,9 @@ import java.time.format.DateTimeFormatter;
 @Getter
 @Setter
 @Entity
+@NamedQueries({
+        @NamedQuery(name = "Report.findByCustomer", query = "SELECT r FROM Report r WHERE r.customer = :customer")
+})
 public class Report extends AbstractEntity{
 
     @ManyToOne(optional = true)
