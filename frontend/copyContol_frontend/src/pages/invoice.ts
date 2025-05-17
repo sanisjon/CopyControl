@@ -36,7 +36,7 @@ export async function render(): Promise<string>{
         </header>
            
         <ul class="invoice-details">
-            <li class="invoice-header">Invoice ${invoice.invoiceNumber ?? 'N/A'}</li>
+            <li class="invoice-header">Invoice ${invoice.invoiceNumber ?? 'N/A'}  ${invoice.customer}</li>
             <li><strong>Date of Creation:</strong> <span>${invoice.dateOfCreation ? formatDate(invoice.dateOfCreation) : 'N/A'}</span></li>
             <li><strong>Quarter/Year:</strong> <span>${invoice.quarterYear ?? 'N/A'}</span></li>
             <li><strong>Total Price:</strong> <span>${invoice.totalPrice != null ? invoice.totalPrice.toFixed(2) + ' Kč' : 'N/A'}</span></li>
@@ -64,7 +64,8 @@ export async function render(): Promise<string>{
         <div id = "action_container">
                 <button class="download-button" data-id='${invoice.id}'>Download PDF</button>
                 <button class="calculate-button" data-id='${invoice.id}'>Calculate Invoice</button>
-                <button id="close-button" class="close-button disable" data-id='${invoice.id}'>Close Invoice</button>                
+                <button id="close-button" class="close-button disable" data-id='${invoice.id}'>Close Invoice</button> 
+                <button id="send-button" class="send-button disable" data-id='${invoice.id}'> Send mail</button>               
         </div>
         <div class="table_section" id="table_section">
         </div>
@@ -78,10 +79,13 @@ export async function initInvoice(): Promise<void>{
     try {
         const copies = await fetchPrinterStateCopyByInvoiceId(invoiceId);
         const closeButton = document.getElementById("close-button") as HTMLElement
+        const sendButton = document.getElementById("send-button") as HTMLElement
         if( copies?.length !== 0 && copies) {
             renderPrintersCopies(copies);
             if (invoice?.actual == true) {
                 closeButton.classList.remove("disable")
+            }else{
+                sendButton.classList.remove("disable")
             }
         }else{
             closeButton.classList.add("disable");
@@ -110,10 +114,21 @@ export async function initInvoice(): Promise<void>{
                 alert("Can`t closed invoice"+e)
             }
         }
+        if (target.classList.contains("send-button")){
+            try{
+                await SendInvoice(invoiceId);
+                location.reload()
+            }catch (e){
+                alert("Can`t send invoice"+e)
+            }
+        }
+
     });
 }
 
-
+async function SendInvoice(invoiceId : string):Promise<void>{
+    // TODO
+}
 async function CloseInvoice(invoiceId : string):Promise<void>{
         await calculateInvoice(invoiceId)
         const response =  await fetch(`${API_BASE_URL}/facturations/close-and-reset-printers/${invoiceId}`,{
@@ -122,8 +137,6 @@ async function CloseInvoice(invoiceId : string):Promise<void>{
         })
         if (!response.ok) throw Error;
 }
-
-
 async function calculateInvoice(invoiceId : string):Promise<void>{
     const response =  await fetch(`${API_BASE_URL}/facturations/calculate-printers/${invoiceId}`,{
         method: 'POST',

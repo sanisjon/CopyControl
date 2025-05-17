@@ -28,7 +28,7 @@ public class Brand extends AbstractEntity {
   private String brandName;
 
   @Column
-  private URL companyWebsite;
+  private String companyWebsite;
 
   public Brand(String brandName) {
     this.brandName = brandName;

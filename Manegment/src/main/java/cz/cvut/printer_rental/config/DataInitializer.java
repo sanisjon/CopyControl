@@ -28,24 +28,38 @@ public class DataInitializer implements CommandLineRunner {
   @Override
   public void run(String... args) throws Exception {
     try {
-      if (userService.findByUsername("superadmin") == null) {
-        log.info("Creating User");
+      if (userService.findByUsername("admin") == null) {
+        log.info("Creating Admin");
         User user = new User();
-        user.setUsername("superadmin");
-        user.setPassword(passwordEncoder.encode("123"));
+        user.setUsername("admin");
+        user.setPassword(passwordEncoder.encode("admin"));
         user.setFirstName("Jonas");
         user.setLastName("Sanislo");
-        user.setEmail("superadmin@gmail.com");
+        user.setEmail("admin@gmail.com");
         user.setPhoneNumber(new PhoneNumber("420", "778009067"));
-        // user.setRole("ROLE_SUPER_ADMIN"); // Set the role here
         user.setRole("ROLE_ADMIN");
-        log.info("Saving User");
+        log.info("Saving Admin");
         userService.save(user);
       } else {
-        log.info("User already exists");
+        log.info("Admin already exists");
+      }
+      if (userService.findByUsername("mechanic") == null) {
+        log.info("Creating Mechanic");
+        User user = new User();
+        user.setUsername("mechanic");
+        user.setPassword(passwordEncoder.encode("mechanic"));
+        user.setFirstName("Robert");
+        user.setLastName("Sanislo");
+        user.setEmail("mechanic@gmail.com");
+        user.setPhoneNumber(new PhoneNumber("420", "778009072"));
+        user.setRole("ROLE_MECHANIC");
+        log.info("Saving Mechanic");
+        userService.save(user);
+      } else {
+        log.info("Mechanic already exists");
       }
     } catch (Exception e) {
-      log.error("No user found", e);
+      log.error(e.getMessage());
     }
   }
 }

@@ -5,9 +5,10 @@ Prokliknuti nainvoice
 */
 import customerIcon from "../assets/customer.svg";
 import homeIco from '../assets/copycontrollogo.png';
-import {renderInvoices, fetchAllInvoices, setUpDownloadButton, setUpOpenInvoice} from "./customer.ts";
+import {fetchAllInvoices, setUpDownloadButton, setUpOpenInvoice, makeInvoiceRow} from "./customer.ts";
 import reportIcon from '../assets/bug.svg';
 import printersIcon from '../assets/printers.svg';
+import type {Invoice} from "../utils/ClassDef.ts";
 export function render(){
     return `
     <header> 
@@ -47,7 +48,7 @@ export function render(){
  export async function initInvoices(){
     try {
         const invoices = await fetchAllInvoices()
-        if (invoices && invoices.length > 0)renderInvoices(invoices)
+        if (invoices && invoices.length > 0)renderInvoicesByQuarterYear(invoices)
     }catch (e) {
         alert(e)
     }
@@ -57,3 +58,81 @@ export function render(){
      });
  }
 
+/*function renderInvoicesByQuarterYear(invoices: Invoice[]){
+    if (invoices.length === 0) return;
+    const tableInfo = document.getElementById("table_info");
+    const tableSection = document.getElementById('table_section');
+
+    if (!tableSection || !tableInfo) {
+        console.error("Table section or info element not found in the DOM");
+        return;
+    }
+    tableSection.innerHTML = `
+    <table>
+        <thead>
+          <tr>
+            <th>Invoice Number</th>
+            <th>Date of Creation</th>
+            <th>Quarter Year</th>
+            <th>Total Price</th>
+            <th>Actual</th>
+            <th>Is Paid</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="table_body"></tbody>
+    </table>`;
+
+    const tbody = document.getElementById("table_body");
+    if (!tbody) return;
+
+    tbody.innerHTML = invoices.map(makeInvoiceRow).join("")
+
+    tableInfo.innerHTML=''
+}*/
+function renderInvoicesByQuarterYear(invoices: Invoice[]) {
+    if (invoices.length === 0) return;
+
+    const tableInfo = document.getElementById("table_info");
+    const tableSection = document.getElementById('table_section');
+
+    if (!tableSection || !tableInfo) {
+        console.error("Table section or info element not found in the DOM");
+        return;
+    }
+
+    // 1. Rozdělení faktur podle quarterYear
+    const grouped: Record<string, Invoice[]> = {};
+    for (const invoice of invoices) {
+        const quarter = invoice.quarterYear ?? "Unknown";
+        if (!grouped[quarter]) grouped[quarter] = [];
+        grouped[quarter].push(invoice);
+    }
+
+    // 2. Vykreslení každé skupiny jako tabulky
+    tableSection.innerHTML = Object.entries(grouped).map(([quarter, invs]) => {
+        return `
+        <section class="invoice_group">
+            <h2>${quarter}</h2>
+            <table class="invoice_table">
+                <thead>
+                    <tr>
+                        <th>Invoice Number</th>
+                        <th>Date of Creation</th>
+                        <th>Quarter Year</th>
+                        <th>Total Price</th>
+                        <th>Actual</th>
+                        <th>Is Paid</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${invs.map(makeInvoiceRow).join("")}
+                </tbody>
+            </table>
+        </section>
+        `;
+    }).join("");
+
+    tableInfo.innerHTML = '';
+}

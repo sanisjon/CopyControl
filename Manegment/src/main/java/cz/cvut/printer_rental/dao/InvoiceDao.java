@@ -75,4 +75,16 @@ public class InvoiceDao extends BaseDao<Invoice> {
         .getResultList();
   }
 
+  public Invoice findInvoiceByHighestInvoiceNumberForYear(int year) {
+    return em.createQuery(
+                    "SELECT i FROM Invoice i WHERE i.quarterYear.currentYear = :year ORDER BY i.invoiceNumber DESC",
+                    Invoice.class
+            )
+            .setParameter("year", year)
+            .setMaxResults(1)
+            .getResultStream()
+            .findFirst()
+            .orElse(null);
+  }
+
 }

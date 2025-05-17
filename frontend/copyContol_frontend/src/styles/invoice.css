@@ -46,13 +46,18 @@
     border: none;
     border-radius: 5px;
     font-size: 1em;
-    font-weight: bold;}
+    font-weight: bold;
+    cursor: pointer;
+}
 
 #action_container .calculate-button{
     background-color: #4CAF50;
 }
 #action_container .close-button{
     background-color: #be0409;
+}
+#action_container #send-button{
+    background-color: #525252;
 }
 .disable{
     display: none;

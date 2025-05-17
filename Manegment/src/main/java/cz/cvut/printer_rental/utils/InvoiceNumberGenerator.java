@@ -20,7 +20,7 @@ public class InvoiceNumberGenerator {
 
 
 
-    public Integer generateInvoiceNumber(Invoice invoice) {
+    /*public Integer generateInvoiceNumber(Invoice invoice) {
         Optional<Invoice> lastInvoice = invoiceService.findInvoiceWithHighestInvoiceNumber();
         // Case Invoice withs SerialNumber exist
         // need for validate that the last invoice is not in different year
@@ -36,5 +36,22 @@ public class InvoiceNumberGenerator {
             int serialNumberOfInvoice = 1;
             return (year*10000)+serialNumberOfInvoice;
         }
+    }*/
+    public Integer generateInvoiceNumber(Invoice invoice) {
+        int currentYear = invoice.getQuarterYear().getCurrentYear();
+
+        Optional<Invoice> lastInvoice = invoiceService.findInvoiceWithHighestInvoiceNumberForYear(currentYear);
+        System.out.println(lastInvoice);
+
+        if (lastInvoice.isPresent()) {
+            if (lastInvoice.get().getInvoiceNumber()!=null) {
+                return lastInvoice.get().getInvoiceNumber() + 1;
+            }else{
+                return (currentYear - 2000) * 10000 + 1;
+            }
+        } else {
+            return (currentYear - 2000) * 10000 + 1;
+        }
     }
+
 }

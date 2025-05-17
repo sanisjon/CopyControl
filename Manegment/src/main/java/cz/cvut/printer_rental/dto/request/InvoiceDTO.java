@@ -11,7 +11,8 @@ public record InvoiceDTO(
         LocalDateTime dateOfCreation,
         Boolean isPaid,
         double totalPrice,
-        String quarterYear
+        String quarterYear,
+        String customer
 ) {
     public InvoiceDTO(Invoice invoice) {
         this(
@@ -21,7 +22,8 @@ public record InvoiceDTO(
                 invoice.getDateOfCreation(),
                 invoice.getIsPaid(),
                 invoice.getTotalPrice(),
-                invoice.getQuarterYear() != null ? invoice.getQuarterYear().getTimePeriod() : null
+                invoice.getQuarterYear() != null ? invoice.getQuarterYear().getTimePeriod() : null,
+                invoice.getCustomer() != null ? invoice.getCustomer().getName() : ""
         );
     }
 }

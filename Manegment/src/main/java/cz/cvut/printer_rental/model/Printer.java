@@ -79,7 +79,7 @@ public class Printer extends AbstractEntity {;
 
     @Column
     @Basic(optional = false)
-    private double rent_price = 0;
+    private double rent_price = 500;
 
     @Column(unique = true)
     @Basic(optional = false)

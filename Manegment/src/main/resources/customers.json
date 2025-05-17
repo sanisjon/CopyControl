@@ -1,0 +1,113 @@
+[
+  {
+    "companyName": "ZŠ Prof. Švejcara",
+    "ico": "61387363",
+    "dic": "CZ61387363",
+    "email": "mrackova@mrackova.cx",
+    "address": {
+      "street": "Mráčkova 3090/2",
+      "city": "Praha 4-Modřany",
+      "postalCode": "14300",
+      "country": "CZ"
+    },
+    "phoneNumber": {
+      "countryCode": "420",
+      "phoneNumber": "773240150"
+    }
+  },
+  {
+    "companyName": "Střední průmyslová škola sdělovací techniky",
+    "ico": "61388866",
+    "dic": "CZ61388866",
+    "email": "sekretariat@panska.cz",
+    "address": {
+      "street": "Panská 856/3",
+      "city": "Praha 1",
+      "postalCode": "11000",
+      "country": "CZ"
+    },
+    "phoneNumber": {
+      "countryCode": "420",
+      "phoneNumber": "221002111"
+    }
+  },
+  {
+    "companyName": "USRetail CZ s.r.o.",
+    "ico": "07195559",
+    "dic": "CZ07195559",
+    "email": "info@usretail.cz",
+    "address": {
+      "street": "U Hvězdy 1451/4",
+      "city": "Praha 6 - Břevnov",
+      "postalCode": "16200",
+      "country": "CZ"
+    },
+    "phoneNumber": {
+      "countryCode": "420",
+      "phoneNumber": "222333444"
+    }
+  },
+  {
+    "companyName": "Základní škola a mateřská škola ANGEL",
+    "ico": "49367463",
+    "dic": "CZ49367463",
+    "email": "info@eruditcs.cz",
+    "address": {
+      "street": "Angelovova 3183/15",
+      "city": "Praha 4",
+      "postalCode": "14300",
+      "country": "CZ"
+    },
+    "phoneNumber": {
+      "countryCode": "420",
+      "phoneNumber": "737897262"
+    }
+  },
+  {
+    "companyName": "Alza.cz a.s.",
+    "ico": "27082440",
+    "dic": "CZ27082440",
+    "email": "expedice.p7@alza.cz",
+    "address": {
+      "street": "Jankovcova 1522/53",
+      "city": "Praha 7",
+      "postalCode": "17000",
+      "country": "CZ"
+    },
+    "phoneNumber": {
+      "countryCode": "420",
+      "phoneNumber": "225340111"
+    }
+  },
+  {
+    "companyName": "Úřad městské části Praha 4",
+    "ico": "00063584",
+    "dic": "CZ00063584",
+    "email": "info@praha4.cz",
+    "address": {
+      "street": "Antala Staška 2059/80b",
+      "city": "Praha 4 - Krč",
+      "postalCode": "14046",
+      "country": "CZ"
+    },
+    "phoneNumber": {
+      "countryCode": "420",
+      "phoneNumber": "800194237"
+    }
+  },
+  {
+    "firstName": "Jan",
+    "lastName": "Novák",
+    "email": "jan.novak@example.com",
+    "address": {
+      "street": "Smetanova 12",
+      "city": "Praha",
+      "postalCode": "11000",
+      "country": "CZ"
+    },
+    "phoneNumber": {
+      "countryCode": "420",
+      "phoneNumber": "608123456"
+    }
+  }
+]

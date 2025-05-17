@@ -319,7 +319,7 @@ function makePrinterCard(printer: Printer): HTMLElement {
 
     return container;
 }
-function makeInvoiceRow(invoice: Invoice): string {
+export function makeInvoiceRow(invoice: Invoice): string {
     const actualIcon = invoice.actual === true
         ? `<img src="${check}" alt="✅" class="status-icon" title="Actual">`
         : invoice.actual === false

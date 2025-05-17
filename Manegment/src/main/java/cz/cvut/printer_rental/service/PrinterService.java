@@ -119,7 +119,7 @@ public class PrinterService extends AbstractCrudService<Printer> {
   @Transactional
   public void setCurrentNumOfBwCopy(Integer printerId, Integer amount) {
     Printer printer = printerDao.find(printerId);
-    if (printer.getCURRENTNumOfBWCopy() < amount) {
+    if (printer.getCURRENTNumOfBWCopy() <= amount) {
       printer.setCURRENTNumOfBWCopy(amount);
       printerDao.update(printer);
     } else {
@@ -134,11 +134,11 @@ public class PrinterService extends AbstractCrudService<Printer> {
   @Transactional
   public void setCurrentNumOfColorCopy(Integer printerId, Integer amount) {
     Printer printer = printerDao.find(printerId);
-    if (printer.getCURRENTNumOfColorCopy() < amount) {
+    if (printer.getCURRENTNumOfColorCopy() <= amount) {
       printer.setCURRENTNumOfColorCopy(amount);
       printerDao.update(printer);
     } else {
-      logger.warn("Invalid input current amount of ColorCopy{} is higher than amount {}",
+      logger.warn("Invalid input current amount of ColorCopy {} is higher than amount {}",
           printer.getCURRENTNumOfColorCopy(), amount);
       throw new InvalidInputException(
           String.format("Invalid input: current amount %d is higher than amount %d",

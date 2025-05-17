@@ -2,12 +2,14 @@ package cz.cvut.printer_rental;
 
 import cz.cvut.printer_rental.model.*;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Random;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.*;
 import java.util.stream.Collectors;
-
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.core.type.TypeReference;
 public class DataGenerator {
     public static class EANGenerator {
 
@@ -23,91 +25,69 @@ public class DataGenerator {
     }
     Random rand = new Random();
 
-    //Bez Models
-
+//    BRAND
     public List<Brand> generateBrands() {
-        List<String> brandsName = Arrays.asList("Canon", "HP", "Minolta");
+        List<String> brandsName = List.of("Konica Minolta");
         return brandsName.stream()
                 .map(name -> {
                     Brand brand = new Brand();
                     brand.setBrandName(name);
+                    brand.setCompanyWebsite("https://obchod.konicaminolta.cz/");
                     return brand;
                 })
                 .collect(Collectors.toList());
     }
-
-
+//    PRINTER MODELS
     public List<PrinterModel> generatePrinterModels(Brand brand) {
-        Random rand = new Random();
+        Map<String, String> modelsMap = Map.of(
+                "C368", "5715063092545",
+                "C258", "5712505224212"
+        );
+
         List<PrinterModel> models = new ArrayList<>();
-        for (int i = 0; i < rand.nextInt(2,5); i++) {
+        for (Map.Entry<String, String> entry : modelsMap.entrySet()) {
+            String modelName = entry.getKey();
+            String ean = entry.getValue();
+
             PrinterModel model = new PrinterModel();
             model.setBrand(brand);
-            model.setModelName(brand.getBrandName() +"_PrinterModel_"+ String.valueOf(i));
-            model.setDescription(brand.getBrandName()+" Printer model "+String.valueOf(i)+" Description" );
-            model.setEAN(String.valueOf(EANGenerator.generateEAN()));
-            model.setIsColor(rand.nextBoolean());
-            model.setIsDuplex(rand.nextBoolean());
-            model.setIsScanner(rand.nextBoolean());
-            model.setIsWireless(rand.nextBoolean());
-            // Randomly select paper sizes using the PaperSize enum
-            List<PaperSize> availablePaperSizes = List.of(PaperSize.values());
-            List<PaperSize> randomPaperSizes = availablePaperSizes.stream()
-                    .filter(size -> rand.nextBoolean())
-                    .toList();
-            model.setPaperSize(randomPaperSizes);
+            model.setModelName(modelName);
+            model.setDescription(brand.getBrandName() + " Printer model " + modelName);
+            model.setEAN(ean);
+            model.setIsColor(true);
+            model.setIsDuplex(true);
+            model.setIsScanner(true);
+            model.setIsWireless(true);
 
-            model.setPrintSpeed(rand.nextDouble(10,50));
-            model.setResolution(rand.nextInt(1000));
+            List<PaperSize> availablePaperSizes = List.of(PaperSize.A5, PaperSize.A4, PaperSize.A3);
+            model.setPaperSize(availablePaperSizes);
+
+            model.setPrintSpeed(30);
+            model.setResolution(1800);
+
             models.add(model);
         }
+
         return models;
     }
+//    PRINTERS
     public List<Printer> generatePrinters(List<PrinterModel> models) {
         Random rand = new Random();
         List<Printer> printers = new ArrayList<>();
+        int serial = 100000000;
         for (PrinterModel model: models) {
-            int rand_int1 = rand.nextInt(2,5);
-            for (int i = 0; i < rand_int1; i++) {
+            serial *= 2;
+            for (int i = 0; i < 10; i++) {
+                serial += i;
                 Printer printer = new Printer();
                 printer.setPrinterModel(model);
-                printer.setBw_price_per_copy( (double) rand.nextInt(5, 9) /10);
-                printer.setColor_price_per_copy((double) rand.nextInt(1,5 ) /10);
-                printer.setNumOfBWCopy(rand.nextInt(1000,5000));
-                printer.setCURRENTNumOfBWCopy(rand.nextInt(5000,8000));
-                printer.setNumOfColorCopy(rand.nextInt(1000,3000));
-                printer.setCURRENTNumOfColorCopy(rand.nextInt(3000,5000));
-                printer.setRent_price(250 + rand.nextInt(1,20)*50);
-                printer.setSerialNumber("SN-" + rand.nextInt(100000));
+                printer.setSerialNumber("SN-" + serial);
                 printers.add(printer);
             }
         }
         return printers;
     }
-
-    public List<SparePartModel> generateSparePartModels(Brand brand) {
-        List<SparePartModel> models = new ArrayList<>();
-        for (int i = 0; i < rand.nextInt(5,9); i++) {
-            SparePartModel model = new SparePartModel();
-            model.setBrand(brand);
-            model.setModelName(brand.getBrandName() +"_SparePartModel_"+ String.valueOf(i));
-            model.setDescription(brand.getBrandName()+" Spare Part model "+String.valueOf(i)+" Description" );
-            models.add(model);
-            model.setEAN(String.valueOf(EANGenerator.generateEAN()));
-        }
-        return models;
-    }
-    public List<SparePart> generateSpareParts(List<SparePartModel> models) {
-        Random rand = new Random();
-        List<SparePart> spareParts = new ArrayList<>();
-        for (SparePartModel model: models) {
-//            SparePart sparePart = new SparePart(model,rand.nextInt(5,20));
-            SparePart sparePart = new SparePart(model,20);
-            spareParts.add(sparePart);
-        }
-        return spareParts;
-    }
-
+//    CUSTOMERS
     public List<Customer> generateCustomers() {
         List<Customer> customers = new ArrayList<>();
 
@@ -154,6 +134,46 @@ public class DataGenerator {
         return customers;
     }
 
+    public List<Customer> loadCustomersFromJson(String resourceName) {
+        ObjectMapper mapper = new ObjectMapper();
+        try (InputStream is = getClass().getClassLoader().getResourceAsStream(resourceName)) {
+            if (is == null) {
+                throw new FileNotFoundException("Resource not found: " + resourceName);
+            }
+            return mapper.readValue(is, new TypeReference<List<Customer>>() {});
+        } catch (IOException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+    public List<Customer> getRealCustomers() {
+        return loadCustomersFromJson("customers.json");
+    }
+
+    //    SPARE PARTS
+    public List<SparePartModel> generateSparePartModels(Brand brand) {
+        List<SparePartModel> models = new ArrayList<>();
+        for (int i = 0; i < rand.nextInt(5,9); i++) {
+            SparePartModel model = new SparePartModel();
+            model.setBrand(brand);
+            model.setModelName(brand.getBrandName() +"_SparePartModel_"+ String.valueOf(i));
+            model.setDescription(brand.getBrandName()+" Spare Part model "+String.valueOf(i)+" Description" );
+            models.add(model);
+            model.setEAN(String.valueOf(EANGenerator.generateEAN()));
+        }
+        return models;
+    }
+
+    public List<SparePart> generateSpareParts(List<SparePartModel> models) {
+        Random rand = new Random();
+        List<SparePart> spareParts = new ArrayList<>();
+        for (SparePartModel model: models) {
+//            SparePart sparePart = new SparePart(model,rand.nextInt(5,20));
+            SparePart sparePart = new SparePart(model,20);
+            spareParts.add(sparePart);
+        }
+        return spareParts;
+    }
     public List<QuarterYear> generateQuarterYears() {
         List<QuarterYear> quarterYears = new ArrayList<>();
         Month[] months = Month.values();
@@ -174,14 +194,11 @@ public class DataGenerator {
         }
         return quarterYears;
     }
-
-
-
     public <T> void printList(List<T> list) {
         list.forEach(obj -> System.out.println(obj.toString()));
     }
 
-    public static void main(String[] args) {
+/*    public static void main(String[] args) {
         DataGenerator dataGenerator = new DataGenerator();
 
         // Generování dat
@@ -212,7 +229,7 @@ public class DataGenerator {
         System.out.println("\033[37mSeznam Printers:\033[0m\n");  // White for printers list
         dataGenerator.printList(printers);
 
-    }
+    }*/
 
 
 

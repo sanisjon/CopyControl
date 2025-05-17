@@ -112,6 +112,11 @@ public class InvoiceService extends AbstractCrudService<Invoice> {
       return Optional.empty();
     }
   }
+  public Optional<Invoice> findInvoiceWithHighestInvoiceNumberForYear(int year) {
+    Invoice invoice = invoiceDao.findInvoiceByHighestInvoiceNumberForYear(year);
+    return Optional.ofNullable(invoice);
+  }
+
 
   @Transactional
   public Invoice findByInvoiceNumber(Integer invoiceNumber) {
