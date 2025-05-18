@@ -51,6 +51,7 @@ export interface Invoice {
     totalPrice: number | null;
     quarterYear: string | null;
     customer: string|null;
+    sent: boolean
 }
 export interface PrinterStateDTO{
     brand: string|null;

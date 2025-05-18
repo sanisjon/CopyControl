@@ -1,7 +1,6 @@
 package cz.cvut.printer_rental.service;
 
 import cz.cvut.printer_rental.PDFGenerator.PDFGenerator;
-import cz.cvut.printer_rental.dao.CustomerDao;
 import cz.cvut.printer_rental.dao.InvoiceDao;
 import cz.cvut.printer_rental.dao.PrinterStateCopyDao;
 import cz.cvut.printer_rental.dao.ServiceRecordDao;
@@ -17,7 +16,6 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.util.stream.Collectors;
 
 @Service
 public class FacturationService {
@@ -121,7 +119,7 @@ public class FacturationService {
      customer and establish his Printers
    */
   @Transactional
-  public void closeInvoiceAndResetPrinters(Integer invoiceId) {
+  public void closeInvoiceResetPrintersGeneratePDF(Integer invoiceId) {
     try {
       // Find Invoice
       Invoice invoice = invoiceDao.find(invoiceId);

@@ -45,6 +45,9 @@ public class Invoice extends AbstractEntity {
   @Column(name = "is_actual")
   private boolean actual = true;
 
+  @Column(name ="is_sended")
+  private boolean sent = false;
+
   @Column(name = "invoice_number", unique = true)
   private Integer invoiceNumber = null;
 

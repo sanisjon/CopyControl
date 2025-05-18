@@ -12,7 +12,9 @@ public record InvoiceDTO(
         Boolean isPaid,
         double totalPrice,
         String quarterYear,
-        String customer
+        String customer,
+        boolean sent
+
 ) {
     public InvoiceDTO(Invoice invoice) {
         this(
@@ -23,7 +25,8 @@ public record InvoiceDTO(
                 invoice.getIsPaid(),
                 invoice.getTotalPrice(),
                 invoice.getQuarterYear() != null ? invoice.getQuarterYear().getTimePeriod() : null,
-                invoice.getCustomer() != null ? invoice.getCustomer().getName() : ""
+                invoice.getCustomer() != null ? invoice.getCustomer().getName() : "",
+                invoice.isSent()
         );
     }
 }

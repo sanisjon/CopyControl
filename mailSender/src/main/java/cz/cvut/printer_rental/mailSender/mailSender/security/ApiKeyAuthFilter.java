@@ -5,14 +5,25 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
 public class ApiKeyAuthFilter extends OncePerRequestFilter {
     private static final Logger logger = LoggerFactory.getLogger(ApiKeyAuthFilter.class);
-    private static final String API_KEY_HEADER = "MAIL-API-KEY";
-    private static final String SECRET_API_KEY = "XYZ"; // Use a secure key
+//    private static final String API_KEY_HEADER = "MAIL-API-KEY";
+//    private static final String SECRET_API_KEY = "XYZ"; // Use a secure key
+
+    private final String API_KEY_HEADER;
+    private final String SECRET_API_KEY; // Use a secure key
+
+    public ApiKeyAuthFilter(String expectedApiKey, String apiKeyHeader) {
+        this.SECRET_API_KEY = expectedApiKey;
+        this.API_KEY_HEADER = apiKeyHeader;
+    }
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)

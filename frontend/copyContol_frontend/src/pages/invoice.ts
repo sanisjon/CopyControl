@@ -60,12 +60,19 @@ export async function render(): Promise<string>{
                     : 'Unknown'}
                 </span>
             </li>
+            <li>
+                <strong>Has been sent:</strong>
+                    <span>
+                        ${invoice.sent? `<img src="${check}" alt="Yes" class="status-icon"> Yes`: 
+                        !invoice.sent? `<img src="${not}" alt="Not" class="status-icon"> No`: 'Unknown'}
+                    </span>
+            </li>
         </ul>
         <div id = "action_container">
                 <button class="download-button" data-id='${invoice.id}'>Download PDF</button>
                 <button class="calculate-button" data-id='${invoice.id}'>Calculate Invoice</button>
                 <button id="close-button" class="close-button disable" data-id='${invoice.id}'>Close Invoice</button> 
-                <button id="send-button" class="send-button disable" data-id='${invoice.id}'> Send mail</button>               
+                <button id="send-button" class="send-button disable" data-id='${invoice.id}'> Sent mail</button>               
         </div>
         <div class="table_section" id="table_section">
         </div>
@@ -80,13 +87,17 @@ export async function initInvoice(): Promise<void>{
         const copies = await fetchPrinterStateCopyByInvoiceId(invoiceId);
         const closeButton = document.getElementById("close-button") as HTMLElement
         const sendButton = document.getElementById("send-button") as HTMLElement
+        // Existuji kopie
         if( copies?.length !== 0 && copies) {
             renderPrintersCopies(copies);
+            // Je aktualni
             if (invoice?.actual == true) {
                 closeButton.classList.remove("disable")
             }else{
-                sendButton.classList.remove("disable")
+            // Neni aktualni
+                if(!invoice?.sent)sendButton.classList.remove("disable")
             }
+        // Neexistuji kopie
         }else{
             closeButton.classList.add("disable");
         }
@@ -126,9 +137,24 @@ export async function initInvoice(): Promise<void>{
     });
 }
 
-async function SendInvoice(invoiceId : string):Promise<void>{
-    // TODO
+async function SendInvoice(invoiceId: string): Promise<void> {
+    try {
+        const response = await fetch(`${API_BASE_URL}/mail/${invoiceId}`, {
+            method: "GET",
+            credentials: 'include'
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.message || "Error occurred on invoice send .");
+        }
+
+        alert("Invoice successfully send to mailServer.");
+    } catch (error: any) {
+        alert("Error: " + (error.message || "Unknown."));
+    }
 }
+
 async function CloseInvoice(invoiceId : string):Promise<void>{
         await calculateInvoice(invoiceId)
         const response =  await fetch(`${API_BASE_URL}/facturations/close-and-reset-printers/${invoiceId}`,{

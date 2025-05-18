@@ -4,6 +4,7 @@ import cz.cvut.printer_rental.dto.report.MailSendErrorReport;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
@@ -11,13 +12,14 @@ import org.springframework.web.client.RestTemplate;
 @Service
 public class ReportSenderService {
     private static final Logger logger = LoggerFactory.getLogger(ReportSenderService.class);
-    private static final String REPORT_ENDPOINT = "http://localhost:8080/api/v1/report/mail";
+//    private static final String REPORT_ENDPOINT = "http://localhost:8080/api/v1/report/mail";
     private final RestTemplate restTemplate;
-
+    private final String REPORT_ENDPOINT;
 
     @Autowired
-    public ReportSenderService(RestTemplate restTemplate) {
+    public ReportSenderService(RestTemplate restTemplate,  @Value("${report.endpoint}") String reportEndpoint) {
         this.restTemplate = restTemplate;
+        this.REPORT_ENDPOINT = reportEndpoint;
     }
 
     public void sendReport(MailSendErrorReport report) {
