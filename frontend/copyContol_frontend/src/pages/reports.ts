@@ -6,7 +6,7 @@ import '../styles/components/reportCard.css';
 import {Report} from "../utils/ClassDef.ts";
 import {API_BASE_URL} from "../config.ts";
 import customerIcon from '../assets/customer.svg';
-import {formatDate} from "./customer.ts";
+// import {formatDate} from "./customer.ts";
 
 export function render():string{
     return `
@@ -138,7 +138,7 @@ function makeReportCard(report: Report): HTMLElement | null {
 
     const timestamp = document.createElement('span');
     timestamp.className = 'timestamp';
-    timestamp.textContent = formatDate(report.time) ?? 'Unknown time';
+    timestamp.textContent = makeTimestamp(report.time) ?? 'Unknown time';
 
     source.appendChild(title);
     source.appendChild(timestamp);
@@ -166,4 +166,13 @@ function makeReportCard(report: Report): HTMLElement | null {
     container.appendChild(cardMain);
 
     return container;
+}
+
+function makeTimestamp(reportTime: string | null):string{
+    if (!reportTime) {
+        return  "Report time is not available.";
+    }
+
+    const reportDate = new Date(reportTime);
+   return  reportDate.toLocaleString().toString()
 }

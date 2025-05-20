@@ -28,8 +28,10 @@ public class PrinterDataService {
     public void updatePrinterService(PrinterDataRequest printerData) throws NotAvailableException {
         Objects.requireNonNull(printerData);
 
+//        Identifikace dle email, pro případ že se jedná o fyzicou osobu
         Customer customer = customerService.getCustomerByCompanyName(printerData.getCustomerName());
         if (customer == null) {
+            customer = customerService.getCustomerByEmail(printerData.getCustomerName());
             throw new CustomerNotFoundException("Customer not found: " + printerData.getCustomerName());
         }
 
