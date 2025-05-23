@@ -1,0 +1,13 @@
+FROM maven:3.6.3-openjdk-17
+WORKDIR /app
+COPY docker/spring_prs/entrypoint.sh /
+COPY /Manegment/ .
+
+# RUN apt update && \
+#     apt install -y curl git unzip && \
+#     apt clean
+
+RUN mvn dependency:go-offline
+# RUN mvn clean package -DskipTests
+
+ENTRYPOINT [ "/entrypoint.sh" ]

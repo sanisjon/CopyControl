@@ -1,0 +1,10 @@
+services:
+    spring_prs:
+      container_name: "cc-spring-prs"
+      build:
+        context: .
+        dockerfile: docker/spring_prs/DockerFile
+      expose:
+        - 8080
+      ports:
+        - "80:8080"
