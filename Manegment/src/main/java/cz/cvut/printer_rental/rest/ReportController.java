@@ -13,6 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -31,6 +32,8 @@ public class ReportController {
         this.reportService = reportService;
     }
 
+
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<List<ReportDTO>> getAllReports(){
         try {
@@ -45,6 +48,9 @@ public class ReportController {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+
+
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping(value = "/{id}",produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<List<ReportDTO>> getReportByCustomerId(@PathVariable Integer id){
         try {
@@ -54,6 +60,22 @@ public class ReportController {
             }
             List<ReportDTO> dtos = reports.stream().map(ReportDTO::new).toList();
             return ResponseEntity.ok(dtos);
+        }catch (Exception e){
+            logger.error(e.getMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @RequestMapping(value = "/{id}", method = RequestMethod.DELETE)
+    public ResponseEntity<Void> deleteById(@PathVariable Integer id) {
+        try {
+            Report report = reportService.findById(id);
+            if (report == null) {
+                return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+            }
+            reportService.delete(report);
+            return ResponseEntity.ok().build();
         }catch (Exception e){
             logger.error(e.getMessage());
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
@@ -89,18 +111,5 @@ public class ReportController {
         return ResponseEntity.ok().build();
     }
 
-    @RequestMapping(value = "/{id}", method = RequestMethod.DELETE)
-    public ResponseEntity<Void> deleteById(@PathVariable Integer id) {
-        try {
-            Report report = reportService.findById(id);
-            if (report == null) {
-                return new ResponseEntity<>(HttpStatus.NO_CONTENT);
-            }
-            reportService.delete(report);
-            return ResponseEntity.ok().build();
-        }catch (Exception e){
-            logger.error(e.getMessage());
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-    }
+
 }

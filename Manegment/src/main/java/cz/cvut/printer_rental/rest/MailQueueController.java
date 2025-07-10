@@ -8,6 +8,7 @@ import cz.cvut.printer_rental.service.MailQueueService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.FileNotFoundException;
@@ -28,6 +29,7 @@ public class MailQueueController {
         this.invoiceService = invoiceService;
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping(path = "/{invoiceId}")
     public ResponseEntity<?> sendMailToQueue(@PathVariable Integer invoiceId) {
         try {

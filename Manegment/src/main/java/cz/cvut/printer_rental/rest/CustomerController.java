@@ -41,7 +41,6 @@ public class CustomerController {
       @RequestParam(required = false) String ico,
       @RequestParam(required = false) String dic,
       @RequestParam(required = false) String email
-  // TODO: Add phone number param
 
   ) {
 
@@ -83,6 +82,7 @@ public class CustomerController {
   }
 
   // Create
+  @PreAuthorize("hasRole('ADMIN')")
   @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<Map<String, String>> createCustomer(@RequestBody Customer customer) {
     Map<String, String> response = new HashMap<>();
@@ -119,6 +119,7 @@ public class CustomerController {
 
 
   // Delete
+  @PreAuthorize("hasRole('ADMIN')")
   @DeleteMapping(path = "/{id}")
   public ResponseEntity<Map<String, String>> deleteCustomer(@PathVariable Integer id) {
     Map<String, String> response = new HashMap<>();

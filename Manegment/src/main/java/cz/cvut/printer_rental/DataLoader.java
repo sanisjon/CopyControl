@@ -86,7 +86,7 @@ public class DataLoader implements CommandLineRunner {
       companySNMP.setCompanyName("JONAS s.r.o");
       companySNMP.setIco("ICO" + 12345678);
       companySNMP.setDic("CZ" + (123456666));
-      companySNMP.setEmail("jonassanislo@gmail.com");
+      companySNMP.setEmail("jonassanislo2@gmail.com");
       companySNMP.setAddress(new Address("Krouzova 3016", "Praha", "14300", "CZ"));
       companySNMP.setPhoneNumber(new PhoneNumber("420", "778009067"));
       Printer printerSNMP = new Printer();
@@ -376,12 +376,11 @@ public class DataLoader implements CommandLineRunner {
       }*/
 
 
-      /*  Invoice invoice = invoiceService.findInvoicesByCustomerId(companySNMP.getId()).get(0);
-        facturationService.calculateInvoicePrinters(invoice.getId());
-        facturationService.closeInvoiceResetPrintersGeneratePDF(invoice.getId());
-        mailQueueService.sendInvoiceToMailQueue(invoice);
+//        Invoice invoice = invoiceService.findInvoicesByCustomerId(companySNMP.getId()).get(0);
+//        facturationService.calculateInvoicePrinters(invoice.getId());
+//        facturationService.closeInvoiceResetPrintersGeneratePDF(invoice.getId());
+//        mailQueueService.sendInvoiceToMailQueue(invoice);
 
-*/
 
     }catch (Exception e) {
       logger.error(e.getMessage());

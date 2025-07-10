@@ -106,8 +106,7 @@ public class InvoiceController {
     logger.debug("Invoice created: {}", invoice);
     return new ResponseEntity<>(invoice, HttpStatus.CREATED);
   }
-
-  // Update an existing invoice
+  @PreAuthorize("hasRole('ADMIN')")
   @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<Invoice> updateInvoice(@PathVariable Integer id, @RequestBody Invoice invoice) {
     invoice.setId(id);
@@ -117,6 +116,7 @@ public class InvoiceController {
   }
 
   // Delete an invoice
+  @PreAuthorize("hasRole('ADMIN')")
   @DeleteMapping(path = "/{id}")
   public ResponseEntity<Void> deleteInvoice(@PathVariable Integer id) {
     invoiceService.deleteById(id);

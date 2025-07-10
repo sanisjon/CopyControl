@@ -32,7 +32,9 @@ public class PrinterDataService {
         Customer customer = customerService.getCustomerByCompanyName(printerData.getCustomerName());
         if (customer == null) {
             customer = customerService.getCustomerByEmail(printerData.getCustomerName());
-            throw new CustomerNotFoundException("Customer not found: " + printerData.getCustomerName());
+            if (customer == null) {
+                throw new CustomerNotFoundException(printerData.getCustomerName());
+            }
         }
 
         List<Printer> printers = printerService.findByCustomer(customer.getId());

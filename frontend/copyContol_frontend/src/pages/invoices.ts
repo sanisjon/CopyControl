@@ -58,38 +58,6 @@ export function render(){
      });
  }
 
-/*function renderInvoicesByQuarterYear(invoices: Invoice[]){
-    if (invoices.length === 0) return;
-    const tableInfo = document.getElementById("table_info");
-    const tableSection = document.getElementById('table_section');
-
-    if (!tableSection || !tableInfo) {
-        console.error("Table section or info element not found in the DOM");
-        return;
-    }
-    tableSection.innerHTML = `
-    <table>
-        <thead>
-          <tr>
-            <th>Invoice Number</th>
-            <th>Date of Creation</th>
-            <th>Quarter Year</th>
-            <th>Total Price</th>
-            <th>Actual</th>
-            <th>Is Paid</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="table_body"></tbody>
-    </table>`;
-
-    const tbody = document.getElementById("table_body");
-    if (!tbody) return;
-
-    tbody.innerHTML = invoices.map(makeInvoiceRow).join("")
-
-    tableInfo.innerHTML=''
-}*/
 function renderInvoicesByQuarterYear(invoices: Invoice[]) {
     if (invoices.length === 0) return;
 

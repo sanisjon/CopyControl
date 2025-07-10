@@ -1,6 +1,6 @@
 # Use an official Maven image to build the application
 FROM maven:3.8.6-openjdk-18 AS build
-
+FROM eclipse-temurin:17-jdk-alpine
 # Set the working directory inside the container
 WORKDIR /app
 

@@ -25,6 +25,7 @@ public class EmailSenderService {
     }
 
     public void sendEmail(MailInfoDTO mailInfoDTO) throws MessagingException,InvoiceFileFetchFailException  {
+//        throw new RuntimeException("test");
         try {
             MimeMessage message = messageBuilder.buildEmailMessage(mailSender, mailInfoDTO);
             message.setFrom("rscopy.fakturace@gmail.com");

@@ -95,7 +95,7 @@ public class PDFGenerator {
 //            INVOICE NUMBER
             valueMap.put("<--CF-->", invoice.getInvoiceNumber());
 //            DESCRIPTION
-            valueMap.put("<--orderDescription-->", "TODO Pronajem");
+            valueMap.put("<--orderDescription-->", "Pronájem tiskáren");
 //            PRICE
             valueMap.put("<--CenaBezDPH-->", df.format(invoice.getTotalPrice())+",-");
             valueMap.put("<--DPH-->", df.format(invoice.getTotalPrice()*0.21)+",-");

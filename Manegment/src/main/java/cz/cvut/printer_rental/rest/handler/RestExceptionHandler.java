@@ -11,6 +11,7 @@ import org.springframework.data.crossstore.ChangeSetPersister;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authorization.AuthorizationDeniedException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
@@ -75,6 +76,12 @@ public class RestExceptionHandler {
   public ResponseEntity<ErrorInfo> handleInvalidInputException(HttpServletRequest request, InvalidInputException e) {
     logger.error("InvalidInputException: ", e);
     return new ResponseEntity<>(errorInfo(request, e), HttpStatus.CONFLICT);
+  }
+
+  @ExceptionHandler(AuthorizationDeniedException.class)
+  public ResponseEntity<ErrorInfo> handleAuthorizationDeniedException(HttpServletRequest request, AuthorizationDeniedException ex) {
+    logger.error("AuthorizationDeniedException: "+request.getRequestURI());
+    return new ResponseEntity<>(errorInfo(request,new Throwable("\"Your role does not have permission for this operation.\"")), HttpStatus.UNAUTHORIZED); // 401
   }
 
   @ExceptionHandler(IllegalArgumentException.class)

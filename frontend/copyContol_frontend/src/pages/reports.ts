@@ -6,6 +6,7 @@ import '../styles/components/reportCard.css';
 import {Report} from "../utils/ClassDef.ts";
 import {API_BASE_URL} from "../config.ts";
 import customerIcon from '../assets/customer.svg';
+import {resolveResponse} from "../utils/statusResolver.ts";
 // import {formatDate} from "./customer.ts";
 
 export function render():string{
@@ -78,11 +79,10 @@ async function renderContent(){
     try {
         const reports = await fetchReports();
         if (reports && reports?.length !== 0){
-            console.log(reports)
             renderReports(reports)
         }
     }catch (e){
-
+        console.error(e)
     }
 }
 async function fetchReports():Promise<Report[]|null> {
@@ -92,7 +92,10 @@ async function fetchReports():Promise<Report[]|null> {
         credentials: 'include'
     });
 
-    if (!response.ok) throw new Error('Fetch reports failed: '+ response.status);
+    if (!response.ok){
+        await resolveResponse(response);
+        throw new Error('Fetch reports failed: '+ response.status);
+    }
     return await response.json();
 }
 

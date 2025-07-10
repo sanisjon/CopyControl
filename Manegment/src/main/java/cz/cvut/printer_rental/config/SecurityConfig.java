@@ -29,7 +29,7 @@ import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import java.util.List;
 @Configuration
 @EnableWebSecurity // Allows Spring Security
-@EnableMethodSecurity // Allow methods to be secured using annotation @PreAuthorize and @PostAuthorize
+@EnableMethodSecurity(prePostEnabled = true) // Allow methods to be secured using annotation @PreAuthorize and @PostAuthorize
 @Profile("!test")
 public class SecurityConfig {
 
@@ -63,7 +63,6 @@ public class SecurityConfig {
             .invalidateHttpSession(true)
             .deleteCookies("JSESSIONID")
         );
-
     return http.build();
   }
 

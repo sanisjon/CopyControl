@@ -88,7 +88,7 @@ public class MailQueueService {
             File pdfFile = invoicePDFService.getInvoicePdfFileByInvoiceID(invoice.getId());
             dto.setInvoiceFile(Files.readAllBytes(pdfFile.toPath()));
         } catch (Exception e) {
-            logger.error("Failed to load invoice PDF for invoice ID {}: {}", invoice.getId(), e.getMessage());
+            logger.error(e.getMessage());
             throw new FileNotFoundException(
                     String.format("Failed to load invoice PDF for invoice %s", invoice.getInvoiceNumber())
             );

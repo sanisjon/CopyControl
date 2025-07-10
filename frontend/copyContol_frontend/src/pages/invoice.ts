@@ -8,6 +8,7 @@ import '../styles/components/printerCard.css';
 import check from '../assets/check.png';
 import not from '../assets/not.png';
 import printerImg from '../assets/km_c368.png';
+import {resolveResponse} from "../utils/statusResolver.ts";
 
 
 
@@ -161,7 +162,10 @@ async function CloseInvoice(invoiceId : string):Promise<void>{
             method: 'POST',
             credentials:'include'
         })
-        if (!response.ok) throw Error;
+        if (!response.ok) {
+            await resolveResponse(response)
+            throw Error;
+        }
 }
 async function calculateInvoice(invoiceId : string):Promise<void>{
     const response =  await fetch(`${API_BASE_URL}/facturations/calculate-printers/${invoiceId}`,{

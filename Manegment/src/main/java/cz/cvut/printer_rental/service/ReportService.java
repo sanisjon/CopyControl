@@ -5,6 +5,7 @@ import cz.cvut.printer_rental.dao.ReportDao;
 import cz.cvut.printer_rental.dto.report.ErrorReport;
 import cz.cvut.printer_rental.dto.report.MailSendErrorReport;
 import cz.cvut.printer_rental.dto.report.PrinterDataFetchErrorReport;
+import cz.cvut.printer_rental.exception.CustomerNotFoundException;
 import cz.cvut.printer_rental.model.Customer;
 import cz.cvut.printer_rental.model.Report;
 import jakarta.transaction.Transactional;
@@ -31,7 +32,15 @@ public class ReportService extends AbstractCrudService<Report>{
         report.setReport(errorReport.getErrorMessage());
 
         if (errorReport instanceof PrinterDataFetchErrorReport printerReport) {
+            //        Identifikace dle email, pro případ že se jedná o fyzicou osobu
             Customer customer = customerService.getCustomerByCompanyName(printerReport.customerName());
+            if (customer == null) {
+                customer = customerService.getCustomerByEmail(printerReport.customerName());
+                if (customer == null) {
+                    throw new CustomerNotFoundException(printerReport.customerName());
+                }
+            }
+
             report.setCustomer(customer);
         }
 
