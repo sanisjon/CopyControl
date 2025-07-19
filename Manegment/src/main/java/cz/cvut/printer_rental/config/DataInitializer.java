@@ -10,7 +10,21 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.annotation.Order;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
-
+/**
+ * Initializes default user accounts on application startup.
+ * <p>
+ * This class implements {@link CommandLineRunner} and is executed after the Spring application context is loaded.
+ * It checks if predefined users (admin and mechanic) exist in the system,
+ * and if not, creates and saves them using {@link UserService}.
+ * Users created:
+ * <ul>
+ *   <li><strong>admin</strong> – with role <code>ROLE_ADMIN</code></li>
+ *   <li><strong>mechanic</strong> – with role <code>ROLE_MECHANIC</code></li>
+ * </ul>
+ *
+ * Passwords are encoded using the provided {@link PasswordEncoder}.
+ *
+ */
 @Slf4j
 @Order(1)
 @Component
@@ -24,7 +38,14 @@ public class DataInitializer implements CommandLineRunner {
     this.passwordEncoder = passwordEncoder;
     this.userService = userService;
   }
-
+  /**
+   * Runs the data initialization logic at application startup.
+   * Checks if the users "admin" and "mechanic" exist; if not, it creates them
+   * with default credentials and stores them via {@link UserService}.
+   *
+   * @param args startup arguments passed by Spring Boot
+   * @throws Exception if any user creation fails
+   */
   @Override
   public void run(String... args) throws Exception {
     try {

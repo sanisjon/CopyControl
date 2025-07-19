@@ -35,9 +35,6 @@ public abstract class BaseDao<T> implements GenericDao<T> {
     this.type = type;
   }
 
-  /**
-   * {@inheritDoc}
-   */
   @Override
   public T find(Integer id) {
     Objects.requireNonNull(id);

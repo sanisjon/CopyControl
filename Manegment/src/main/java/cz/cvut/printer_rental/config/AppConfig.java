@@ -16,6 +16,7 @@ public class AppConfig {
      */
     @Bean
     public PasswordEncoder passwordEncoder(){return new BCryptPasswordEncoder();}
+
     @Bean
     public RestTemplate restTemplate() {
         return new RestTemplate();

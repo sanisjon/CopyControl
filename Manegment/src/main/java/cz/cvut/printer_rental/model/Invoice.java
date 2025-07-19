@@ -19,16 +19,12 @@ import java.util.List;
 @NoArgsConstructor
 @Table(name = "INVOICE")
 @NamedQueries({
-    // Najde všechny faktury pro konkrétního zákazníka
     @NamedQuery(name = "Invoice.findByCustomer", query = "SELECT i FROM Invoice i WHERE i.customer = :customer"),
 
-    // Najde všechny faktury pro konkrétní čtvrtletí
     @NamedQuery(name = "Invoice.findByQuarterYear", query = "SELECT i FROM Invoice i WHERE i.quarterYear = :quarterYear"),
 
-    // Najde všechny nezaplacené faktury
     @NamedQuery(name = "Invoice.findUnpaid", query = "SELECT i FROM Invoice i WHERE i.isPaid = false"),
 
-    // Najde všechny zaplacené faktury
     @NamedQuery(name = "Invoice.findPaid", query = "SELECT i FROM Invoice i WHERE i.isPaid = true"),
 
     @NamedQuery(name= "Invoice.findByInvoiceNumber", query = "SELECT i FROM Invoice i WHERE i.invoiceNumber = :invoiceNumber"),

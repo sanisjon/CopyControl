@@ -30,6 +30,15 @@ public class QuarterYearDao extends BaseDao<QuarterYear> {
 
   }
 
+  /**
+   * Finds a QuarterYear entity based on the specified year and its first month.
+   *
+   * @param year  the year to search for the QuarterYear.
+   * @param month the first month of the quarter to search for; must not be null.
+   * @return the QuarterYear entity matching the specified year and first month,
+   *         or null if no such entity is found.
+   * @throws NullPointerException if the given month is null.
+   */
   public QuarterYear findByYearAndFirstMonth(int year, Month month) {
     Objects.requireNonNull(month);
 

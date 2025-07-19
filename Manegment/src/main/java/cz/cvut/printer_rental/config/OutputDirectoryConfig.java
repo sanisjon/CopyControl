@@ -11,15 +11,19 @@ import java.nio.file.Paths;
 public class OutputDirectoryConfig {
     private final String outputDir;
 
-//    public OutputDirectoryConfig() {
-//        String env = System.getenv("OUTPUT_DIR");
-//        String sys = System.getProperty("output.dir");
-//
-//        this.outputDir = (env != null && !env.isEmpty()) ? env :
-//                (sys != null && !sys.isEmpty()) ? sys :
-//                        Paths.get(System.getProperty("user.dir"), "InvoiceOutput").toString();
-//    }
-
+    /**
+     * Initializes the output directory configuration.
+     * <p>
+     * This constructor determines the output directory based on the following priority:
+     * <ol>
+     *     <li>Environment variable <code>OUTPUT_DIR</code></li>
+     *     <li>System property <code>output.dir</code></li>
+     *     <li>Defaults to a folder named <code>InvoiceOutput</code> in the user's current working directory</li>
+     * </ol>
+     * If the resolved directory does not exist, it will attempt to create it.
+     *
+     * @throws RuntimeException if the output directory cannot be created
+     */
     public OutputDirectoryConfig() {
         String env = System.getenv("OUTPUT_DIR");
         String sys = System.getProperty("output.dir");
@@ -28,7 +32,6 @@ public class OutputDirectoryConfig {
                 (sys != null && !sys.isEmpty()) ? sys :
                         Paths.get(System.getProperty("user.dir"), "InvoiceOutput").toString();
 
-        // 🛠️ Zajistí vytvoření výstupní složky, pokud neexistuje
         try {
             Path path = Paths.get(outputDir);
             if (!Files.exists(path)) {

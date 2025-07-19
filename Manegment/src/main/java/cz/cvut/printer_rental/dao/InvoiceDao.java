@@ -28,6 +28,12 @@ public class InvoiceDao extends BaseDao<Invoice> {
         .getResultList();
   }
 
+  /**
+   * Retrieves the invoice with the highest invoice number from the database.
+   *
+   * @return the {@link Invoice} object with the highest invoice number, or {@code null}
+   *         if no invoices are found or in case of an error.
+   */
   public Invoice findInvoiceByHighestInvoiceNumber() {
     return em.createNamedQuery("Invoice.findHighestInvoice", Invoice.class).getSingleResult();
   }
@@ -80,6 +86,13 @@ public class InvoiceDao extends BaseDao<Invoice> {
         .getResultList();
   }
 
+  /**
+   * Finds the invoice with the highest invoice number for a given year.
+   *
+   * @param year the year for which the invoice with the highest number is to be retrieved.
+   * @return the {@link Invoice} object with the highest invoice number for the specified year,
+   *         or {@code null} if no invoices exist for the given year.
+   */
   public Invoice findInvoiceByHighestInvoiceNumberForYear(int year) {
     return em.createQuery(
                     "SELECT i FROM Invoice i WHERE i.quarterYear.currentYear = :year ORDER BY i.invoiceNumber DESC",

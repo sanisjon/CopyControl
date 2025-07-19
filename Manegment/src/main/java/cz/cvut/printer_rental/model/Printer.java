@@ -20,19 +20,15 @@ import java.util.stream.Collectors;
 @NoArgsConstructor
 
 @NamedQueries({
-        // Najde všechny tiskárny patřící konkrétnímu zákazníkovi
         @NamedQuery(name = "Printer.findByCustomer",
                 query = "SELECT p FROM Printer p WHERE p.customer = :customer"),
 
-        // Najde všechny tiskárny dle modelu
         @NamedQuery(name = "Printer.findByModel",
                 query = "SELECT p FROM Printer p WHERE p.PrinterModel = :model"),
 
-        // Najde všechny tiskárny dle značky
         @NamedQuery(name = "Printer.findByBrand",
                 query = "SELECT p FROM Printer p WHERE p.PrinterModel.brand = :brand"),
 
-        // Najde všechny volne tiskárny
         @NamedQuery(name = "Printer.findFree",
                 query = "SELECT p FROM Printer p WHERE p.customer IS NULL "),
         @NamedQuery(name = "Printer.findBySerialNumber",
@@ -125,8 +121,16 @@ public class Printer extends AbstractEntity {;
     }
 
 
-    /*
-    * Tato funkce nemění paramety podléhající bidirektiví vyzbě @Customer @Model*/
+
+    /**
+     * Copies the properties of the provided {@code Printer} object into this instance.
+     * This method ensures that all relevant fields, such as identification, price,
+     * copy counters, rent price, and toner levels, are copied from the specified
+     * {@code Printer} instance.
+     *
+     * @param printerToCopy the {@code Printer} object to copy properties from; must not be null
+     * @throws NullPointerException if the {@code printerToCopy} parameter is null
+     */
     public void copyFrom(Printer printerToCopy) {
         Objects.requireNonNull(printerToCopy);
 //        ID

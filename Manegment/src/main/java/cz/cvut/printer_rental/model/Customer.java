@@ -57,7 +57,6 @@ public class Customer extends AbstractEntity {
   @Column(name = "email", nullable = false)
   private String email;
 
-//  TODO predelat authentifikaci zakaznika na provoz z agenta dle phoneNu,ber
   @Embedded
   @Basic(optional = false)
   @Column(unique = true)
@@ -67,8 +66,15 @@ public class Customer extends AbstractEntity {
   @JsonIgnore
   private List<Printer> printers;
 
-  public void addPrinterToCustomer(Printer printer)
-  {
+  /**
+   * Adds a printer to the customer's list of printers. If the printer with the same ID already exists,
+   * an exception is thrown to prevent duplicate entries.
+   *
+   * @param printer the printer object to be associated with the customer. Must not be null.
+   * @throws NullPointerException if the printer is null.
+   * @throws AlreadyPresentException if the customer already has a printer with the same ID.
+   */
+  public void addPrinterToCustomer(Printer printer) {
     Objects.requireNonNull(printer, "Printer cannot be null");
     if (printers == null) {
       printers = new ArrayList<>();
@@ -82,6 +88,16 @@ public class Customer extends AbstractEntity {
     }
   }
 
+  /**
+   * Removes a specified printer from the customer's list of printers. Throws an exception if the printer
+   * is not associated with the customer or if the customer has no printers.
+   *
+   * @param printer the {@code Printer} instance to be removed from the customer's list of printers.
+   *                Must not be {@code null}.
+   * @throws NullPointerException if the provided {@code printer} is {@code null}.
+   * @throws NotAvailableException if the customer has no printers or if the specified printer
+   *         is not found in the customer's list of printers.
+   */
   public void removePrinterFromCustomer(Printer printer) {
     Objects.requireNonNull(printer, "Printer cannot be null");
     if (printers == null) {
@@ -103,6 +119,13 @@ public class Customer extends AbstractEntity {
     }
   }
 
+  /**
+   * Copies all properties from the specified {@code Customer} instance to the current instance.
+   *
+   * @param newCustomer the source {@code Customer} instance from which to copy properties.
+   *                    Must not be {@code null}.
+   * @throws NullPointerException if {@code newCustomer} is {@code null}.
+   */
   public void copyFrom(Customer newCustomer) {
     Objects.requireNonNull(newCustomer);
     this.companyName = newCustomer.getCompanyName();
@@ -115,6 +138,14 @@ public class Customer extends AbstractEntity {
     this.phoneNumber = newCustomer.getPhoneNumber();
   }
 
+  /**
+   * Retrieves the name of the entity based on available data.
+   * If both first name and last name are present, it returns the combination of first name and last name separated by a space.
+   * If only company name is present, it returns the company name.
+   * If none of these are available, it returns an empty string.
+   *
+   * @return A string representing the full name, company name, or an empty string if no data is available.
+   */
   public String getName(){
     return
     (firstName != null && lastName != null) ? firstName + " " + lastName : (companyName != null) ? companyName : "";
