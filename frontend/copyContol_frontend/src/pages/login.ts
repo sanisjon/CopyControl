@@ -6,6 +6,11 @@ import {protocol} from'../config.ts';
 import {host} from'../config.ts';
 import {port} from'../config.ts';
 
+/**
+ * Renders the login page with form inputs for username and password.
+ *
+ * @returns {string} HTML string of the login page.
+ */
 export function render(): string {
     return `
     <div class="login-page">
@@ -36,6 +41,14 @@ export function render(): string {
     `;
 }
 
+/**
+ * Initializes login form submission:
+ * - Submits login credentials to backend.
+ * - Redirects to home on success.
+ * - Displays error message on failure.
+ *
+ * @returns {Promise<void>}
+ */
 export async function initLoginForm(): Promise<void> {
     const form = document.getElementById("loginForm") as HTMLFormElement;
     const messageDiv = document.getElementById("message") as HTMLDivElement;

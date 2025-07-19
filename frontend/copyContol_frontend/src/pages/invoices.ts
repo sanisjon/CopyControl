@@ -9,7 +9,13 @@ import {fetchAllInvoices, setUpDownloadButton, setUpOpenInvoice, makeInvoiceRow}
 import reportIcon from '../assets/bug.svg';
 import printersIcon from '../assets/printers.svg';
 import type {Invoice} from "../utils/ClassDef.ts";
-export function render(){
+/**
+ * Renders the layout for the invoices page.
+ * Displays the navigation bar and section placeholders for the invoices table.
+ *
+ * @returns {string} HTML string representing the invoice view.
+ */
+export function render(): string{
     return `
     <header> 
         <div id="logo">
@@ -45,7 +51,15 @@ export function render(){
     <div id="table_info">No content found</div>
     `
 }
- export async function initInvoices(){
+/**
+ * Initializes the invoices view:
+ * - Fetches all invoices.
+ * - Renders grouped invoices by quarter year.
+ * - Sets up event listeners for download and open actions.
+ *
+ * @returns {Promise<void>}
+ */
+export async function initInvoices(): Promise<void>{
     try {
         const invoices = await fetchAllInvoices()
         if (invoices && invoices.length > 0)renderInvoicesByQuarterYear(invoices)
@@ -57,7 +71,11 @@ export function render(){
          await setUpOpenInvoice(event)
      });
  }
-
+/**
+ * Renders invoice groups in the DOM, grouped by quarter year.
+ *
+ * @param {Invoice[]} invoices - Array of invoice objects.
+ */
 function renderInvoicesByQuarterYear(invoices: Invoice[]) {
     if (invoices.length === 0) return;
 

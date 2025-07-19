@@ -9,6 +9,11 @@ import customerIcon from '../assets/customer.svg';
 import {resolveResponse} from "../utils/statusResolver.ts";
 // import {formatDate} from "./customer.ts";
 
+/**
+ * Renders the reports page layout including navigation and report section containers.
+ *
+ * @returns {string} HTML string for the reports page.
+ */
 export function render():string{
     return `
         <header>
@@ -50,7 +55,14 @@ export function render():string{
 `
 }
 
-export async function initReports(){
+/**
+ * Initializes the reports page:
+ * - Fetches and renders reports.
+ * - Sets up delete event listener for report items.
+ *
+ * @returns {Promise<void>}
+ */
+export async function initReports(): Promise<void>{
     await renderContent()
 document.addEventListener("click", async (event) => {
     const target = (event.target as HTMLElement).closest(".delete");
@@ -75,7 +87,12 @@ document.addEventListener("click", async (event) => {
 })
 
 }
-async function renderContent(){
+/**
+ * Fetches reports from the backend and renders them in the UI.
+ *
+ * @returns {Promise<void>}
+ */
+async function renderContent(): Promise<void>{
     try {
         const reports = await fetchReports();
         if (reports && reports?.length !== 0){
@@ -85,6 +102,12 @@ async function renderContent(){
         console.error(e)
     }
 }
+/**
+ * Sends a GET request to fetch report data from the backend.
+ *
+ * @returns {Promise<Report[] | null>} Array of reports or null if fetch fails.
+ * @throws Will throw an error if the response is not successful.
+ */
 async function fetchReports():Promise<Report[]|null> {
     const response = await fetch(`${API_BASE_URL}/report`, {
         method: 'GET',
@@ -99,6 +122,11 @@ async function fetchReports():Promise<Report[]|null> {
     return await response.json();
 }
 
+/**
+ * Renders a list of reports into the DOM as cards.
+ *
+ * @param {Report[]} reports - Array of report objects.
+ */
 function renderReports(reports: Report[]){
     if (reports.length === 0) return;
     const tableInfo = document.getElementById("table_info");
@@ -119,6 +147,13 @@ function renderReports(reports: Report[]){
     tableInfo.innerHTML = ''
 }
 
+/**
+ * Creates and returns a report card element for a given report.
+ * Renders differently based on whether it's a user report or a mail server report.
+ *
+ * @param {Report} report - The report object to render.
+ * @returns {HTMLElement | null} A DOM element representing the report, or null if invalid input.
+ */
 function makeReportCard(report: Report): HTMLElement | null {
     if(!report)return null
     const container = document.createElement('div');
@@ -171,6 +206,12 @@ function makeReportCard(report: Report): HTMLElement | null {
     return container;
 }
 
+/**
+ * Converts an ISO timestamp string to a human-readable format.
+ *
+ * @param {string | null} reportTime - The time string to format.
+ * @returns {string} Formatted date string or fallback message.
+ */
 function makeTimestamp(reportTime: string | null):string{
     if (!reportTime) {
         return  "Report time is not available.";

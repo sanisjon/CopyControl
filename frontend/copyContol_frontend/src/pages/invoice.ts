@@ -12,10 +12,23 @@ import {resolveResponse} from "../utils/statusResolver.ts";
 
 
 
+/**
+ * Retrieves a query parameter value from the current URL.
+ *
+ * @param {string} parametr - The name of the parameter to retrieve.
+ * @returns {string | null} The parameter value or null if not found.
+ */
 function getParamFromURL(parametr: string): string | null {
     const urlParams = new URLSearchParams(window.location.search);
     return urlParams.get(parametr);
 }
+/**
+ * Renders the invoice detail page based on the invoice ID from the URL.
+ * Displays invoice details, status, and action buttons for PDF download,
+ * calculation, closing, and sending.
+ *
+ * @returns {Promise<string>} HTML string with invoice content or error message.
+ */
 export async function render(): Promise<string>{
     const invoiceId = getParamFromURL('id');
     if(!invoiceId){
@@ -80,6 +93,15 @@ export async function render(): Promise<string>{
         <div id="table_info">No content found. Need to calculate invoice first.</div>
     `
 }
+/**
+ * Initializes the invoice page logic:
+ * - Fetches invoice and printer copy data.
+ * - Renders printer copy cards if available.
+ * - Enables/disables action buttons based on invoice state.
+ * - Sets up click event handlers for calculation, closing, sending, and download.
+ *
+ * @returns {Promise<void>}
+ */
 export async function initInvoice(): Promise<void>{
     const invoiceId = getParamFromURL('id');
     if (invoiceId == null)return
@@ -138,6 +160,13 @@ export async function initInvoice(): Promise<void>{
     });
 }
 
+/**
+ * Sends the invoice via mail through the backend API.
+ * Shows success or error alert based on response.
+ *
+ * @param {string} invoiceId - The ID of the invoice to send.
+ * @returns {Promise<void>}
+ */
 async function SendInvoice(invoiceId: string): Promise<void> {
     try {
         const response = await fetch(`${API_BASE_URL}/mail/${invoiceId}`, {
@@ -156,6 +185,13 @@ async function SendInvoice(invoiceId: string): Promise<void> {
     }
 }
 
+/**
+ * Calculates and closes the invoice, then resets printer counters via the backend.
+ *
+ * @param {string} invoiceId - The ID of the invoice to close.
+ * @returns {Promise<void>}
+ * @throws Will throw an error if the response is not OK.
+ */
 async function CloseInvoice(invoiceId : string):Promise<void>{
         await calculateInvoice(invoiceId)
         const response =  await fetch(`${API_BASE_URL}/facturations/close-and-reset-printers/${invoiceId}`,{
@@ -167,6 +203,13 @@ async function CloseInvoice(invoiceId : string):Promise<void>{
             throw Error;
         }
 }
+/**
+ * Sends a request to calculate the invoice based on printer data.
+ *
+ * @param {string} invoiceId - The ID of the invoice to calculate.
+ * @returns {Promise<void>}
+ * @throws Will throw an error if the response is not OK.
+ */
 async function calculateInvoice(invoiceId : string):Promise<void>{
     const response =  await fetch(`${API_BASE_URL}/facturations/calculate-printers/${invoiceId}`,{
         method: 'POST',
@@ -174,6 +217,12 @@ async function calculateInvoice(invoiceId : string):Promise<void>{
     })
     if (!response.ok) throw Error;
 }
+/**
+ * Fetches invoice details by ID from the backend API.
+ *
+ * @param {string} invoiceId - The ID of the invoice to fetch.
+ * @returns {Promise<Invoice | null>} The invoice object, or null if not found.
+ */
 async function fetchInvoiceByID(invoiceId : string) : Promise<Invoice|null>{
     const response = await fetch(`${API_BASE_URL}/invoices/${invoiceId}`, {
         method: 'GET',
@@ -183,6 +232,13 @@ async function fetchInvoiceByID(invoiceId : string) : Promise<Invoice|null>{
     if (!response.ok) return null;
     return await response.json();
 }
+/**
+ * Fetches all printer state copies linked to a specific invoice.
+ *
+ * @param {string} invoiceId - The ID of the invoice.
+ * @returns {Promise<PrinterStateDTO[] | null>} Array of printer copies or throws an error.
+ * @throws Will throw if the fetch response is not OK.
+ */
 async function fetchPrinterStateCopyByInvoiceId(invoiceId:string):Promise<PrinterStateDTO[]|null>{
         const response = await fetch(`${API_BASE_URL}/invoices/copies/${invoiceId}`,{
             method: 'GET',
@@ -195,6 +251,11 @@ async function fetchPrinterStateCopyByInvoiceId(invoiceId:string):Promise<Printe
 }
 
 // Table Rende
+/**
+ * Renders all printer state cards into the DOM from a given printer data array.
+ *
+ * @param {PrinterStateDTO[]} printers - Array of printer state objects.
+ */
 function renderPrintersCopies(printers: PrinterStateDTO[]) {
     if (printers.length === 0) return;
     const tableInfo = document.getElementById("table_info");
@@ -213,8 +274,12 @@ function renderPrintersCopies(printers: PrinterStateDTO[]) {
 
     tableInfo.innerHTML = ''
 }
-
-
+/**
+ * Creates a visual card element with printer information and a summary of calculated costs.
+ *
+ * @param {PrinterStateDTO} copy - The printer state object.
+ * @returns {HTMLElement} A DOM element representing the printer's data.
+ */
 function makePrinterCopyCard(copy: PrinterStateDTO): HTMLElement{
     const container = document.createElement('div');
     container.className = 'printer_card';

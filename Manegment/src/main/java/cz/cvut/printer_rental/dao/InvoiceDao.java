@@ -32,6 +32,11 @@ public class InvoiceDao extends BaseDao<Invoice> {
     return em.createNamedQuery("Invoice.findHighestInvoice", Invoice.class).getSingleResult();
   }
 
+  /**
+   *
+   * @param invoiceNumber a
+   * @return an invoice for given invoiceNumber, or null.
+   */
   public Invoice findByInvoiceNumber(Integer invoiceNumber) {
     return em.createNamedQuery("Invoice.findByInvoiceNumber", Invoice.class)
             .setParameter("invoiceNumber",invoiceNumber)

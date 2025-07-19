@@ -9,6 +9,13 @@ import invoicingIcon from '../assets/invoicing.svg';
 import report from '../assets/bug.svg';
 import {API_BASE_URL, host, port, protocol} from "../config.ts";
 
+/**
+ * Renders the homepage layout for a logged-in user.
+ * Includes a header with username and logout button, and a main grid
+ * with navigation icons linking to different sections.
+ *
+ * @returns {string} HTML string representing the user homepage.
+ */
 export function render(): string {
     return`<header>
           <div id="username">Username</div>
@@ -44,6 +51,12 @@ export function render(): string {
       `;
 }
 
+/**
+ * Fetches the currently logged-in user's details from the API.
+ * Redirects to the login page if the user is unauthorized.
+ *
+ * @returns {Promise<string | null>} The username, or null if unauthenticated or on error.
+ */
 async function fetchUsername(): Promise<string | null> {
         try {
             const response = await fetch(`${API_BASE_URL}/user/details`, {
@@ -67,6 +80,12 @@ async function fetchUsername(): Promise<string | null> {
         }
     }
 
+/**
+ * Initializes the user homepage by fetching the username and setting it in the DOM.
+ * Also sets up the logout button event listener.
+ *
+ * @returns {Promise<void>}
+ */
 export async function initUserHome(): Promise<void> {
         const usernameElement = document.getElementById('username');
         const logout = document.getElementById('logout-btn') as HTMLElement;
@@ -87,6 +106,10 @@ export async function initUserHome(): Promise<void> {
 
 
 
+/**
+ * Logs out the current user by sending a POST request to the logout endpoint.
+ * Redirects to the login page on success.
+ */
 async function LogOut(){
     try {
         await fetch(`${protocol}://${host}:${port}/logout`,{

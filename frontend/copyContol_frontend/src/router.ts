@@ -8,11 +8,19 @@ import{render as renderInvoicing, initInvoices} from './pages/invoices.ts'
 import {render as renderPrinters, initPrinters} from "./pages/printers.ts"
 import {API_BASE_URL} from "./config.ts";
 
+/**
+ * Interface representing a single route configuration.
+ * Each route must have a `render` method and may include an optional `init` function.
+ */
 interface Route {
     render: () => Promise<string> | string
     init?: () => void;
 }
 
+/**
+ * Application route definitions.
+ * Maps each path to its corresponding render and initialization logic.
+ */
 const routes: Record<string, Route> = {
     '/': {
         render: renderHome,
@@ -51,7 +59,16 @@ const routes: Record<string, Route> = {
     }
 };
 
-export async function router() {
+/**
+ * Main router function that handles rendering views and initializing their logic.
+ * - Matches the current path to the defined routes.
+ * - Calls the corresponding `render` function.
+ * - Executes the optional `init` function if available.
+ * - Verifies login status for non-login routes.
+ *
+ * @returns {Promise<void>}
+ */
+export async function router(): Promise<void> {
     const app = document.getElementById('app');
     const path = window.location.pathname;
     let route = routes[path];
@@ -78,9 +95,20 @@ export async function router() {
 
 
 
+/**
+ * Fallback render function for undefined routes.
+ *
+ * @returns {string} HTML string representing a 404 page.
+ */
 function notFound(): string {
     return `<h1>404 - Stránka nenalezena</h1>`;
 }
+/**
+ * Checks whether the current user is authenticated.
+ * If the request to `/user/details` returns 401, the user is redirected to the login page.
+ *
+ * @returns {Promise<void>}
+ */
 async function isLogin(): Promise<void> {
     try {
         const response = await fetch(`${API_BASE_URL}/user/details`, {

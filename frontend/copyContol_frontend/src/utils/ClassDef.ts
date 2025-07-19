@@ -6,14 +6,14 @@ interface Address {
 }
 
 interface PhoneNumber {
-    countryCode: number; // Číslo (např. 420)
-    phoneNumber: number; // Číslo (např. 111222330)
+    countryCode: number;
+    phoneNumber: number;
 }
 
 export interface Customer {
     id: number;
     companyName: string;
-    firstName: string | null; // Prázdné hodnoty jsou reprezentovány jako null
+    firstName: string | null;
     lastName: string | null;
     address: Address;
     email: string;

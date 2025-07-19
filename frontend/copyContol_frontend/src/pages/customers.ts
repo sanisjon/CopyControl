@@ -12,6 +12,12 @@ import {CreateCustomerForm, UpdateCustomerForm} from "../utils/form.ts";
 import type {Customer}from '../utils/ClassDef.ts';
 
 // EXPORT
+/**
+ * Renders the main customer management page layout including header, navigation,
+ * add customer button, and customer table structure.
+ *
+ * @returns {string} HTML string representing the customer UI layout.
+ */
 export function render(): string{
     return `
     <div id="form_container" class="overlay hidden"></div>
@@ -74,6 +80,12 @@ export function render(): string{
     </main>`
 }
 
+/**
+ * Initializes the customer view by loading customer data, setting up the
+ * "Add customer" form handler, and delegating click events for update and delete actions.
+ *
+ * @returns {Promise<void>}
+ */
 export async function initCustomers(): Promise<void> {
     const formContainer = document.getElementById("form_container") as HTMLDivElement;
     const addButton = document.getElementById("add_button");
@@ -129,18 +141,32 @@ export async function initCustomers(): Promise<void> {
 }
 
 
-
-
+/**
+ * Makes an HTML element visible by removing the 'hidden' class and adding 'visible'.
+ *
+ * @param {HTMLElement} element - The element to show.
+ */
 function showElement(element: HTMLElement) {
     element.classList.remove('hidden');
     element.classList.add('visible');
 }
+/**
+ * Hides an HTML element by adding 'hidden', removing 'visible', and clearing its content.
+ *
+ * @param {HTMLElement} element - The element to hide.
+ */
 function closeElement(element: HTMLElement) {
     element.classList.add('hidden');
     element.classList.remove('visible');
     element.innerHTML = '';
 }
 
+/**
+ * Converts form input data to a JSON object. Handles nested keys (e.g. "phoneNumber.countryCode").
+ *
+ * @param {HTMLFormElement} form - The form element to convert.
+ * @returns {Record<string, any>} The resulting JSON object.
+ */
 function FormToJSON(form: HTMLFormElement): Record<string, any> {
     const formData = new FormData(form);
     const jsonObject: Record<string, any> = {};
@@ -162,6 +188,11 @@ function FormToJSON(form: HTMLFormElement): Record<string, any> {
 }
 
 
+/**
+ * Fetches the list of all customers from the backend API.
+ *
+ * @returns {Promise<Customer[] | null>} Array of customers or null on failure.
+ */
 async function fetchCustomers(): Promise<Customer[] | null> {
         const response = await fetch(`${API_BASE_URL}/customers`,{
             method: 'GET',
@@ -172,6 +203,12 @@ async function fetchCustomers(): Promise<Customer[] | null> {
         if (!response.ok) throw new Error("Fetch failed");
         return await response.json();
 }
+/**
+ * Fetches a single customer by ID from the backend API.
+ *
+ * @param {string} id - The ID of the customer to retrieve.
+ * @returns {Promise<Customer | null>} The customer object or null if not found or error.
+ */
 export async function fetchCustomerByID(id: string): Promise<Customer | null> {
     try {
         const response = await fetch(`${API_BASE_URL}/customers/${id}`,{
@@ -187,6 +224,13 @@ export async function fetchCustomerByID(id: string): Promise<Customer | null> {
     }
 }
 
+/**
+ * Validates form data fields using predefined regular expressions.
+ * Aborts on first validation failure.
+ *
+ * @param {FormData} formData - Form data to validate.
+ * @returns {boolean} True if all fields pass validation; false otherwise.
+ */
 function validateForm(formData: FormData): boolean {
     const regExMap: Record<string, RegExp> = {
         email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
@@ -207,6 +251,15 @@ function validateForm(formData: FormData): boolean {
 
     return true; // vše prošlo
 }
+/**
+ * Validates a single form field against a regular expression.
+ * Alerts the user if validation fails.
+ *
+ * @param {string} value - The value to validate.
+ * @param {RegExp} regex - The regular expression to test against.
+ * @param {string} fieldName - The name of the field for error messaging.
+ * @returns {boolean} True if the value is valid; false otherwise.
+ */
 function validateField(value: string, regex: RegExp, fieldName: string): boolean {
     if (!regex.test(value)) {
         alert(`Neplatný formát pro pole "${fieldName}".`);
@@ -215,6 +268,13 @@ function validateField(value: string, regex: RegExp, fieldName: string): boolean
     return true;
 }
 
+/**
+ * Sends a DELETE request to the backend to remove a customer by ID.
+ * Reloads the page upon success.
+ *
+ * @param {string} id - The ID of the customer to delete.
+ * @returns {Promise<void>}
+ */
 async function deleteCustomer(id: string): Promise<void> {
     const response = await fetch(`${API_BASE_URL}/customers/${id}`, {
         method: 'DELETE',
@@ -234,6 +294,13 @@ async function deleteCustomer(id: string): Promise<void> {
     window.location.reload();
 
 }
+/**
+ * Configures event handlers for the customer form submission and closing.
+ * Handles form validation and sends data to the backend via POST or PUT.
+ *
+ * @param {'create' | 'update'} type - The operation type.
+ * @param {string} id - The customer ID (used for update).
+ */
 function setupFormHandlers(type: 'create' | 'update', id:string) {
     const formContainer = document.getElementById("form_container") as HTMLElement;
     const form = document.getElementById("customerForm") as HTMLFormElement;
@@ -295,6 +362,12 @@ function setupFormHandlers(type: 'create' | 'update', id:string) {
     showElement(formContainer);
 }
 
+/**
+ * Renders a list of customers into the table body.
+ * Shows a warning if no customers are present.
+ *
+ * @param {Customer[]} customers - The list of customers to render.
+ */
 function renderCustomerTable(customers: Customer[]): void {
     const tbody = document.getElementById("table_body");
     const tableInfo = document.getElementById("table_info");
@@ -316,6 +389,12 @@ function renderCustomerTable(customers: Customer[]): void {
 
     tbody.innerHTML = customers.map(makeCustomerRow).join("");
 }
+/**
+ * Generates a table row HTML string for a single customer entry.
+ *
+ * @param {Customer} customer - The customer data to render.
+ * @returns {string} HTML string for the customer's table row.
+ */
 function makeCustomerRow(customer: Customer): string {
     return `
                 <tr data-id="${customer.id}">

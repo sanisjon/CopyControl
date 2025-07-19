@@ -1,6 +1,10 @@
-// FRORMS
 import type {Customer}from '../utils/ClassDef.ts'
-
+/**
+ * Generates an HTML form as a string for creating a new customer.
+ * The form includes inputs for company details, contact information, and address.
+ *
+ * @returns {string} A string of HTML markup representing the new customer form.
+ */
 export function CreateCustomerForm():string {return`
    <h1>Create New Customer</h1>
     <form id="customerForm">
@@ -66,7 +70,14 @@ export function CreateCustomerForm():string {return`
     </form>
     `
 }
-export function UpdateCustomerForm(customer: Customer) {
+/**
+ * Generates an HTML form as a string for updating an existing customer.
+ * The form fields are pre-filled with the data from the provided `Customer` object.
+ *
+ * @param {Customer} customer - The customer data used to populate the form.
+ * @returns {string} A string of HTML markup representing the update customer form.
+ */
+export function UpdateCustomerForm(customer: Customer): string {
     return `
    <h1>Update Customer</h1>
     <form id="customerForm">

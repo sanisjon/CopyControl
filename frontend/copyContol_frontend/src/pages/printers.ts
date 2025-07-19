@@ -7,6 +7,12 @@ import invoicingIcon from "../assets/invoicing.svg";
 import reportIco from "../assets/bug.svg";
 import {fetchAllPrinters, renderPrinters} from "./customer.ts";
 
+/**
+ * Renders the printers page with a navigation header and placeholders
+ * for printers data.
+ *
+ * @returns {string} HTML string representing the printers view.
+ */
 export function render():string{
     return `
         <header>
@@ -46,6 +52,13 @@ export function render():string{
 `
 }
 
+/**
+ * Initializes the printers view:
+ * - Fetches all printer data.
+ * - Renders printers in the DOM if data exists.
+ *
+ * @returns {Promise<void>}
+ */
 export async function initPrinters(){
         try {
             const printers = await  fetchAllPrinters()
