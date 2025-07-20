@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import java.math.BigDecimal;
+
 @EqualsAndHashCode(callSuper = true)
 @Entity
 @Data
@@ -49,15 +51,15 @@ public class PrinterStateCopy extends AbstractEntity {
     private double colorPricePerCopy; // Cena za barevnou kopii při odečtu
 
     @Column(nullable = false)
-    private double totalPrice; // Cena za barevnou kopii při odečtu
+    private BigDecimal totalPrice; // Cena za barevnou kopii při odečtu
 
     public PrinterStateCopy() {
     }
 
     private void calculateTotalPrice() {
-        this.totalPrice = rentPrice*3
+        this.totalPrice = BigDecimal.valueOf(rentPrice*3
                 + (currentNumOfBWCopy-numOfBWCopy)*bwPricePerCopy
-                + (currentNumOfColorCopy-numOfColorCopy)*colorPricePerCopy;
+                + (currentNumOfColorCopy-numOfColorCopy)*colorPricePerCopy);
     }
 }
 

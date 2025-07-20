@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -52,6 +53,15 @@ public class FacturationService {
     this.invoiceNumberGenerator = invoiceNumberGenerator;
     this.pdfGenerator = pdfGenerator;
   }
+  /**
+   * Calculates and updates the state of a given invoice by processing related printers and service records.
+   * This method retrieves the existing invoice, validates it, removes old printer state copies, calculates
+   * new ones for the associated customer's printers, and updates the invoice's total price and creation date.
+   *
+   * @param invoiceId the ID of the invoice to be calculated
+   * @throws IllegalAccessException if the invoice is not marked as actual
+   * @throws NullPointerException if the invoice or customer associated with the given ID cannot be found
+   */
   @Transactional
   public void calculateInvoicePrinters(Integer invoiceId) throws IllegalAccessException {
     try {
@@ -73,7 +83,8 @@ public class FacturationService {
       Objects.requireNonNull(customer);
       List<Printer> customersPrinters = customer.getPrinters();
       if (customersPrinters == null) {
-        invoice.setTotalPrice(0);
+        logger.warn("Customer {} has no printers", customer.getId());
+        invoice.setTotalPrice(BigDecimal.ZERO);
         invoice.setDateOfCreation(LocalDateTime.now());
         invoiceDao.update(invoice);
         return;
@@ -86,18 +97,25 @@ public class FacturationService {
 
       // Save PrinterStetsCopies and set
       printerStateCopies.forEach(printerStateCopyDao::persist);
-      // invoice.setPrinterStateCopies(printerStateCopies);
       invoice.setPrinterStateCopies(new ArrayList<>(printerStateCopies));
-
-      double sum = printerStateCopies.stream()
-          .mapToDouble(PrinterStateCopy::getTotalPrice) // Získání totalPrice pro každou tiskárnu
-          .sum(); // Součet všech cen z printerStateCopies
+//      ADD total price of copy
+      BigDecimal sum = printerStateCopies.stream()
+          .map(PrinterStateCopy::getTotalPrice)
+          .reduce(BigDecimal.ZERO, BigDecimal::add);
 
       try {
-        sum += serviceRecordDao.findByInvoice(invoice).stream()
+      /*  sum += BigDecimal.valueOf(serviceRecordDao.findByInvoice(invoice).stream()
             .peek(serviceRecordService::calculateTotalPrice)
             .mapToDouble(ServiceRecord::getTotalPrice)
-            .sum();
+            .sum());
+      */
+        serviceRecordDao.findByInvoice(invoice).forEach(serviceRecordService::calculateTotalPrice);
+        sum.add( BigDecimal.valueOf(
+                serviceRecordDao.findByInvoice(invoice).stream()
+                        .mapToDouble(ServiceRecord::getTotalPrice)
+                        .sum()
+        ));
+
       } catch (Exception e) {
         logger.warn("No Service Record in invoice {} for customer {}", invoice.getId(), invoice.getCustomer().getId());
       }
@@ -105,18 +123,28 @@ public class FacturationService {
       invoice.setTotalPrice(sum);
       invoice.setDateOfCreation(LocalDateTime.now());
       invoiceDao.update(invoice);
+      System.out.println(invoice.toString());
     } catch (Exception e) {
       logger.error(e.getMessage());
       throw e;
     }
   }
 
-  /* CLOSE INVOICE
-     SET INVOICE NUMBER
-     GENERATE NEW INVOICE AND SET TO CUSTOMER
-     ESTABLISH PRINTERS COUNTS TOTAL = CURRENT
-     This function close Invoice at current state Set new Invoice to preview
-     customer and establish his Printers
+  /**
+   * Closes the current invoice by marking it as inactive, setting its invoice number,
+   * and updating its creation date. Subsequently, a new invoice is generated for the
+   * associated customer, updated with the next quarter year, and persisted in the system.
+   * The method also establishes printer counts for the customer's printers and generates
+   * a PDF for the closed invoice.
+   *
+   * @param invoiceId the unique identifier of the invoice to be closed
+   *                  and used as a reference for generating the new invoice
+   *   CLOSE INVOICE
+   *  SET INVOICE NUMBER
+   *  GENERATE NEW INVOICE AND SET TO CUSTOMER
+   *  ESTABLISH PRINTERS COUNTS TOTAL = CURRENT
+   *  This function close Invoice at current state Set new Invoice to preview
+   *  customer and establish his Printers
    */
   @Transactional
   public void closeInvoiceResetPrintersGeneratePDF(Integer invoiceId) {

@@ -2,6 +2,7 @@ package cz.cvut.printer_rental.dto.request;
 
 import cz.cvut.printer_rental.model.Invoice;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public record InvoiceDTO(
@@ -10,7 +11,7 @@ public record InvoiceDTO(
         Integer invoiceNumber,
         LocalDateTime dateOfCreation,
         Boolean isPaid,
-        double totalPrice,
+        BigDecimal totalPrice,
         String quarterYear,
         String customer,
         boolean sent

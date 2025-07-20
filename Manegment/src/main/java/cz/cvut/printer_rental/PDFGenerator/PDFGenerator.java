@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.io.*;
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.text.*;
 import java.time.format.DateTimeFormatter;
@@ -32,7 +33,7 @@ public class PDFGenerator {
     @Autowired
     public PDFGenerator(OutputDirectoryConfig outputDirectoryConfig) {
         this.outputDirectoryConfig = outputDirectoryConfig;
-        this.OUTPUT_DIR = outputDirectoryConfig.getOutputDir(); // už je k dispozici
+        this.OUTPUT_DIR = outputDirectoryConfig.getOutputDir();
     }
 
     /**
@@ -160,8 +161,9 @@ public class PDFGenerator {
             valueMap.put("<--orderDescription-->", "Pronájem tiskáren");
 //            PRICE
             valueMap.put("<--CenaBezDPH-->", df.format(invoice.getTotalPrice())+",-");
-            valueMap.put("<--DPH-->", df.format(invoice.getTotalPrice()*0.21)+",-");
-            valueMap.put("<--CenaCelkem-->", df.format(invoice.getTotalPrice()+(invoice.getTotalPrice()*0.21))+",-");
+            valueMap.put("<--DPH-->", df.format(invoice.getTotalPrice().multiply( BigDecimal.valueOf(0.21)))+",-");
+            valueMap.put("<--CenaCelkem-->", df.format(invoice.getTotalPrice().add(invoice.getTotalPrice().multiply(BigDecimal.valueOf(0.21))))
+                    +",-");
         }catch (Exception e) {
             e.printStackTrace();
         }

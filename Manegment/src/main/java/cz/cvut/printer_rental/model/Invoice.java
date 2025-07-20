@@ -61,7 +61,7 @@ public class Invoice extends AbstractEntity {
   private Boolean isPaid = false;
 
   @Column
-  private double totalPrice;
+  private BigDecimal totalPrice;
 
   @OneToMany
   private List<PrinterStateCopy> printerStateCopies;
@@ -74,7 +74,7 @@ public class Invoice extends AbstractEntity {
     this.customer = customer;
     this.dateOfCreation = LocalDateTime.now();
     this.isPaid = false;
-    this.totalPrice = 0.0;
+    this.totalPrice = BigDecimal.ZERO;
     this.printerStateCopies = new ArrayList<>();
     this.actual = true;
   }
