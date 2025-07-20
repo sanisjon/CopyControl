@@ -27,31 +27,31 @@ public class PrinterStateCopy extends AbstractEntity {
     }
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "printer_id", nullable = false)
-    private Printer printer; // Tiskárna, která má tento stav
+    private Printer printer;
 
     @Column(nullable = false)
-    private int numOfBWCopy; // Počet černobílých kopií při odečtu
+    private int numOfBWCopy;
 
     @Column(nullable = false)
-    private int currentNumOfBWCopy; // Aktuální počet černobílých kopií při odečtu
+    private int currentNumOfBWCopy;
 
     @Column(nullable = false)
-    private int numOfColorCopy; // Počet barevných kopií při odečtu
+    private int numOfColorCopy;
 
     @Column(nullable = false)
-    private int currentNumOfColorCopy; // Aktuální počet barevných kopií při odečtu
+    private int currentNumOfColorCopy;
 
     @Column(nullable = false)
-    private double rentPrice; // Cenu za pronájem při odečtu
+    private double rentPrice;
 
     @Column(nullable = false)
-    private double bwPricePerCopy; // Cena za černobílou kopii při odečtu
+    private double bwPricePerCopy;
 
     @Column(nullable = false)
-    private double colorPricePerCopy; // Cena za barevnou kopii při odečtu
+    private double colorPricePerCopy;
 
     @Column(nullable = false)
-    private BigDecimal totalPrice; // Cena za barevnou kopii při odečtu
+    private BigDecimal totalPrice;
 
     public PrinterStateCopy() {
     }

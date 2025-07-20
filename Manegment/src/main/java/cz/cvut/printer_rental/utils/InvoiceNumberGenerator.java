@@ -20,23 +20,14 @@ public class InvoiceNumberGenerator {
 
 
 
-    /*public Integer generateInvoiceNumber(Invoice invoice) {
-        Optional<Invoice> lastInvoice = invoiceService.findInvoiceWithHighestInvoiceNumber();
-        // Case Invoice withs SerialNumber exist
-        // need for validate that the last invoice is not in different year
-        if(lastInvoice.isPresent()){
-            if (lastInvoice.get().getQuarterYear().getCurrentYear() == invoice.getQuarterYear().getCurrentYear()) {
-                return lastInvoice.get().getInvoiceNumber()+1;
-            }else{
-                return ((invoice.getQuarterYear().getCurrentYear()-2000)*10000)+1;
-            }
-        // Case NO Invoice has any number
-        }else{
-            int year = invoice.getQuarterYear().getCurrentYear() - 2000;
-            int serialNumberOfInvoice = 1;
-            return (year*10000)+serialNumberOfInvoice;
-        }
-    }*/
+    /**
+     * Generates the next invoice number for the provided invoice. If there are existing invoices for the
+     * specified year, the next invoice number is incremented from the highest existing invoice number.
+     * If no invoices exist for the year, it generates the first invoice number for that year.
+     *
+     * @param invoice the {@code Invoice} object for which the invoice number is to be generated
+     * @return the generated invoice number as an {@code Integer}
+     */
     public Integer generateInvoiceNumber(Invoice invoice) {
         int currentYear = invoice.getQuarterYear().getCurrentYear();
 

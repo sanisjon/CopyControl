@@ -34,24 +34,19 @@ public class PrinterServiceFacade {
     this.repairItemService = repairItemService;
   }
 
-  // {
-  // "printerID": "printerId",
-  // "description": "description",
-  // "workPrice": "workPrice",
-  // "items": [
-  // {
-  // "sparePartId": "id1",
-  // "amount": "amount1",
-  // "price": "price1"
-  // },
-  // {
-  // "sparePartId": "id2",
-  // "amount": "amount2",
-  // "price": "price2"
-  // }
-  // ]
-  // }
 
+  /**
+   * Creates a repairment for a specific printer and associates it with the current
+   * service record. If the printer does not have an existing valid service record
+   * for the current time period, a new service record is created. The repairment,
+   * along with the associated repair items, is added to the service record,
+   * and the total price of the service record is recalculated.
+   *
+   * @param printerId   the unique identifier of the printer requiring repair
+   * @param description a description of the repair work to be conducted
+   * @param workPrice   the cost of the labor required for the repair
+   * @param repairItems a list of repair items to be included in the repair
+   */
   public void createRepairmentForPrinter(Integer printerId, String description, int workPrice,
       List<RepairItem> repairItems) {
     try {

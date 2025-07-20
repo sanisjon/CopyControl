@@ -32,6 +32,15 @@ public class InvoicePDFService  {
         FILE_DIR = outputDirectoryConfig.getOutputDir();
     }
 
+    /**
+     * Retrieves the PDF file associated with the given invoice ID.
+     *
+     * @param invoiceId the ID of the invoice for which the PDF file is to be retrieved
+     * @return the PDF file corresponding to the given invoice ID
+     * @throws InvalidInvoiceException if the invoice has no associated invoice number
+     * @throws FileNotFoundException if the PDF file does not exist or is not a valid PDF file
+     * @throws Exception if any other unexpected error occurs
+     */
     public File getInvoicePdfFileByInvoiceID(Integer invoiceId) throws Exception{
         Invoice invoice = invoiceService.findById(invoiceId);
         if(invoice.getInvoiceNumber() == null) {

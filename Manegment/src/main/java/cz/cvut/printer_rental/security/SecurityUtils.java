@@ -7,9 +7,9 @@ import org.springframework.security.core.context.SecurityContextHolder;
 public class SecurityUtils {
 
     /**
-     * Gets the currently authenticated user.
+     * Retrieves the currently authenticated user from the security context.
      *
-     * @return Current user
+     * @return the currently authenticated {@link User} if available; otherwise, {@code null}.
      */
     public static User getCurrentUser() {
         final UserDetails ud = getCurrentUserDetails();
@@ -17,9 +17,14 @@ public class SecurityUtils {
     }
 
     /**
-     * Gets details of the currently authenticated user.
+     * Retrieves the details of the currently authenticated user.
+     * <p>
+     * This method fetches the {@link UserDetails} object from the security context.
+     * If no authentication is present or the principal is not an instance of {@code UserDetails},
+     * it returns {@code null}.
      *
-     * @return Currently authenticated user details or null, if no one is currently authenticated
+     * @return the {@link UserDetails} of the currently authenticated user, or {@code null}
+     *         if no valid authentication is found in the security context.
      */
     public static UserDetails getCurrentUserDetails() {
         final SecurityContext context = SecurityContextHolder.getContext();
@@ -31,9 +36,9 @@ public class SecurityUtils {
     }
 
     /**
-     * Checks whether the current authentication token represents an anonymous user.
+     * Determines whether the current user is authenticated anonymously.
      *
-     * @return Whether current authentication is anonymous
+     * @return {@code true} if there is no current authenticated user; {@code false} otherwise.
      */
     public static boolean isAuthenticatedAnonymously() {
         return getCurrentUserDetails() == null;

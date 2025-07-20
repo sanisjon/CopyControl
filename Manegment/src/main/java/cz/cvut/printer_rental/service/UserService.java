@@ -31,12 +31,24 @@ public class UserService extends AbstractCrudService<User> {
     this.passwordEncoder = passwordEncoder;
   }
 
+  /**
+   * Provides the DAO object used for accessing and performing operations related to the User entity.
+   *
+   * @return the DAO instance for User entities.
+   */
   @Override
   @Transactional
   protected BaseDao<User> selfDao() {
     return userDao;
   }
 
+  /**
+   * Saves the given User entity to the database after performing validations.
+   *
+   * @param entity the User entity to be saved. Must not be null and should not contain duplicate properties.
+   * @throws DuplicatePropertyException if a duplicate property is detected in the User entity.
+   * @throws Exception if an unexpected error occurs during the save operation.
+   */
   @Override
   public void save(User entity) {
     try {
@@ -51,6 +63,13 @@ public class UserService extends AbstractCrudService<User> {
     }
   }
 
+  /**
+   * Retrieves a User entity by its unique identifier.
+   *
+   * @param id the unique identifier of the User entity to be retrieved.
+   * @return the User entity if found, or {@code null} if an exception occurs
+   *         or if no entity is found with the specified identifier.
+   */
   @Override
   @Transactional
   public User findById(Integer id) {
@@ -62,6 +81,11 @@ public class UserService extends AbstractCrudService<User> {
     }
   }
 
+  /**
+   * Retrieves all the User entities from the database.
+   *
+   * @return a list of all User entities, or {@code null} if an exception occurs during retrieval.
+   */
   @Override
   @Transactional
   public List<User> findAll() {
@@ -73,6 +97,16 @@ public class UserService extends AbstractCrudService<User> {
     }
   }
 
+  /**
+   * Updates the specified User entity in the database. This method checks for
+   * duplicate properties before updating the entity. If duplicates are found,
+   * a DuplicatePropertyException is thrown. In case of any other issue, an
+   * EntityNotFoundException is thrown.
+   *
+   * @param entity the User entity to be updated
+   * @throws DuplicatePropertyException if duplicate properties are detected
+   * @throws EntityNotFoundException if the entity cannot be found or another issue occurs
+   */
   @Override
   @Transactional
   public void update(User entity) {
@@ -88,6 +122,15 @@ public class UserService extends AbstractCrudService<User> {
     }
   }
 
+  /**
+   * Deletes a given {@code User} entity. Attempts to remove the entity
+   * using the base class delete method and handles any exceptions that occur
+   * during the deletion process by logging the error and throwing an
+   * {@code EntityNotFoundException}.
+   *
+   * @param entity the {@code User} entity to be deleted. Must not be null.
+   * @throws EntityNotFoundException if an error occurs during deletion and the entity cannot be found.
+   */
   @Override
   @Transactional
   public void delete(User entity) {
@@ -99,6 +142,13 @@ public class UserService extends AbstractCrudService<User> {
     }
   }
 
+  /**
+   * Retrieves the current authenticated user from the security context.
+   * This method operates in a read-only transactional context.
+   *
+   * @return the current {@code User} if available; {@code null} if an error occurs
+   *         or no authenticated user is found.
+   */
   @Transactional(readOnly = true)
   public User getCurentUser() {
     try {
@@ -111,10 +161,10 @@ public class UserService extends AbstractCrudService<User> {
 
   /**
    * Finds a user by their username.
-   * 
-   * @param username the username to search for
-   * @return an Optional containing the user if found, or an empty Optional
-   *         otherwise
+   *
+   * @param username the username of the user to be retrieved; must not be null.
+   * @return the {@code User} object associated with the given username, or {@code null} if no user is found
+   *         or an error occurs during the process.
    */
   @Transactional
   public User findByUsername(String username) {
@@ -133,10 +183,10 @@ public class UserService extends AbstractCrudService<User> {
   }
 
   /**
-   * Finds a user by their email.
-   * 
-   * @param email the email to search for
-   * @return the user if found, or null otherwise
+   * Finds and retrieves a user based on the specified email address.
+   *
+   * @param email the email address used to find the user; must not be null
+   * @return the {@link User} associated with the provided email address, or {@code null} if no user is found
    */
   @Transactional
   public User findByEmail(String email) {
@@ -151,6 +201,15 @@ public class UserService extends AbstractCrudService<User> {
     return null;
   }
 
+  /**
+   * Changes the role of a user identified by their user ID.
+   *
+   * @param userID the unique identifier of the user whose role is to be changed; must not be null
+   * @param role the new role to assign to the user; must not be null
+   * @throws NullPointerException if {@code userID} or {@code role} is null
+   * @throws EntityNotFoundException if the user with the given {@code userID} does not exist
+   * @throws RuntimeException if an unexpected error occurs during the role update process
+   */
   @Transactional
   public void changeRole(Integer userID, String role) {
     Objects.requireNonNull(userID);
@@ -169,6 +228,14 @@ public class UserService extends AbstractCrudService<User> {
     }
   }
 
+  /**
+   * Changes the password for a user with the specified ID.
+   *
+   * @param userId   the ID of the user whose password is to be changed; must not be null
+   * @param password the new password to be set for the user
+   * @throws EntityNotFoundException if the user with the specified ID is not found
+   * @throws RuntimeException        if any other error occurs while changing the password
+   */
   @Transactional
   public void changePassword(Integer userId, String password) {
     Objects.requireNonNull(userId);
@@ -186,6 +253,15 @@ public class UserService extends AbstractCrudService<User> {
     }
   }
 
+  /**
+   * Checks for duplicates in the system for the given user entity.
+   * This method validates if there are existing users with the same email, username, or phone number.
+   * If duplicates are found (other than the entity itself), a {@link DuplicatePropertyException} is thrown.
+   *
+   * @param entity The user entity to check for duplicates. Must not be {@code null}.
+   * @throws NullPointerException if the entity is {@code null}.
+   * @throws DuplicatePropertyException if a duplicate email, username, or phone number is found.
+   */
   private void checkForDuplicates(User entity) {
     Objects.requireNonNull(entity);
 

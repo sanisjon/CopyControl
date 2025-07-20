@@ -58,6 +58,13 @@ public class InvoiceService extends AbstractCrudService<Invoice> {
     }
   }
 
+  /**
+   * Finds and retrieves a list of invoices associated with the given customer ID.
+   *
+   * @param customerId the unique identifier of the customer whose invoices are to be retrieved.
+   * @return a list of {@code Invoice} objects associated with the specified customer,
+   * or {@code null} if an error occurs or the customer does not exist.
+   */
   @Transactional
   public List<Invoice> findInvoicesByCustomerId(Integer customerId) {
     try {
@@ -70,6 +77,13 @@ public class InvoiceService extends AbstractCrudService<Invoice> {
     }
   }
 
+  /**
+   * Retrieves a list of invoices associated with a given quarter year ID.
+   *
+   * @param quarterYearId the ID of the quarter year for which invoices are to be retrieved
+   * @return a list of {@code Invoice} objects associated with the specified quarter year,
+   *         or {@code null} if an error occurs or the quarter year is not found
+   */
   @Transactional
   public List<Invoice> findInvoicesByQuarterYearId(Integer quarterYearId) {
     try {
@@ -82,6 +96,13 @@ public class InvoiceService extends AbstractCrudService<Invoice> {
     }
   }
 
+  /**
+   * Retrieves a list of unpaid invoices from the data source.
+   * This method wraps the retrieval in a transactional context to ensure proper handling of database interactions.
+   * If an error occurs during the operation, it will be logged and the method will return {@code null}.
+   *
+   * @return a {@code List} of unpaid {@code Invoice} objects if successful, or {@code null} in case of an error.
+   */
   @Transactional
   public List<Invoice> findUnpaidInvoices() {
     try {
@@ -92,6 +113,13 @@ public class InvoiceService extends AbstractCrudService<Invoice> {
     }
   }
 
+  /**
+   * Retrieves a list of all paid invoices from the data source.
+   * This method interacts with the data access object to fetch records marked as paid.
+   *
+   * @return a list of {@code Invoice} objects representing paid invoices,
+   *         or {@code null} in case of an error during the retrieval process.
+   */
   @Transactional
   public List<Invoice> findPaidInvoices() {
     try {
@@ -102,6 +130,13 @@ public class InvoiceService extends AbstractCrudService<Invoice> {
     }
   }
 
+  /**
+   * Retrieves the Invoice with the highest invoice number from the database.
+   * If no such Invoice exists or an error occurs, an empty Optional is returned.
+   *
+   * @return an Optional containing the Invoice with the highest invoice number,
+   *         or an empty Optional if no invoice is found or an exception is thrown.
+   */
   @Transactional
   public Optional<Invoice> findInvoiceWithHighestInvoiceNumber() {
     try {
@@ -112,12 +147,26 @@ public class InvoiceService extends AbstractCrudService<Invoice> {
       return Optional.empty();
     }
   }
+  /**
+   * Finds the invoice with the highest invoice number for the specified year.
+   *
+   * @param year the year for which the invoice with the highest invoice number is to be retrieved
+   * @return an {@code Optional} containing the invoice with the highest invoice number for the given year,
+   *         or an empty {@code Optional} if no invoice is found
+   */
   public Optional<Invoice> findInvoiceWithHighestInvoiceNumberForYear(int year) {
     Invoice invoice = invoiceDao.findInvoiceByHighestInvoiceNumberForYear(year);
     return Optional.ofNullable(invoice);
   }
 
 
+  /**
+   * Retrieves an Invoice entity based on the provided invoice number.
+   *
+   * @param invoiceNumber the invoice number to search for
+   * @return the Invoice entity associated with the given invoice number, or null
+   *         if no matching invoice is found or an error occurs
+   */
   @Transactional
   public Invoice findByInvoiceNumber(Integer invoiceNumber) {
     try {
@@ -131,7 +180,14 @@ public class InvoiceService extends AbstractCrudService<Invoice> {
     }
   }
 
-  /*
+  /**
+   * Finds the actual invoice associated with a given printer, if the printer is
+   * connected to a customer. Searches for all invoices related to the customer
+   * associated with the printer and returns the one marked as actual.
+   *
+   * @param printer the Printer object containing information about the associated customer
+   * @return an Optional containing the actual Invoice if found, or an empty Optional if no actual Invoice exists
+   */ /*
    * This should find Invoice any time if the printer id in poses of some Customer
    */
   @Transactional
@@ -146,7 +202,12 @@ public class InvoiceService extends AbstractCrudService<Invoice> {
     }
   }
 
-  // Funkce ktera pri vytvoreni nveho Customer automaticky vytvori novou Invoice
+  /**
+   * Initializes the assignment of an invoice for a given customer.
+   * Creates a new invoice, associates it with the current quarter year, and saves it.
+   *
+   * @param customer the customer for whom the invoice is being initialized
+   */
   public void initialInvoiceAssigment(Customer customer) {
     try {
       Invoice invoice = new Invoice(customer);

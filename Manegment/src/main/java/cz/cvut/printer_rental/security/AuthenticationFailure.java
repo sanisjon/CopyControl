@@ -16,6 +16,15 @@ public class AuthenticationFailure implements AuthenticationFailureHandler {
     this.objectMapper = objectMapper;
   }
 
+  /**
+   * Handles authentication failure events by responding with an HTTP 401 (Unauthorized) status
+   * and a JSON payload containing failure details.
+   *
+   * @param request   the {@link HttpServletRequest} that triggered the authentication attempt.
+   * @param response  the {@link HttpServletResponse} for sending the failure response.
+   * @param exception the {@link AuthenticationException} that encapsulates the authentication failure details.
+   * @throws IOException if an input or output error occurs while writing the response.
+   */
   @Override
   public void onAuthenticationFailure(HttpServletRequest request, HttpServletResponse response,
       AuthenticationException exception) throws IOException {

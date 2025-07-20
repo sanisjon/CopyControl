@@ -27,6 +27,15 @@ public class AuthenticationSuccess implements AuthenticationSuccessHandler, Logo
     this.mapper = mapper;
   }
 
+  /**
+   * Handles successful authentication events and writes a custom JSON response
+   * containing the authentication status, username, and session ID to the HTTP response.
+   *
+   * @param httpServletRequest the incoming HTTP request, containing session information and context.
+   * @param httpServletResponse the HTTP response used to send the custom JSON response back to the client.
+   * @param authentication the authentication object containing details about the authenticated user.
+   * @throws IOException if an input or output exception occurs while writing the response.
+   */
   @Override
   public void onAuthenticationSuccess(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse, Authentication authentication) throws IOException {
     final String username = getUsername(authentication);
@@ -38,6 +47,18 @@ public class AuthenticationSuccess implements AuthenticationSuccessHandler, Logo
     mapper.writeValue(httpServletResponse.getOutputStream(), loginStatus);
   }
 
+  /**
+   * Retrieves the username from the provided authentication object.
+   * <p>
+   * If the given {@link Authentication} object is {@code null}, an empty string is returned.
+   * Otherwise, it extracts the principal from the {@link Authentication} and casts it
+   * to {@link UserDetails} to fetch the username.
+   *
+   * @param authentication the {@link Authentication} object containing the user principal;
+   *                        can be {@code null}.
+   * @return the username of the authenticated user, or an empty string if the
+   *         authentication object is {@code null}.
+   */
   private String getUsername(Authentication authentication) {
     if (authentication == null) {
       return "";

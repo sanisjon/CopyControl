@@ -25,10 +25,21 @@ public class PrinterDataService {
         this.printerService = printerService;
         this.customerService = customerService;
     }
+    /**
+     * Updates details of a printer service associated with a specific customer.
+     * This method identifies the customer using either the company name or email provided.
+     * Once the customer is identified, it searches for the printer with the specific IP address.
+     * The toner levels, black & white copies count, colored copies count,
+     * as well as the last updated timestamp of the printer are updated.
+     *
+     * @param printerData The data request object containing printer details such as
+     *                    customer's name, printer IP address, toner levels, and copy counts
+     *                    to be updated.
+     * @throws NotAvailableException If the printer service is not available or encounters an issue.
+     */
     public void updatePrinterService(PrinterDataRequest printerData) throws NotAvailableException {
         Objects.requireNonNull(printerData);
 
-//        Identifikace dle email, pro případ že se jedná o fyzicou osobu
         Customer customer = customerService.getCustomerByCompanyName(printerData.getCustomerName());
         if (customer == null) {
             customer = customerService.getCustomerByEmail(printerData.getCustomerName());

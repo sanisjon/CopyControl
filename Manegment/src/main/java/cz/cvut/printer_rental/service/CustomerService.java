@@ -50,6 +50,16 @@ public class CustomerService extends AbstractCrudService<Customer> {
     return customerDao;
   }
 
+  /**
+   * Persists a given Customer entity in the database. This method ensures that
+   * the provided Customer is not null and performs additional tasks such as
+   * assigning an initial invoice to the customer after successful saving.
+   *
+   * @param entity the Customer entity to be saved. Must not be {@code null}.
+   * @throws NullPointerException if the provided Customer is {@code null}.
+   * @throws DuplicatePropertyException if a uniqueness constraint violation occurs.
+   * @throws RuntimeException if an unexpected error occurs during the save operation.
+   */
   @Override
   @Transactional
   public void save(Customer entity) {
@@ -68,6 +78,15 @@ public class CustomerService extends AbstractCrudService<Customer> {
     }
   }
 
+  /**
+   * Updates an existing Customer entity. If the entity exists in the database, it will be updated with the new
+   * properties provided in the parameter. The method checks for duplicate properties before updating.
+   *
+   * @param entity the Customer entity to be updated; must not be null.
+   * @throws NullPointerException if the given Customer entity is null.
+   * @throws DuplicatePropertyException if there are duplicate properties detected in the provided Customer entity.
+   * @throws Exception if any other exception occurs during the update process.
+   */
   @Override
   @Transactional
   public void update(Customer entity) {
@@ -91,6 +110,14 @@ public class CustomerService extends AbstractCrudService<Customer> {
     }
   }
 
+  /**
+   * Deletes the specified customer entity. If the customer has a single associated invoice,
+   * the invoice is deleted before the customer is removed. If the customer has multiple
+   * associated invoices, the method throws an exception to prevent deletion.
+   *
+   * @param entity the customer entity to be deleted
+   * @throws DataIntegrityViolationException if the customer has more than one associated invoice
+   */
   @Override
   @Transactional
   public void delete(Customer entity) {
@@ -100,6 +127,14 @@ public class CustomerService extends AbstractCrudService<Customer> {
     }else throw new DataIntegrityViolationException("Custommer "+entity.getName()+" cannot be deleted since there are more than one invoice");
   }
 
+  /**
+   * Deletes a customer entity from the database based on its unique identifier.
+   * This method retrieves the customer by the given ID and subsequently deletes it.
+   *
+   * @param id the unique identifier of the customer to be deleted
+   * @throws Exception if an error occurs during the deletion process or
+   *                   the customer with the specified ID is not found
+   */
   @Transactional
   public void deleteById(Integer id) {
     try {
@@ -111,11 +146,12 @@ public class CustomerService extends AbstractCrudService<Customer> {
     }
   }
 
+
   /**
-   * Najít zákazníka podle názvu společnosti.
+   * Retrieves a customer based on the provided company name.
    *
-   * @param companyName Název společnosti
-   * @return Customer
+   * @param companyName the name of the company associated with the customer to retrieve
+   * @return the {@code Customer} object if found, or {@code null} if no customer is found or an error occurs
    */
   @Transactional
   public Customer getCustomerByCompanyName(String companyName) {
@@ -127,11 +163,13 @@ public class CustomerService extends AbstractCrudService<Customer> {
     }
   }
 
+
   /**
-   * Najít zákazníky podle křestního jména.
+   * Retrieves a list of customers based on their first name.
    *
-   * @param firstName Křestní jméno
-   * @return Seznam zákazníků s daným křestním jménem
+   * @param firstName the first name of the customers to search for
+   * @return a list of {@code Customer} objects matching the given first name,
+   *         or {@code null} if no customers are found or an error occurs
    */
   @Transactional
   public List<Customer> getCustomersByFirstName(String firstName) {
@@ -143,11 +181,13 @@ public class CustomerService extends AbstractCrudService<Customer> {
     }
   }
 
+
   /**
-   * Najít zákazníky podle příjmení.
+   * Retrieves a list of customers filtered by their last name.
    *
-   * @param lastName Příjmení
-   * @return Seznam zákazníků s daným příjmením
+   * @param lastName the last name of the customers to search for.
+   * @return a list of {@code Customer} objects matching the specified last name,
+   *         or {@code null} if no customers are found or if an error occurs.
    */
   @Transactional
   public List<Customer> getCustomersByLastName(String lastName) {
@@ -159,6 +199,12 @@ public class CustomerService extends AbstractCrudService<Customer> {
     }
   }
 
+  /**
+   * Retrieves a customer by their ICO (Identification Code of the Organization).
+   *
+   * @param ICO the identification code of the organization used to find the customer. Must not be null.
+   * @return the {@link Customer} object if a match is found, otherwise returns {@code null}.
+   */
   @Transactional
   public Customer getCustomerByICO(String ICO) {
     Objects.requireNonNull(ICO, "ICO cannot be null");
@@ -170,6 +216,13 @@ public class CustomerService extends AbstractCrudService<Customer> {
     }
   }
 
+  /**
+   * Retrieves a customer by their DIC (Tax Identification Code).
+   *
+   * @param DIC the DIC (Tax Identification Code) of the customer to retrieve; must not be null.
+   * @return the {@code Customer} object associated with the given DIC, or {@code null} if no
+   *         customer is found or an error occurs during retrieval.
+   */
   @Transactional
   public Customer getCustomerByDIC(String DIC) {
     Objects.requireNonNull(DIC, "DIC cannot be null");
@@ -181,6 +234,12 @@ public class CustomerService extends AbstractCrudService<Customer> {
     }
   }
 
+  /**
+   * Retrieves a customer by their email address.
+   *
+   * @param email the email address of the customer to retrieve; must not be null
+   * @return the Customer object associated with the given email, or null if no customer is found or an error occurs
+   */
   @Transactional
   public Customer getCustomerByEmail(String email) {
     Objects.requireNonNull(email, "Email cannot be null");
@@ -192,6 +251,12 @@ public class CustomerService extends AbstractCrudService<Customer> {
     }
   }
 
+  /**
+   * Retrieves a customer entity based on the provided phone number.
+   *
+   * @param phoneNumber the phone number used to search for the customer; must not be null
+   * @return the customer associated with the given phone number, or {@code null} if no customer is found or an error occurs
+   */
   @Transactional
   public Customer getCustomerByPhoneNumber(PhoneNumber phoneNumber) {
     Objects.requireNonNull(phoneNumber, "Phone number cannot be null");
@@ -203,11 +268,12 @@ public class CustomerService extends AbstractCrudService<Customer> {
     }
   }
 
+
   /**
-   * Najít zákazníky podle čtvrtletí a roku.
+   * Retrieves a list of customers based on the specified quarter and year.
    *
-   * @param quarterYear Čtvrtletí a rok
-   * @return Seznam zákazníků odpovídajících čtvrtletí a roku
+   * @param quarterYear the quarter and year for which customers need to be retrieved.
+   * @return a list of customers matching the specified quarter and year, or null if an error occurs.
    */
   @Transactional
   public List<Customer> getCustomersByQuarterYear(QuarterYear quarterYear) {
@@ -219,9 +285,16 @@ public class CustomerService extends AbstractCrudService<Customer> {
     }
   }
 
-  /*
-   * Zkontroluje existenci entit a integritu. Nepovoli pridat @Printer pokud jiz
-   * je ve vlastnicvi jineho @Customer
+
+  /**
+   * Assigns a printer to a customer. Ensures the printer is not already assigned to a different customer
+   * before completing the assignment. Updates the customer and printer association in the database.
+   *
+   * @param customerID the ID of the customer to whom the printer will be assigned; must not be null.
+   * @param printerID the ID of the printer to be assigned to the customer; must not be null.
+   * @throws NullPointerException if {@code customerID} or {@code printerID} is null.
+   * @throws NotAvailableException if the printer is already assigned to a different customer.
+   * @throws Exception if an error occurs during the assignment process.
    */
   @Transactional
   public void assignPrinterToCustomer(Integer customerID, Integer printerID) {
@@ -256,7 +329,19 @@ public class CustomerService extends AbstractCrudService<Customer> {
     }
   }
 
-  /*
+  /**
+   * Removes a printer from the ownership of a specified customer, ensuring
+   * the integrity of the relationship between the entities. The removal is
+   * only performed if the printer is actually owned by the provided customer.
+   *
+   * @param customerID The unique identifier of the customer from whom the printer
+   *                   should be removed. Must not be null.
+   * @param printerID  The unique identifier of the printer that is to be removed.
+   *                   Must not be null.
+   * @throws NotAvailableException if the printer does not belong to the specified customer.
+   * @throws NullPointerException if either {@code customerID} or {@code printerID} is null.
+   * @throws Exception if an error occurs during the process of removing the printer.
+   */ /*
    * Zkontroluje existenci entit a integritu. Nepovoli odebrat @Printer pokud
    * skutecne neni ve vlastnictvi @Customer
    */
@@ -289,6 +374,15 @@ public class CustomerService extends AbstractCrudService<Customer> {
     }
   }
 
+  /**
+   * Checks for duplicate customer records in the database based on specific properties such as
+   * company name, ICO, DIC, email, and phone number. If a duplicate is found and it does not match
+   * the provided entity's ID, a {@code DuplicatePropertyException} is thrown.
+   *
+   * @param entity The {@code Customer} object to be checked for duplicates. This parameter must not be null.
+   *               Null values will result in a {@code NullPointerException}.
+   * @throws DuplicatePropertyException if a duplicate record exists with any matching property.
+   */
   private void checkForDuplicates(Customer entity) {
     Objects.requireNonNull(entity); // Kontrola, že entita není null
 

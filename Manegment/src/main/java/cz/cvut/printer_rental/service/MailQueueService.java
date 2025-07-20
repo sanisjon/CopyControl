@@ -42,7 +42,19 @@ public class MailQueueService {
         this.invoicePDFService = invoicePDFService;
     }
 
-    /*
+    /**
+     * Sends a list of invoices to the mail queue by converting them into {@link MailInfoDTO}
+     * objects and transmitting them to a mail sender endpoint. Each invoice is processed
+     * to generate its associated PDF, which is included in the transmitted data.
+     * Authenticate with the mail-sender API key.
+     *
+     * @param invoiceList a list of {@link Invoice} objects to be sent to the mail queue.
+     *                    Each invoice is converted to a {@link MailInfoDTO}, and the
+     *                    associated PDF file is attached for each.
+     * @throws FileNotFoundException if the PDF file of any invoice cannot be found.
+     * @throws MailServerConectionException if there is a failure in communicating with
+     *                                      the mail server.
+     */ /*
     * Send MailInfoDTOs to mailSender endpoint MAIL_API_URL
     * Authenticate with apiKey API_KEY
     */
@@ -81,6 +93,20 @@ public class MailQueueService {
             throw new RuntimeException("Queue push request failed: " + e.getMessage());
         }
     }
+    /**
+     * Sends the invoice information, including the PDF representation of the invoice, to the mail queue
+     * for further processing and delivery.
+     * <p>
+     * This method retrieves the PDF representation of the invoice from a specified service and attaches
+     * it to a mail information data transfer object (DTO). The DTO is then sent to the mail queue by invoking
+     * an external mail API service. Headers, including the required API key, are set during the request.
+     * If the PDF file generation fails or the mail API service is unavailable, appropriate exceptions are thrown.
+     *
+     * @param invoice the {@link Invoice} object containing the invoice details to be sent to the mail queue; must not be null.
+     * @throws FileNotFoundException if the invoice's PDF file cannot be generated or accessed.
+     * @throws MailServerConectionException if the mail API service fails to process the request or returns an error response.
+     * @throws RuntimeException if an unexpected issue occurs while sending the mail information to the mail queue.
+     */
     public void sendInvoiceToMailQueue(Invoice invoice) throws FileNotFoundException, MailServerConectionException {
         Objects.requireNonNull(invoice);
         MailInfoDTO dto = new MailInfoDTO(invoice);

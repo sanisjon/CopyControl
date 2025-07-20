@@ -36,12 +36,45 @@ public class SecurityConfig {
   private final ObjectMapper objectMapper;
   private final AuthenticationConfiguration authenticationConfiguration;
 
+  /**
+   * Constructs a new instance of {@code SecurityConfig} with the specified dependencies.
+   * <p>
+   * This constructor initializes the configuration by injecting required beans
+   * specific to security and authentication setup.
+   *
+   * @param objectMapper the {@link ObjectMapper} instance for handling JSON processing
+   * @param authenticationConfiguration the {@link AuthenticationConfiguration} instance for managing authentication settings
+   */
   @Autowired
   public SecurityConfig(ObjectMapper objectMapper, AuthenticationConfiguration authenticationConfiguration) {
     this.objectMapper = objectMapper;
     this.authenticationConfiguration = authenticationConfiguration;
   }
 
+  /**
+   * Configures the security filter chain for the application, specifying how HTTP security is handled.
+   * <p>
+   * This method sets up the following:
+   * <ul>
+   *     <li>Disables CSRF protection.</li>
+   *     <li>Enables CORS with default configuration.</li>
+   *     <li>Configures exception handling to return "401 Unauthorized" for unauthorized requests.</li>
+   *     <li>Adjusts headers to set the `frame-options` policy to "same-origin".</li>
+   *     <li>Adds a custom username-password authentication filter.</li>
+   *     <li>Defines access rules for specific endpoints:</li>
+   *     <ul>
+   *         <li>Permits access to the "/login" endpoint.</li>
+   *         <li>Restricts access to "/api/v1/user/details" to authenticated users.</li>
+   *         <li>Permits access to "/api/v1/printers/data" and "/api/v1/report/**".</li>
+   *         <li>Enforces authentication for all other endpoints.</li>
+   *     </ul>
+   *     <li>Configures logout functionality, including session invalidation and cookie deletion.</li>
+   * </ul>
+   *
+   * @param http an instance of {@link HttpSecurity} used to configure web-based security for specific HTTP requests
+   * @return the configured {@link SecurityFilterChain} for the application
+   * @throws Exception if any configuration error occurs
+   */
   @Bean
   public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
     http
@@ -66,6 +99,20 @@ public class SecurityConfig {
     return http.build();
   }
 
+  /**
+   * Creates and configures an instance of {@link CustomUsernamePasswordAuthenticationFilter}.
+   *
+   * <p>This method initializes a {@link CustomUsernamePasswordAuthenticationFilter} with the following configurations:
+   * <ul>
+   *   <li>Sets the {@link AuthenticationManager} for managing authentication requests.</li>
+   *   <li>Configures the {@link AuthenticationSuccessHandler} to handle successful authentication attempts.</li>
+   *   <li>Configures the {@link AuthenticationFailureHandler} to handle failed authentication attempts.</li>
+   *   <li>Defines the request matcher to intercept authentication requests at the "/login" endpoint via POST method.</li>
+   * </ul>
+   *
+   * @return a fully configured instance of {@link CustomUsernamePasswordAuthenticationFilter}
+   * @throws Exception if an error occurs during filter initialization
+   */
   private CustomUsernamePasswordAuthenticationFilter customUsernamePasswordAuthenticationFilter() throws Exception {
     CustomUsernamePasswordAuthenticationFilter filter = new CustomUsernamePasswordAuthenticationFilter();
     filter.setAuthenticationManager(authenticationManager());
@@ -75,17 +122,52 @@ public class SecurityConfig {
     return filter;
   }
 
+  /**
+   * Provides an instance of {@link AuthenticationManager} based on the application's
+   * {@link AuthenticationConfiguration}.
+   * <p>
+   * This bean is used to manage authentication processes within the Spring Security
+   * context, configured automatically based on the application's security settings.
+   *
+   * @return an instance of {@link AuthenticationManager} for handling authentication requests
+   * @throws Exception if any issue occurs during the creation of the {@link AuthenticationManager}
+   */
   @Bean
   public AuthenticationManager authenticationManager() throws Exception {return authenticationConfiguration.getAuthenticationManager();}
 
+  /**
+   * Creates and returns an instance of {@link AuthenticationFailure}.
+   * <p>
+   * This method constructs the {@link AuthenticationFailure} using the provided {@link ObjectMapper},
+   * allowing it to handle authentication failure events in the application.
+   *
+   * @return an instance of {@link AuthenticationFailure} configured to handle authentication failure responses
+   */
   private AuthenticationFailure authenticationFailureHandler() {
     return new AuthenticationFailure(objectMapper);
   }
 
+  /**
+   * Creates and returns an instance of {@link AuthenticationSuccess}.
+   * <p>
+   * The {@link AuthenticationSuccess} object is configured with an {@link ObjectMapper}
+   * to handle JSON serialization for writing authentication success responses.
+   *
+   * @return an instance of {@link AuthenticationSuccess} configured with the application's {@link ObjectMapper}
+   */
   private AuthenticationSuccess authenticationSuccess() {
     return new AuthenticationSuccess(objectMapper);
   }
 
+  /**
+   * Configures and provides a {@link CorsConfigurationSource} bean for handling CORS (Cross-Origin Resource Sharing) settings.
+   * <p>
+   * This method sets up the CORS configuration to permit requests from specific origins, with specified HTTP methods,
+   * and allows all headers to simplify client-server interactions. It also enables credentials sharing
+   * and configures a preflight request cache duration.
+   *
+   * @return an instance of {@link CorsConfigurationSource} with the defined CORS configuration
+   */
   @Bean
   public CorsConfigurationSource corsConfigurationSource() {
     CorsConfiguration config = new CorsConfiguration();

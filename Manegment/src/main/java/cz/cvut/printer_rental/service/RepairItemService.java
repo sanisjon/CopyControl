@@ -85,6 +85,15 @@ public class RepairItemService extends AbstractCrudService<RepairItem> {
     }
   }
 
+  /**
+   * Updates the amount of a given {@link RepairItem} and adjusts the related spare part's amount accordingly.
+   *
+   * @param repairItem The repair item whose amount is to be updated. Must not be null.
+   * @param amount     The new amount to set for the repair item.
+   *                   This value must be appropriately calculated based on business logic.
+   *                   It directly affects the spare part's available amount.
+   * @throws Exception If any unexpected error occurs during the update process.
+   */
   @Transactional()
   public void setAmount(RepairItem repairItem, int amount) {
     try {
@@ -100,6 +109,16 @@ public class RepairItemService extends AbstractCrudService<RepairItem> {
     }
   }
 
+  /**
+   * Creates a new {@link RepairItem} associated with a specified {@link SparePart},
+   * setting its amount and price. The method also decreases the available quantity
+   * of the related spare part by the specified amount.
+   *
+   * @param sparePartId the ID of the spare part to be used in the repair item
+   * @param amount the quantity of the spare part to associate with the repair item
+   * @param price the price to associate with the repair item
+   * @return the newly created {@link RepairItem}, or {@code null} if an error occurs
+   */
   @Transactional
   public RepairItem CreateRepairItem(Integer sparePartId, int amount, double price) {
     try {

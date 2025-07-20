@@ -38,6 +38,17 @@ public class ModelService extends AbstractCrudService<Model> {
     return modelDao;
   }
 
+  /**
+   * Saves the provided Model entity to the database. This method ensures that the
+   * entity is not null, checks for duplicates, and delegates the save operation
+   * to the parent class. In case of a duplicate property, a DuplicatePropertyException
+   * is thrown. Any other encountered exceptions are logged and rethrown.
+   *
+   * @param entity the Model entity to be saved. Must not be null.
+   * @throws NullPointerException if the provided entity is null.
+   * @throws DuplicatePropertyException if a duplicate property is detected during the save operation.
+   * @throws Exception if any other exception occurs during the save operation.
+   */
   @Override
   @Transactional
   public void save(Model entity) {
@@ -54,6 +65,11 @@ public class ModelService extends AbstractCrudService<Model> {
     }
   }
 
+  /**
+   * Retrieves all instances of the Model from the database.
+   *
+   * @return a list of all Model entities, or {@code null} if an exception occurs during retrieval.
+   */
   @Override
   @Transactional
   public List<Model> findAll() {
@@ -65,6 +81,15 @@ public class ModelService extends AbstractCrudService<Model> {
     }
   }
 
+  /**
+   * Updates the given model entity in the database. This method ensures that the entity is not null
+   * and checks for duplicates before performing the update. If any exceptions occur during the update
+   * process, they are logged and re-thrown.
+   *
+   * @param entity the model entity to be updated; must not be null
+   * @throws NullPointerException if the provided entity is null
+   * @throws Exception if an error occurs during the update process
+   */
   @Override
   @Transactional
   public void update(Model entity) {
@@ -78,6 +103,14 @@ public class ModelService extends AbstractCrudService<Model> {
     }
   }
 
+  /**
+   * Deletes an entity identified by its unique ID from the database.
+   *
+   * This method fetches the entity by its ID and deletes it. If an error
+   * occurs during the deletion process, it logs the error and rethrows the exception.
+   *
+   * @param id the unique identifier of the entity to be deleted
+   */
   @Transactional
   public void deleteById(Integer id) {
     try {
@@ -89,6 +122,12 @@ public class ModelService extends AbstractCrudService<Model> {
     }
   }
 
+  /**
+   * Retrieves a list of all printer models from the data source.
+   *
+   * @return a list of {@link PrinterModel} objects if available,
+   *         or {@code null} in case of an exception.
+   */
   @Transactional
   public List<PrinterModel> getPrinterModels() {
     try {
@@ -102,6 +141,13 @@ public class ModelService extends AbstractCrudService<Model> {
     }
   }
 
+  /**
+   * Retrieves a list of all spare part models by filtering and mapping
+   * the collection of models to include only instances of {@code SparePartModel}.
+   *
+   * @return a {@code List} of {@code SparePartModel} objects, or {@code null}
+   * if an exception occurs during the retrieval process.
+   */
   @Transactional
   public List<SparePartModel> getSparePartModels() {
     try {
@@ -115,6 +161,13 @@ public class ModelService extends AbstractCrudService<Model> {
     }
   }
 
+  /**
+   * Retrieves a list of spare part models associated with the specified printer model ID.
+   *
+   * @param modelId the ID of the printer model for which to retrieve the associated spare part models.
+   * @return a list of {@code SparePartModel} objects associated with the specified printer model,
+   *         or {@code null} if the model is not found, is not a {@code PrinterModel}, or if an error occurs.
+   */
   @Transactional
   public List<SparePartModel> getSparePartModelsForPrinterModelById(Integer modelId) {
     try {
@@ -131,6 +184,13 @@ public class ModelService extends AbstractCrudService<Model> {
     }
   }
 
+  /**
+   * Retrieves a Model entity by its name.
+   *
+   * @param modelName the name of the model to retrieve.
+   * @return the Model entity matching the given name,
+   *         or {@code null} if no such model exists or an error occurs.
+   */
   @Transactional
   public Model getModelByName(String modelName) {
     try {
@@ -141,6 +201,13 @@ public class ModelService extends AbstractCrudService<Model> {
     }
   }
 
+  /**
+   * Retrieves a {@link SparePartModel} instance by its unique identifier.
+   *
+   * @param modelId the unique identifier of the model to retrieve, must not be null.
+   * @return the {@link SparePartModel} instance if found and valid, or {@code null} if
+   *         no such model exists or an error occurs during retrieval.
+   */
   @Transactional
   public SparePartModel getSparePartModelByID(Integer modelId) {
     try {
@@ -157,6 +224,13 @@ public class ModelService extends AbstractCrudService<Model> {
     }
   }
 
+  /**
+   * Retrieves a {@code PrinterModel} by its unique identifier.
+   *
+   * @param modelId the unique identifier of the printer model to retrieve
+   * @return the {@code PrinterModel} associated with the given ID or {@code null}
+   *         if the model does not exist, is not a {@code PrinterModel}, or an error occurs
+   */
   @Transactional
   public PrinterModel getPrinterModelByID(Integer modelId) {
     try {
@@ -173,6 +247,13 @@ public class ModelService extends AbstractCrudService<Model> {
     }
   }
 
+  /**
+   * Assigns a specified brand to a given model and updates the associated model in the database.
+   *
+   * @param model The model object to which the brand will be assigned.
+   * @param brand The brand object to be assigned to the model.
+   * @throws Exception If an error occurs during the assignment process.
+   */
   @Transactional
   public void AssignBrandToModel(Model model, Brand brand) {
     try {
@@ -187,6 +268,15 @@ public class ModelService extends AbstractCrudService<Model> {
 
   }
 
+  /**
+   * Checks the provided model entity for duplicates based on its EAN (European Article Number).
+   * Ensures that no other entity with the same EAN exists in the system with a different ID.
+   *
+   * @param entity the model entity to be checked for duplicates; must not be null.
+   * @throws NullPointerException if the provided entity is null.
+   * @throws DuplicatePropertyException if a duplicate entity with the same EAN
+   *                                    but a different ID is found.
+   */
   private void checkForDuplicates(Model entity) {
     Objects.requireNonNull(entity); // Kontrola, že entita není null
 
