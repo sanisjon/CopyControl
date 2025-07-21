@@ -24,6 +24,18 @@ public class EmailSenderService {
         this.messageBuilder = messageBuilder;
     }
 
+    /**
+     * Sends an email to the recipient specified in the provided {@link MailInfoDTO}.
+     * Builds the email message using the {@link MessageBuilder}, attaches relevant
+     * files if available, and delegates it to {@link JavaMailSender} for sending.
+     *
+     * @param mailInfoDTO an instance of {@link MailInfoDTO} containing the details
+     *                    of the email such as recipient email address, invoice details,
+     *                    and attached files.
+     * @throws MessagingException if an error occurs during the email sending process.
+     * @throws InvoiceFileFetchFailException if the required invoice file is missing
+     *                                       or cannot be accessed.
+     */
     public void sendEmail(MailInfoDTO mailInfoDTO) throws MessagingException,InvoiceFileFetchFailException  {
 //        throw new RuntimeException("test");
         try {

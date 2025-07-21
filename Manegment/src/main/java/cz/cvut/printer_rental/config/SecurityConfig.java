@@ -105,8 +105,8 @@ public class SecurityConfig {
    * <p>This method initializes a {@link CustomUsernamePasswordAuthenticationFilter} with the following configurations:
    * <ul>
    *   <li>Sets the {@link AuthenticationManager} for managing authentication requests.</li>
-   *   <li>Configures the {@link AuthenticationSuccessHandler} to handle successful authentication attempts.</li>
-   *   <li>Configures the {@link AuthenticationFailureHandler} to handle failed authentication attempts.</li>
+   *   <li>Configures the {@link AuthenticationSuccess} to handle successful authentication attempts.</li>
+   *   <li>Configures the {@link AuthenticationFailure} to handle failed authentication attempts.</li>
    *   <li>Defines the request matcher to intercept authentication requests at the "/login" endpoint via POST method.</li>
    * </ul>
    *
@@ -173,9 +173,9 @@ public class SecurityConfig {
     CorsConfiguration config = new CorsConfiguration();
     config.setAllowedOrigins(List.of("http://localhost:3000")); // Vite dev server
     config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-    config.setAllowedHeaders(List.of("*")); // klidně upřesnit později
+    config.setAllowedHeaders(List.of("*"));
     config.setAllowCredentials(true);
-    config.setMaxAge(3600L); // optimalizace pro preflight cache
+    config.setMaxAge(3600L);
 
     UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
     source.registerCorsConfiguration("/**", config);

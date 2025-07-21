@@ -28,10 +28,38 @@ public class MailQueueListener implements EventListener {
         this.reportSenderService = reportSenderService;
     }
 
-    /****
-     * Zpracovava pomoci QueuseService DTO a pokousi se
-     * je odeslat, pokud se tak nepodari na nekolikaty
-     * pokus bude odeslana rasponse s kvalitativnimy parametry
+
+    /**
+     * Processes and sends emails from the mail queue.
+     * <p>
+     * This method continuously retrieves email information from the {@code QueueService}
+     * until the queue is empty. For each email to be sent, it attempts to deliver it using
+     * the {@code EmailSenderService}. If an exception occurs, the method retries up to
+     * two additional attempts before marking the email as failed.
+     * </p>
+     * <p>
+     * Errors encountered during email sending are recorded using the
+     * {@code MailSendErrorReportBuilder}. At the end of the processing, if any errors are
+     * present in the generated {@code MailSendErrorReport}, the report is sent via the
+     * {@code ReportSenderService}.
+     * </p>
+     * <p>
+     * The method ensures that all emails in the queue are either sent or registered
+     * as failed with detailed information, and logs the result of the process.
+     * </p>
+     *
+     * Error handling includes:
+     * <ul>
+     *   <li>Retrying email sending up to three times for specific exceptions.</li>
+     *   <li>Logging failures for errors that persist after retries.</li>
+     *   <li>Recording errors in a report for further analysis.</li>
+     * </ul>
+     *
+     * Logs:
+     * <ul>
+     *   <li>Success messages when all emails are sent successfully.</li>
+     *   <li>Error messages for individual email send failures and report-sending failures.</li>
+     * </ul>
      */
     @Override
     public void update() {

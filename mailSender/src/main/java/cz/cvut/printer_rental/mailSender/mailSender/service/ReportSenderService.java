@@ -22,6 +22,16 @@ public class ReportSenderService {
         this.REPORT_ENDPOINT = reportEndpoint;
     }
 
+    /**
+     * Sends a report containing mail sending errors to a specified endpoint.
+     * If the provided report does not contain any errors, the method returns immediately.
+     * This method constructs an HTTP POST request with the provided report as the JSON payload
+     * and sends it to the configured endpoint. Logs the outcome of the request and handles
+     * exceptions accordingly.
+     *
+     * @param report the {@link MailSendErrorReport} containing details of the mail sending
+     *               errors to be reported. Must not be null.
+     */
     public void sendReport(MailSendErrorReport report) {
         if (report.errors().isEmpty()) {
             return;

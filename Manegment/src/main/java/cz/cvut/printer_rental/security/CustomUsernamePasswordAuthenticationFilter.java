@@ -80,16 +80,15 @@ public class CustomUsernamePasswordAuthenticationFilter extends UsernamePassword
 
     logger.info("successfulAuthentication: " + authResult.toString());
 
-    // Vytvoříme nový kontext
+    // New context create
     SecurityContext context = SecurityContextHolder.createEmptyContext();
     context.setAuthentication(authResult);
     SecurityContextHolder.setContext(context);
 
-    // uložíme kontext do HTTP session
+    // Save session
     request.getSession(true)
             .setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY, context);
 
-    // Můžeš sem dát redirect nebo odpověď – např. 200 OK
     response.setStatus(HttpServletResponse.SC_OK);
     response.getWriter().write("{\"status\": \"success\"}");
     response.getWriter().flush();

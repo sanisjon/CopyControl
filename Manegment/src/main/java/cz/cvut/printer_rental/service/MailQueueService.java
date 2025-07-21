@@ -28,9 +28,15 @@ import java.util.stream.Collectors;
 @Service
 public class MailQueueService {
     private static final Logger logger = LoggerFactory.getLogger(MailQueueService.class);
-    private static final String API_KEY = "XYZ"; // Match SecurityConfig key
-//    TODO udelat config
-    private static final String MAIL_API_URL = "http://localhost:8082/api/v1/mail/queue/send";
+//    private static final String API_KEY = "XYZ"; // Match SecurityConfig key
+//    private static final String MAIL_API_URL = "http://localhost:8082/api/v1/mail/queue/send";
+
+    @Value("${mail.api.key}")
+    private String API_KEY;
+
+    @Value("${mail.api.url}")
+    private String MAIL_API_URL;
+
     private final RestTemplate restTemplate;
     private final InvoiceService invoiceService;
     private final InvoicePDFService invoicePDFService;
@@ -142,6 +148,12 @@ public class MailQueueService {
         }
     }
 
+    /**
+     * Sends invoices associated with a given quarter year ID to the mail queue.
+     *
+     * @param quarterYearId the unique identifier of the quarter year for which invoices
+     *                      must be retrieved and sent to the mail queue. It should not be null.
+     */
     public void sendInvoicesToMailQueueByQuarterYearId(Integer quarterYearId) {
         List<Invoice> invoices = invoiceService.findInvoicesByQuarterYearId(quarterYearId);
         try {
