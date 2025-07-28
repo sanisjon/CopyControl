@@ -32,7 +32,9 @@ public abstract class Model extends AbstractEntity{
     @Column
     private String Description;
 
-    @Enumerated(EnumType.STRING)
+
+    @Embedded
+//    @Enumerated(EnumType.STRING)
     private Dimensions Dimensions;
 
 

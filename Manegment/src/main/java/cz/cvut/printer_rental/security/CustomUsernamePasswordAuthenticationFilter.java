@@ -41,10 +41,8 @@ public class CustomUsernamePasswordAuthenticationFilter extends UsernamePassword
       Map<String, String> credentials = objectMapper.readValue(request.getInputStream(), Map.class);
       String username = credentials.get("username");
       String password = credentials.get("password");
-      logger.info("attemptAuthentication: " +username + " " + password);
       UsernamePasswordAuthenticationToken authRequest = new UsernamePasswordAuthenticationToken(username, password);
       setDetails(request, authRequest);
-      logger.info("UsernamePasswordAuthenticationToken: " +authRequest.toString());
       return this.getAuthenticationManager().authenticate(authRequest);
     } catch (IOException e) {
       throw new RuntimeException(e);
@@ -77,9 +75,7 @@ public class CustomUsernamePasswordAuthenticationFilter extends UsernamePassword
                                           HttpServletResponse response,
                                           FilterChain chain,
                                           Authentication authResult) throws IOException, ServletException {
-
     logger.info("successfulAuthentication: " + authResult.toString());
-
     // New context create
     SecurityContext context = SecurityContextHolder.createEmptyContext();
     context.setAuthentication(authResult);

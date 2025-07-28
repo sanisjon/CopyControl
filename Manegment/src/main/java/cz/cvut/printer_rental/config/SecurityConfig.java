@@ -79,17 +79,17 @@ public class SecurityConfig {
   public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
     http
         .csrf(AbstractHttpConfigurer::disable)
-        .cors(Customizer.withDefaults()) // použije CORS bean níže
+        .cors(Customizer.withDefaults()) // use CORS bean lower
         .exceptionHandling(ehc -> ehc.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
         .headers(customizer -> customizer.frameOptions(HeadersConfigurer.FrameOptionsConfig::sameOrigin))
         .addFilterAt(customUsernamePasswordAuthenticationFilter(), UsernamePasswordAuthenticationFilter.class)
 //        .authorizeHttpRequests(auth -> auth.anyRequest().permitAll())
             .authorizeHttpRequests(auth -> auth
-                    .requestMatchers("/login").permitAll()              // login volně přístupný
-                    .requestMatchers("api/v1/user/details").authenticated()    // /details vyžaduje přihlášení
-                    .requestMatchers("/api/v1/printers/data").permitAll()   // povoleno pro agenty
+                    .requestMatchers("/login").permitAll()              // login all access
+                    .requestMatchers("api/v1/user/details").authenticated()    // /details need authenticated
+                    .requestMatchers("/api/v1/printers/data").permitAll()   // allowed for agents
                     .requestMatchers("/api/v1/report/**").permitAll()
-                    .anyRequest().authenticated())                      // ostatní také
+                    .anyRequest().authenticated())
             .logout(lgt -> lgt
             .logoutRequestMatcher(new AntPathRequestMatcher("/logout", "POST"))
             .logoutSuccessHandler(authenticationSuccess())

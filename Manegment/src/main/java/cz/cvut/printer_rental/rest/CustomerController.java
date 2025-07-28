@@ -81,7 +81,6 @@ public class CustomerController {
     return ResponseEntity.ok(customer);
   }
 
-  // Create
   @PreAuthorize("hasRole('ADMIN')")
   @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<Map<String, String>> createCustomer(@RequestBody Customer customer) {
@@ -117,8 +116,6 @@ public class CustomerController {
   }
 
 
-
-  // Delete
   @PreAuthorize("hasRole('ADMIN')")
   @DeleteMapping(path = "/{id}")
   public ResponseEntity<Map<String, String>> deleteCustomer(@PathVariable Integer id) {
