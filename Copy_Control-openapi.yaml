@@ -1,0 +1,995 @@
+openapi: "3.1.0"
+info:
+  title: "Copy_Control API"
+  description: "Copy_Control API"
+  version: "1.0.0"
+servers:
+  - url: "https://Copy_Control"
+paths:
+  /api/v1/user/details:
+    get:
+      summary: "GET api/v1/user/details"
+      operationId: "getCurrentUsername"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/UserDTO"
+  /api/v1/brands:
+    post:
+      summary: "POST api/v1/brands"
+      operationId: "createBrand"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Brand"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/Brand"
+  /api/v1/brands/{id}:
+    delete:
+      summary: "DELETE api/v1/brands/{id}"
+      operationId: "deleteBrand"
+      parameters:
+        - name: "id"
+          in: "path"
+          required: true
+          schema:
+            type: "integer"
+            format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/Void"
+  /api/v1/invoices:
+    post:
+      summary: "POST api/v1/invoices"
+      operationId: "createInvoice"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Invoice"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/Invoice"
+  /api/v1/invoices/copies/{invoiceId}:
+    get:
+      summary: "GET api/v1/invoices/copies/{invoiceId}"
+      operationId: "getPrinterStateCopiesForInvoiceByInvoiceId"
+      parameters:
+        - name: "invoiceId"
+          in: "path"
+          required: true
+          schema:
+            type: "integer"
+            format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/PrinterStateCopyDTO"
+  /api/v1/invoices/customer/{customerId}:
+    get:
+      summary: "GET api/v1/invoices/customer/{customerId}"
+      operationId: "getCustomerInvoices"
+      parameters:
+        - name: "customerId"
+          in: "path"
+          required: true
+          schema:
+            type: "integer"
+            format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/InvoiceDTO"
+  /api/v1/invoices/{id}:
+    delete:
+      summary: "DELETE api/v1/invoices/{id}"
+      operationId: "deleteInvoice"
+      parameters:
+        - name: "id"
+          in: "path"
+          required: true
+          schema:
+            type: "integer"
+            format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/Void"
+  /api/v1/printers:
+    post:
+      summary: "POST api/v1/printers"
+      operationId: "createPrinter"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Printer"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/Printer"
+  /api/v1/printers/customer/{customerId}:
+    get:
+      summary: "GET api/v1/printers/customer/{customerId}"
+      operationId: "getPrinterByCustomerId"
+      parameters:
+        - name: "customerId"
+          in: "path"
+          required: true
+          schema:
+            type: "integer"
+            format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/PrinterDTO"
+  /api/v1/printers/{id}:
+    delete:
+      summary: "DELETE api/v1/printers/{id}"
+      operationId: "deletePrinter"
+      parameters:
+        - name: "id"
+          in: "path"
+          required: true
+          schema:
+            type: "integer"
+            format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/Void"
+  /api/v1/printers/{id}/set-bw-copies:
+    put:
+      summary: "PUT api/v1/printers/{id}/set-bw-copies"
+      operationId: "setCurrentNumOfBwCopy"
+      parameters:
+        - name: "id"
+          in: "path"
+          required: true
+          schema:
+            type: "integer"
+            format: "int32"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SetCopiesRequest"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/Void"
+  /api/v1/printers/{id}/set-color-copies:
+    put:
+      summary: "PUT api/v1/printers/{id}/set-color-copies"
+      operationId: "setCurrentNumOfColorCopy"
+      parameters:
+        - name: "id"
+          in: "path"
+          required: true
+          schema:
+            type: "integer"
+            format: "int32"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SetCopiesRequest"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/Void"
+  /service/repairment:
+    post:
+      summary: "POST service/repairment"
+      operationId: "createRepairment"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RepairmentRequest"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/Void"
+  /api/v1/customers:
+    post:
+      summary: "POST api/v1/customers"
+      operationId: "createCustomer"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Customer"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            '*/*':
+              schema:
+                type: "string"
+  /api/v1/customers/assign-printer/{customerId}/{printerId}:
+    post:
+      summary: "POST api/v1/customers/assign-printer/{customerId}/{printerId}"
+      operationId: "assignPrinterToCustomer"
+      parameters:
+        - name: "customerId"
+          in: "path"
+          required: true
+          schema:
+            type: "integer"
+            format: "int32"
+        - name: "printerId"
+          in: "path"
+          required: true
+          schema:
+            type: "integer"
+            format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/Void"
+  /api/v1/customers/remove-printer/{customerId}/{printerId}:
+    post:
+      summary: "POST api/v1/customers/remove-printer/{customerId}/{printerId}"
+      operationId: "removePrinterFromCustomer"
+      parameters:
+        - name: "customerId"
+          in: "path"
+          required: true
+          schema:
+            type: "integer"
+            format: "int32"
+        - name: "printerId"
+          in: "path"
+          required: true
+          schema:
+            type: "integer"
+            format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/Void"
+  /api/v1/customers/{id}:
+    delete:
+      summary: "DELETE api/v1/customers/{id}"
+      operationId: "deleteCustomer"
+      parameters:
+        - name: "id"
+          in: "path"
+          required: true
+          schema:
+            type: "integer"
+            format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            '*/*':
+              schema:
+                type: "string"
+  /api/v1/facturations/calculate-printers/{id}:
+    post:
+      summary: "POST api/v1/facturations/calculate-printers/{id}"
+      operationId: "calculateInvoicePrinters"
+      parameters:
+        - name: "id"
+          in: "path"
+          required: true
+          schema:
+            type: "integer"
+            format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/Void"
+  /api/v1/facturations/close-and-reset-printers/{id}:
+    post:
+      summary: "POST api/v1/facturations/close-and-reset-printers/{id}"
+      operationId: "closeInvoiceAndResetPrinters"
+      parameters:
+        - name: "id"
+          in: "path"
+          required: true
+          schema:
+            type: "integer"
+            format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/Void"
+  /api/v1/pdf/{id}:
+    get:
+      summary: "GET api/v1/pdf/{id}"
+      operationId: "getInvoicePDFByInvoiceID"
+      parameters:
+        - name: "id"
+          in: "path"
+          required: true
+          schema:
+            type: "integer"
+            format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                type: "object"
+  /api/v1/mail/queue/send:
+    post:
+      summary: "POST api/v1/mail/queue/send"
+      operationId: "receiveMailInfoList"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: "array"
+              items:
+                $ref: "#/components/schemas/MailInfoDTO"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            '*/*':
+              schema:
+                type: "string"
+  /api/v1/report:
+    get:
+      summary: "GET api/v1/report"
+      operationId: "getAllReports"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                type: "array"
+                items:
+                  $ref: "#/components/schemas/ReportDTO"
+  /api/v1/report/agent:
+    post:
+      summary: "POST api/v1/report/agent"
+      operationId: "agentReport"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PrinterDataFetchErrorReport"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/Void"
+  /api/v1/report/mail:
+    post:
+      summary: "POST api/v1/report/mail"
+      operationId: "mailReport"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MailSendErrorReport"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            '*/*':
+              schema:
+                type: "string"
+  /api/v1/report/{id}:
+    delete:
+      summary: "DELETE api/v1/report/{id}"
+      operationId: "deleteById"
+      parameters:
+        - name: "id"
+          in: "path"
+          required: true
+          schema:
+            type: "integer"
+            format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/Void"
+  /api/v1/printers/data:
+    post:
+      summary: "POST api/v1/printers/data"
+      operationId: "receivePrinterData"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PrinterDataRequest"
+        required: true
+      responses:
+        "200":
+          description: "OK"
+          content:
+            '*/*':
+              schema:
+                type: "string"
+  /api/v1/mail/{invoiceId}:
+    get:
+      summary: "GET api/v1/mail/{invoiceId}"
+      operationId: "sendMailToQueue"
+      parameters:
+        - name: "invoiceId"
+          in: "path"
+          required: true
+          schema:
+            type: "integer"
+            format: "int32"
+      responses:
+        "200":
+          description: "OK"
+          content:
+            '*/*':
+              schema:
+                type: "object"
+components:
+  schemas:
+    UserDTO:
+      type: "object"
+      properties:
+        username:
+          type: "string"
+        role:
+          type: "string"
+          enum:
+            - "ADMIN"
+            - "MECHANIC"
+            - "SUPER_ADMIN"
+        mail:
+          type: "string"
+    Brand:
+      type: "object"
+      properties:
+        brandName:
+          type: "string"
+        companyWebsite:
+          type: "string"
+        id:
+          type: "integer"
+          format: "int32"
+    Void:
+      type: "object"
+      properties: { }
+    BigDecimal:
+      type: "object"
+      properties: { }
+    InvoiceDTO:
+      type: "object"
+      properties:
+        id:
+          type: "integer"
+          format: "int32"
+        actual:
+          type: "boolean"
+        invoiceNumber:
+          type: "integer"
+          format: "int32"
+        dateOfCreation:
+          type: "string"
+          format: "date-time"
+        isPaid:
+          type: "boolean"
+        totalPrice:
+          $ref: "#/components/schemas/BigDecimal"
+        quarterYear:
+          type: "string"
+        customer:
+          type: "string"
+        sent:
+          type: "boolean"
+    Address:
+      type: "object"
+      properties:
+        street:
+          type: "string"
+        city:
+          type: "string"
+        postalCode:
+          type: "string"
+        country:
+          type: "string"
+    PhoneNumber:
+      type: "object"
+      properties:
+        countryCode:
+          type: "string"
+        phoneNumber:
+          type: "string"
+    Customer:
+      type: "object"
+      properties:
+        companyName:
+          type: "string"
+        firstName:
+          type: "string"
+        lastName:
+          type: "string"
+        ico:
+          type: "string"
+        dic:
+          type: "string"
+        address:
+          $ref: "#/components/schemas/Address"
+        email:
+          type: "string"
+        phoneNumber:
+          $ref: "#/components/schemas/PhoneNumber"
+        id:
+          type: "integer"
+          format: "int32"
+    Dimensions:
+      type: "object"
+      properties:
+        width:
+          type: "number"
+          format: "double"
+        height:
+          type: "number"
+          format: "double"
+        depth:
+          type: "number"
+          format: "double"
+    PrinterModel:
+      type: "object"
+      properties:
+        IsColor:
+          type: "boolean"
+        IsDuplex:
+          type: "boolean"
+        IsScanner:
+          type: "boolean"
+        IsWireless:
+          type: "boolean"
+        paperSizes:
+          type: "array"
+          items:
+            type: "string"
+        printSpeed:
+          type: "number"
+          format: "double"
+        resolution:
+          type: "integer"
+          format: "int32"
+        brand:
+          $ref: "#/components/schemas/Brand"
+        ModelName:
+          type: "string"
+        Description:
+          type: "string"
+        Dimensions:
+          $ref: "#/components/schemas/Dimensions"
+        EAN:
+          type: "string"
+        id:
+          type: "integer"
+          format: "int32"
+    Printer:
+      type: "object"
+      properties:
+        customer:
+          $ref: "#/components/schemas/Customer"
+        PrinterModel:
+          $ref: "#/components/schemas/PrinterModel"
+        bw_price_per_copy:
+          type: "number"
+          format: "double"
+        color_price_per_copy:
+          type: "number"
+          format: "double"
+        IdentificationOfPrinter:
+          type: "string"
+        NumOfBWCopy:
+          type: "integer"
+          format: "int32"
+        CURRENTNumOfBWCopy:
+          type: "integer"
+          format: "int32"
+        NumOfColorCopy:
+          type: "integer"
+          format: "int32"
+        CURRENTNumOfColorCopy:
+          type: "integer"
+          format: "int32"
+        rent_price:
+          type: "number"
+          format: "double"
+        SerialNumber:
+          type: "string"
+        ipAddress:
+          type: "string"
+        cyanTonerLevel:
+          type: "integer"
+          format: "int32"
+        magentaTonerLevel:
+          type: "integer"
+          format: "int32"
+        yellowTonerLevel:
+          type: "integer"
+          format: "int32"
+        blackTonerLevel:
+          type: "integer"
+          format: "int32"
+        lastUpdated:
+          type: "string"
+          format: "date-time"
+        id:
+          type: "integer"
+          format: "int32"
+    PrinterStateCopy:
+      type: "object"
+      properties:
+        printer:
+          $ref: "#/components/schemas/Printer"
+        numOfBWCopy:
+          type: "integer"
+          format: "int32"
+        currentNumOfBWCopy:
+          type: "integer"
+          format: "int32"
+        numOfColorCopy:
+          type: "integer"
+          format: "int32"
+        currentNumOfColorCopy:
+          type: "integer"
+          format: "int32"
+        rentPrice:
+          type: "number"
+          format: "double"
+        bwPricePerCopy:
+          type: "number"
+          format: "double"
+        colorPricePerCopy:
+          type: "number"
+          format: "double"
+        totalPrice:
+          $ref: "#/components/schemas/BigDecimal"
+        id:
+          type: "integer"
+          format: "int32"
+    QuarterYear:
+      type: "object"
+      properties:
+        currentYear:
+          type: "integer"
+          format: "int32"
+        firstMonth:
+          type: "string"
+          enum:
+            - "LEDEN"
+            - "UNOR"
+            - "BREZEN"
+            - "DUBEN"
+            - "KVETEN"
+            - "CERVEN"
+            - "CERVENEC"
+            - "SRPEN"
+            - "ZARI"
+            - "RIJEN"
+            - "LISTOPAD"
+            - "PROSINEC"
+        lastMonth:
+          type: "string"
+          enum:
+            - "LEDEN"
+            - "UNOR"
+            - "BREZEN"
+            - "DUBEN"
+            - "KVETEN"
+            - "CERVEN"
+            - "CERVENEC"
+            - "SRPEN"
+            - "ZARI"
+            - "RIJEN"
+            - "LISTOPAD"
+            - "PROSINEC"
+        id:
+          type: "integer"
+          format: "int32"
+    Invoice:
+      type: "object"
+      properties:
+        actual:
+          type: "boolean"
+        sent:
+          type: "boolean"
+        invoiceNumber:
+          type: "integer"
+          format: "int32"
+        dateOfCreation:
+          type: "string"
+          format: "date-time"
+        customer:
+          $ref: "#/components/schemas/Customer"
+        isPaid:
+          type: "boolean"
+        totalPrice:
+          $ref: "#/components/schemas/BigDecimal"
+        printerStateCopies:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/PrinterStateCopy"
+        quarterYear:
+          $ref: "#/components/schemas/QuarterYear"
+        id:
+          type: "integer"
+          format: "int32"
+    PrinterStateCopyDTO:
+      type: "object"
+      properties:
+        brand:
+          type: "string"
+        modelName:
+          type: "string"
+        identificationOfPrinter:
+          type: "string"
+        numOfBWCopy:
+          type: "integer"
+          format: "int32"
+        currentNumOfBWCopy:
+          type: "integer"
+          format: "int32"
+        numOfColorCopy:
+          type: "integer"
+          format: "int32"
+        currentNumOfColorCopy:
+          type: "integer"
+          format: "int32"
+        pricePerBwCopy:
+          type: "number"
+          format: "double"
+        pricePerColorCopy:
+          type: "number"
+          format: "double"
+        rentPrice:
+          type: "number"
+          format: "double"
+        serialNumber:
+          type: "string"
+    PrinterDTO:
+      type: "object"
+      properties:
+        brand:
+          type: "string"
+        modelName:
+          type: "string"
+        bwPricePerCopy:
+          type: "number"
+          format: "double"
+        colorPricePerCopy:
+          type: "number"
+          format: "double"
+        identificationOfPrinter:
+          type: "string"
+        numOfBWCopy:
+          type: "integer"
+          format: "int32"
+        currentNumOfBWCopy:
+          type: "integer"
+          format: "int32"
+        numOfColorCopy:
+          type: "integer"
+          format: "int32"
+        currentNumOfColorCopy:
+          type: "integer"
+          format: "int32"
+        rentPrice:
+          type: "number"
+          format: "double"
+        serialNumber:
+          type: "string"
+        ipAddress:
+          type: "string"
+        cyanTonerLevel:
+          type: "integer"
+          format: "int32"
+        magentaTonerLevel:
+          type: "integer"
+          format: "int32"
+        yellowTonerLevel:
+          type: "integer"
+          format: "int32"
+        blackTonerLevel:
+          type: "integer"
+          format: "int32"
+        lastUpdated:
+          type: "string"
+          format: "date-time"
+    SetCopiesRequest:
+      type: "object"
+      properties:
+        amount:
+          type: "integer"
+          format: "int32"
+    RepairItemRequest:
+      type: "object"
+      properties:
+        sparePartId:
+          type: "integer"
+          format: "int32"
+        amount:
+          type: "integer"
+          format: "int32"
+        price:
+          type: "number"
+          format: "double"
+    RepairmentRequest:
+      type: "object"
+      properties:
+        printerId:
+          type: "integer"
+          format: "int32"
+        description:
+          type: "string"
+        workPrice:
+          type: "integer"
+          format: "int32"
+        repairItems:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/RepairItemRequest"
+    MailInfoDTO:
+      type: "object"
+      properties:
+        customerMail:
+          type: "string"
+        timePeriod:
+          type: "string"
+        invoiceId:
+          type: "integer"
+          format: "int32"
+        invoiceNumber:
+          type: "integer"
+          format: "int32"
+        invoiceFile:
+          type: "array"
+          items:
+            type: "string"
+            format: "byte"
+    ReportDTO:
+      type: "object"
+      properties:
+        id:
+          type: "integer"
+          format: "int32"
+        customerName:
+          type: "string"
+        customerId:
+          type: "integer"
+          format: "int32"
+        report:
+          type: "string"
+        time:
+          type: "string"
+          format: "date-time"
+    PrinterDataFetchErrorReport:
+      type: "object"
+      properties:
+        customerName:
+          type: "string"
+        printerIP:
+          type: "string"
+        report:
+          type: "string"
+    MailSendError:
+      type: "object"
+      properties:
+        invoiceNumber:
+          type: "integer"
+          format: "int32"
+        customerMail:
+          type: "string"
+        errorMessage:
+          type: "string"
+    MailSendErrorReport:
+      type: "object"
+      properties:
+        errors:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/MailSendError"
+    PrinterDataRequest:
+      type: "object"
+      properties:
+        user_name:
+          type: "string"
+        printer_ip_address:
+          type: "string"
+        cyan_toner_level:
+          type: "integer"
+          format: "int32"
+        magenta_toner_level:
+          type: "integer"
+          format: "int32"
+        yellow_toner_level:
+          type: "integer"
+          format: "int32"
+        black_toner_level:
+          type: "integer"
+          format: "int32"
+        black_count:
+          type: "integer"
+          format: "int32"
+        white_count:
+          type: "integer"
+          format: "int32"
