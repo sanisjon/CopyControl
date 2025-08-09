@@ -14,8 +14,6 @@ import java.io.IOException;
 
 public class ApiKeyAuthFilter extends OncePerRequestFilter {
     private static final Logger logger = LoggerFactory.getLogger(ApiKeyAuthFilter.class);
-//    private static final String API_KEY_HEADER = "MAIL-API-KEY";
-//    private static final String SECRET_API_KEY = "XYZ"; // Use a secure key
 
     private final String API_KEY_HEADER;
     private final String SECRET_API_KEY; // Use a secure key
@@ -39,11 +37,8 @@ public class ApiKeyAuthFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
-
         String requestApiKey = request.getHeader(API_KEY_HEADER);
-
         if (SECRET_API_KEY.equals(requestApiKey)) {
-            logger.info("API Key is valid. Proceeding...");
             filterChain.doFilter(request, response);  // Continue request processing
         } else {
             logger.warn("API Key is not valid. Blocking request.");

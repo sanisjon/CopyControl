@@ -90,7 +90,7 @@ export async function initCustomers(): Promise<void> {
     const formContainer = document.getElementById("form_container") as HTMLDivElement;
     const addButton = document.getElementById("add_button");
 
-    // Načíst zákazníky
+    // Load customer
     try {
         const customers = await fetchCustomers();
         if (customers) {
@@ -100,7 +100,7 @@ export async function initCustomers(): Promise<void> {
         console.error("Error loading customers:", error);
     }
 
-    // Přidání nového zákazníka
+    // add new customer
     addButton?.addEventListener('click', () => {
         if (formContainer) {
             formContainer.innerHTML = CreateCustomerForm();
@@ -108,7 +108,7 @@ export async function initCustomers(): Promise<void> {
         }
     });
 
-    // Delegace pro update & delete
+    // Delegate for update & delete
     document.addEventListener("click", async (event) => {
         const target = event.target as HTMLElement;
 
@@ -203,6 +203,7 @@ async function fetchCustomers(): Promise<Customer[] | null> {
         if (!response.ok) throw new Error("Fetch failed");
         return await response.json();
 }
+
 /**
  * Fetches a single customer by ID from the backend API.
  *
