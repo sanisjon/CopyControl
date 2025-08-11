@@ -40,9 +40,6 @@ public class AuthenticationSuccess implements AuthenticationSuccessHandler, Logo
   public void onAuthenticationSuccess(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse, Authentication authentication) throws IOException {
     final String username = getUsername(authentication);
     final String sessionId = httpServletRequest.getSession().getId();
-    if (LOG.isTraceEnabled()) {
-      LOG.trace("Successfully authenticated user {}", username);
-    }
     final LoginStatus loginStatus = new LoginStatus(true, authentication.isAuthenticated(), username, null, sessionId);
     mapper.writeValue(httpServletResponse.getOutputStream(), loginStatus);
   }

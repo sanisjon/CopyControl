@@ -245,12 +245,12 @@ function validateForm(formData: FormData): boolean {
         const regex = regExMap[key];
         if (regex && value.toString().trim() !== "") {
             if (!validateField(value.toString(), regex, key)) {
-                return false; // přeruší validaci při první chybě
+                return false;
             }
         }
     }
 
-    return true; // vše prošlo
+    return true;
 }
 /**
  * Validates a single form field against a regular expression.
