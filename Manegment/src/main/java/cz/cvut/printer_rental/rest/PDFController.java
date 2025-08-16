@@ -30,6 +30,18 @@ public class PDFController {
         this.invoicePDFService = invoicePDFService;
     }
 
+    /**
+     * Retrieves the PDF document associated with the specified invoice ID.
+     * The method fetches the PDF file, prepares it for download,
+     * and returns it as a binary response. If the invoice is not yet
+     * finalized, the method returns a 404 response with a relevant message.
+     *
+     * @param id the ID of the invoice for which the PDF file is to be retrieved
+     * @return a ResponseEntity containing:
+     *         - the PDF file as a downloadable resource on success
+     *         - a 404 status response with a message if the invoice is unavailable
+     *         - a 500 status response with a message in case of an internal server error
+     */
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> getInvoicePDFByInvoiceID(@PathVariable Integer id) {
         try {

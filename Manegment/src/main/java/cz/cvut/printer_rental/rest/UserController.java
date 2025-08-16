@@ -29,6 +29,16 @@ public class UserController {
     this.userService = userService;
   }
 
+  /**
+   * Retrieves the details of the currently authenticated user.
+   * The method fetches the authenticated user's information and maps it
+   * into a {@link UserDTO} object. If the current user cannot be found or
+   * an error occurs, it returns a 404 HTTP response.
+   *
+   * @return a {@link ResponseEntity} containing:
+   *         - a {@link UserDTO} object with the current user's details on success
+   *         - a 404 HTTP response if the user is not found or an error occurs
+   */
   @GetMapping("/details")
   public ResponseEntity<UserDTO> getCurrentUsername() {
     try {

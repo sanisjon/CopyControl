@@ -28,6 +28,15 @@ public class ServiceController {
     this.repairItemService = repairItemService;
   }
 
+  /**
+   * Creates a new repairment for a printer based on the provided repairment request.
+   * The method generates repair items, processes the repairment using the printer service facade,
+   * and returns an HTTP response indicating the creation status.
+   *
+   * @param repairmentRequest the {@link RepairmentRequest} containing the details of the
+   *                          printer, repair description, work price, and associated repair items
+   * @return a {@link ResponseEntity} with an HTTP status of {@code CREATED} if the repairment was successfully created
+   */
   @PostMapping(path = "/repairment")
   public ResponseEntity<Void> createRepairment(@RequestBody RepairmentRequest repairmentRequest) {
     List<RepairItem> repairItems = repairmentRequest.getRepairItems().stream()

@@ -250,6 +250,7 @@ function validateForm(formData: FormData): boolean {
         }
     }
 
+
     return true;
 }
 /**

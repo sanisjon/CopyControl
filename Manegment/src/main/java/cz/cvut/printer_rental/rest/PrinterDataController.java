@@ -33,11 +33,32 @@ public class PrinterDataController {
 
     private final PrinterDataService printerDataService;
 
+    /**
+     * Constructs a new PrinterDataController and injects the PrinterDataService.
+     *
+     * @param printerDataService The service instance responsible for handling printer-related operations.
+     */
     @Autowired
     public PrinterDataController(PrinterDataService printerDataService) {
         this.printerDataService = printerDataService;
     }
 
+    /**
+     * Handles the reception of printer data and updates the printer service with the provided details.
+     * If the operation is successful, it returns a response indicating success.
+     * In case of an error, appropriate error details are included in the response.
+     *
+     * @param printerData The request body containing printer data details, including customer name,
+     *                    printer IP address, toner levels, and usage statistics.
+     * @return A {@link ResponseEntity} containing a map with information on the result of the operation:
+     *         - "success": A boolean indicating if the operation was successful.
+     *         - "error": A string describing the error, when applicable.
+     *         The status code reflects the result:
+     *         - 200 OK for a successful update.
+     *         - 400 BAD REQUEST if customer or printer is not found.
+     *         - 503 SERVICE UNAVAILABLE if the resource is not available.
+     *         - 500 INTERNAL SERVER ERROR for unexpected errors.
+     */
     @PostMapping
     public ResponseEntity<Map<String, Object>> receivePrinterData(@RequestBody PrinterDataRequest printerData) {
         Map<String, Object> response = new HashMap<>();

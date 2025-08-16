@@ -29,6 +29,19 @@ public class MailQueueController {
         this.invoiceService = invoiceService;
     }
 
+    /**
+     * Sends an invoice email to the mail queue for processing.
+     *
+     * @param invoiceId the ID of the invoice to be sent to the mail queue
+     * @return a {@link ResponseEntity} indicating the result of the operation:
+     * <ul>
+     *     <li>{@code 200 OK} if the invoice was successfully queued for email</li>
+     *     <li>{@code 400 BAD_REQUEST} if the invoice file could not be found</li>
+     *     <li>{@code 502 BAD_GATEWAY} if there was an error connecting to the mail server</li>
+     *     <li>{@code 404 NOT_FOUND} if the invoice was not found</li>
+     *     <li>{@code 500 INTERNAL_SERVER_ERROR} if an unexpected error occurred</li>
+     * </ul>
+     */
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping(path = "/{invoiceId}")
     public ResponseEntity<?> sendMailToQueue(@PathVariable Integer invoiceId) {
