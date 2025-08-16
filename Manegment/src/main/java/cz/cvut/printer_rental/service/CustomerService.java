@@ -309,6 +309,7 @@ public class CustomerService extends AbstractCrudService<Customer> {
        * IF is printer already assigned to some Customer and the Customer is NOT
        * current customer
        */
+
       if (printer.getCustomer() != null && !(printer.getCustomer().getId().equals(customer.getId()))) {
 
         logger.error("Printer ID: {} is not available. Already belongs to Customer ID: {}", printerID,
@@ -316,7 +317,9 @@ public class CustomerService extends AbstractCrudService<Customer> {
         throw new NotAvailableException(
             "Can not assign Printer ID: " + printerID + " is not available. Already belongs to Customer ID: "
                 + printer.getCustomer().getId());
-      } else {
+      }
+
+      else {
         customer.addPrinterToCustomer(printer);
         printerService.assignCustomerToPrinter(customer, printer);
         customerDao.update(customer);
@@ -384,12 +387,11 @@ public class CustomerService extends AbstractCrudService<Customer> {
    * @throws DuplicatePropertyException if a duplicate record exists with any matching property.
    */
   private void checkForDuplicates(Customer entity) {
-    Objects.requireNonNull(entity); // Kontrola, že entita není null
+    Objects.requireNonNull(entity);
 
     Customer existingCustomer = null;
 
     try {
-      // Kontrola duplicity podle názvu firmy
       existingCustomer = customerDao.findByCompanyName(entity.getCompanyName());
     } catch (Exception e) {
       logger.info("No duplicity found for company name: {}", entity.getCompanyName());
@@ -400,7 +402,6 @@ public class CustomerService extends AbstractCrudService<Customer> {
     }
 
     try {
-      // Kontrola duplicity podle ICO
       existingCustomer = customerDao.findByICO(entity.getIco());
     } catch (Exception e) {
       logger.info("No duplicity found for ICO: {}", entity.getIco());
@@ -411,7 +412,6 @@ public class CustomerService extends AbstractCrudService<Customer> {
     }
 
     try {
-      // Kontrola duplicity podle DIC
       existingCustomer = customerDao.findByDIC(entity.getDic());
     } catch (Exception e) {
       logger.info("No duplicity found for DIC: {}", entity.getDic());
@@ -422,7 +422,6 @@ public class CustomerService extends AbstractCrudService<Customer> {
     }
 
     try {
-      // Kontrola duplicity podle emailu
       existingCustomer = customerDao.findByEmail(entity.getEmail());
     } catch (Exception e) {
       logger.info("No duplicity found for email: {}", entity.getEmail());
@@ -433,7 +432,6 @@ public class CustomerService extends AbstractCrudService<Customer> {
     }
 
     try {
-      // Kontrola duplicity podle telefonního čísla
       existingCustomer = customerDao.findByPhoneNumber(entity.getPhoneNumber());
     } catch (Exception e) {
       logger.info("No duplicity found for phone number: {}", entity.getPhoneNumber());

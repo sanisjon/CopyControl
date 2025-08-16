@@ -38,9 +38,9 @@ import java.util.stream.Collectors;
 public class Printer extends AbstractEntity {;
 
 
-    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "customer_id")
     @JsonBackReference
+    @ManyToOne(fetch = FetchType.LAZY)
     private Customer customer;
 
     @ManyToOne

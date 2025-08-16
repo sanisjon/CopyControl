@@ -36,11 +36,6 @@ public class Customer extends AbstractEntity {
   @Column(name = "company", unique = true)
   private String companyName;
 
-  @Column(name = "firstname")
-  private String firstName;
-
-  @Column(name = "lastname")
-  private String lastName;
 
   @Column(name = "ICO", unique = true)
   private String ico;
@@ -48,19 +43,24 @@ public class Customer extends AbstractEntity {
   @Column(name = "DIC", unique = true)
   private String dic;
 
-  @Embedded
   @Basic(optional = false)
-  private Address address;
-
-  @Basic(optional = false)
-  //TODO Reset unique, dej ho tam zpatky z duvodu uniq mailu
-  @Column(name = "email", nullable = false)
+  @Column(name = "email", nullable = false, unique = true)
   private String email;
 
   @Embedded
   @Basic(optional = false)
   @Column(unique = true)
   private PhoneNumber phoneNumber;
+
+  @Embedded
+  @Basic(optional = false)
+  private Address address;
+  @Column(name = "firstname")
+  private String firstName;
+
+  @Column(name = "lastname")
+  private String lastName;
+
 
   @OneToMany(mappedBy = "customer")
   @JsonIgnore

@@ -30,6 +30,13 @@ public class PrinterController {
     this.printerService = printerService;
   }
 
+  /**
+   * Retrieves a list of all printers available in the system.
+   *
+   * @return a {@link ResponseEntity} containing a list of {@link PrinterDTO} and an HTTP status:
+   *         - 200 OK if printers are found.
+   *         - 404 NOT FOUND if no printers are available.
+   */
   // Get all printers
   @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<List<PrinterDTO>> getAllPrinters() {
@@ -42,6 +49,13 @@ public class PrinterController {
     return ResponseEntity.ok(dtos);
   }
 
+  /**
+   * Retrieves a printer by its unique identifier.
+   *
+   * @param id the unique identifier of the printer to retrieve
+   * @return a {@link ResponseEntity} containing the {@link Printer} if found,
+   *         or a {@link HttpStatus#NOT_FOUND} response if the printer does not exist
+   */
   // Get printer by ID
   @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<Printer> getPrinter(@PathVariable Integer id) {
@@ -54,6 +68,13 @@ public class PrinterController {
   }
 
 
+  /**
+   * Retrieves a list of printers associated with a specific customer identified by the provided customer ID.
+   *
+   * @param customerId The ID of the customer whose printers are to be retrieved.
+   * @return A ResponseEntity containing a list of PrinterDTO objects representing the retrieved printers
+   *         if found, or an HTTP status of NOT_FOUND if no printers are associated with the given customer ID.
+   */
   @GetMapping(value = "/customer/{customerId}", produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<List<PrinterDTO>> getPrinterByCustomerId(@PathVariable Integer customerId) {
     List<Printer> printers = printerService.findByCustomer(customerId);
@@ -69,6 +90,12 @@ public class PrinterController {
     return ResponseEntity.ok(dtos);
   }
 
+  /**
+   * Creates a new printer resource.
+   *
+   * @param printer The printer object to be created. It should contain all the necessary details.
+   * @return A {@link ResponseEntity} containing the created {@link Printer} object and the HTTP status code {@code 201 Created}.
+   */
   // Create a new printer
   @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<Printer> createPrinter(@RequestBody Printer printer) {
@@ -77,6 +104,13 @@ public class PrinterController {
     return new ResponseEntity<>(printer, HttpStatus.CREATED);
   }
 
+  /**
+   * Updates an existing printer with the provided details.
+   *
+   * @param id the unique identifier of the printer to update
+   * @param printer the updated printer details
+   * @return a {@link ResponseEntity} containing the updated printer and an HTTP status of OK
+   */
   // Update an existing printer
   @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<Printer> updatePrinter(@PathVariable Integer id, @RequestBody Printer printer) {
@@ -86,6 +120,13 @@ public class PrinterController {
     return new ResponseEntity<>(printer, HttpStatus.OK);
   }
 
+  /**
+   * Deletes a printer resource identified by its ID.
+   *
+   * @param id the unique identifier of the printer to be deleted
+   * @return a {@link ResponseEntity} with HTTP status 204 (No Content)
+   *         if the printer is successfully deleted
+   */
   // Delete a printer
   @DeleteMapping(path = "/{id}")
   public ResponseEntity<Void> deletePrinter(@PathVariable Integer id) {
@@ -94,6 +135,13 @@ public class PrinterController {
     return new ResponseEntity<>(HttpStatus.NO_CONTENT);
   }
 
+  /**
+   * Updates the current number of black-and-white (BW) copies for the specified printer.
+   *
+   * @param id      the unique identifier of the printer whose BW copy count is to be updated
+   * @param request the request object containing the new number of BW copies
+   * @return a ResponseEntity with an HTTP status of OK if the operation was successful
+   */
   // Custom
   // Set current number of BW copies
   @PutMapping(value = "/{id}/set-bw-copies", consumes = MediaType.APPLICATION_JSON_VALUE)
@@ -102,6 +150,13 @@ public class PrinterController {
     return new ResponseEntity<>(HttpStatus.OK);
   }
 
+  /**
+   * Sets the current number of color copies for a printer identified by its ID.
+   *
+   * @param id the unique identifier of the printer for which the number of color copies is to be updated
+   * @param request the request object containing the new number of color copies to be set
+   * @return a {@link ResponseEntity} with HTTP status {@code OK} if the operation is successful
+   */
   // Set current number of color copies
   @PutMapping(value = "/{id}/set-color-copies", consumes = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<Void> setCurrentNumOfColorCopy(@PathVariable Integer id,

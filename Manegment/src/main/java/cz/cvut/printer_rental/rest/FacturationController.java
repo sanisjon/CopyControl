@@ -22,6 +22,15 @@ public class FacturationController {
     this.facturationService = facturationService;
   }
 
+  /**
+   * Calculates the printers associated with the specified invoice and updates its state.
+   * This method triggers the business logic to process the printers for the invoice based on
+   * the provided invoice ID, and updates the invoice in the database.
+   *
+   * @param id the ID of the invoice to process
+   * @return a {@link ResponseEntity} with status {@code HttpStatus.OK} if the operation succeeds,
+   *         or {@code HttpStatus.INTERNAL_SERVER_ERROR} if an error occurs
+   */
   // Calculate invoice printers
   @PostMapping(value = "/calculate-printers/{id}")
   public ResponseEntity<Void> calculateInvoicePrinters(@PathVariable Integer id) {
@@ -34,6 +43,15 @@ public class FacturationController {
     }
   }
 
+  /**
+   * Closes the specified invoice, marks it as closed, resets printer counts, and generates
+   * a PDF representation of the invoice. Additionally, creates a new invoice for the customer
+   * associated with the closed invoice and prepares it for the next quarter.
+   *
+   * @param id the unique identifier of the invoice to be closed
+   * @return a {@code ResponseEntity} with status {@code HttpStatus.OK} if the operation is successful,
+   *         or {@code HttpStatus.INTERNAL_SERVER_ERROR} if an error occurs
+   */
   // Close invoice and reset printers
   @PreAuthorize("hasRole('ADMIN')")
   @PostMapping(value = "/close-and-reset-printers/{id}")
