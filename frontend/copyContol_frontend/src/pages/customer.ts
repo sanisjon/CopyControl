@@ -81,6 +81,7 @@ export async function render(): Promise<string> {
 
     <input type="radio" id="view-invoice" name="view" value="invoice">
     <label for="view-invoice">Invoice</label>
+    <button class="action-button" data-id='${customerId}'>Add printer</button>
 </div>
 
 <div class="table_section" id="table_section">
