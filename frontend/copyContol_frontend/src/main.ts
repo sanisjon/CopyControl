@@ -19,6 +19,7 @@ function navigate(event: Event) {
         }
     }
 }
+
 window.addEventListener('popstate', router);
 document.addEventListener('DOMContentLoaded', () => {
     document.body.addEventListener('click', navigate);
